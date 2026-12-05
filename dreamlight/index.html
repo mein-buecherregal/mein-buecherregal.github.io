@@ -126,20 +126,35 @@ select.inp{width:auto;flex:1 1 140px}
 <div id="sMat" hidden>
 <style>
 .rchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.rchips .chip{flex:none}
-.vmap{position:relative;aspect-ratio:1/1.05;max-height:440px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(55% 34% at 92% 100%,light-dark(#bfe6ff,#1d3a5c) 60%,transparent 61%),radial-gradient(40% 26% at 60% 104%,light-dark(#d6f0ff,#24456a) 70%,transparent 71%),
-  radial-gradient(40% 32% at 18% 28%,light-dark(#ece4ff,#2f2552),transparent),radial-gradient(40% 30% at 80% 20%,light-dark(#eef7ff,#2a3150),transparent),
-  radial-gradient(45% 35% at 50% 52%,light-dark(#fff4d9,#3a3220),transparent),linear-gradient(160deg,light-dark(#e9fbf2,#1f3330),light-dark(#f6efff,#271d45))}
-.vmap .castle{position:absolute;left:52%;top:28%;transform:translate(-50%,-50%);width:34px;height:34px;opacity:.55}
-.bp{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:6px 9px;
-  font:700 12.5px/1.15 Nunito,sans-serif;color:var(--ink);text-align:center;box-shadow:0 3px 10px light-dark(#a77ff026,#0004);min-height:44px;display:grid;place-items:center;gap:2px}
-.bp small{font:800 11px Nunito,sans-serif;color:var(--mute)}
+.mapw{position:relative}
+.mtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mtools .btn{min-height:40px;padding:8px 12px;font-size:14px}
+.mtools .lay{border:1px solid var(--line);background:var(--card);border-radius:999px;min-width:40px;min-height:40px;font-size:17px;padding:0 8px}
+.mtools .lay[aria-pressed=false]{opacity:.35;filter:grayscale(1)}
+.mscroll{border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.mapc{position:relative;aspect-ratio:1/1;width:100%;touch-action:manipulation;background:radial-gradient(circle at 50% 45%,light-dark(#d9f0ff,#20385a),light-dark(#a9d6f5,#152a47));user-select:none;-webkit-user-select:none}
+.mapc>svg.land{position:absolute;inset:0;width:100%;height:100%}
+.mapc.marking{cursor:crosshair;outline:3px dashed var(--rosa);outline-offset:-3px}
+.mapc .castle{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;opacity:.6;pointer-events:none}
+.rlab{position:absolute;transform:translate(-50%,-50%);font:700 11px Fredoka,sans-serif;color:light-dark(#6c45c499,#e7dcff99);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+.bp{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:24%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:12px;padding:3px 7px;
+  font:700 10px/1.1 Nunito,sans-serif;color:var(--ink);text-align:center;box-shadow:0 2px 8px light-dark(#a77ff026,#0004);min-height:30px;display:grid;place-items:center;z-index:2}
+.bp small{font:800 10px Nunito,sans-serif;color:var(--mute)}
 .bp.full{border-color:var(--gold);background:linear-gradient(135deg,light-dark(#fff6d6,#3b3220),var(--card))}
 .bp[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff}.bp[aria-pressed=true] small{color:#fff}
-.isles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.isl{border-radius:26px;padding:12px;border:1px solid var(--line);background:linear-gradient(150deg,light-dark(#e3f4ff,#1e3352),light-dark(#f3ecff,#2a2048))}
-.isl h3{font-size:16px;color:var(--deep);margin:2px 4px 8px}
-.isl .bps{display:flex;flex-wrap:wrap;gap:6px}.isl .bp{position:static;transform:none;max-width:none;flex:1 1 120px}
+.mpin{position:absolute;transform:translate(-50%,-85%);z-index:3;border:0;background:transparent;padding:0;display:grid;justify-items:center;touch-action:none}
+.mpin i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--card);border:2px solid var(--rosa);box-shadow:0 2px 6px #0003}
+.mpin i span{transform:rotate(45deg);font-size:14px;line-height:1}
+.mpin b{display:none;font:800 10px Nunito,sans-serif;background:var(--card);color:var(--ink);border-radius:6px;padding:1px 5px;margin-top:2px;white-space:nowrap;box-shadow:0 1px 4px #0002}
+.mpin.drag{z-index:9;filter:drop-shadow(0 6px 6px #0004)}
+.mapw.big .mpin b,.mpin.show b{display:block}
+.mapw.big{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.mapw.big .mscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.mapw.big .mapc{width:min(1100px,230vw);aspect-ratio:1/1}
+.mapw:not(.big) .bp .en{display:none}
+.mapc.marking .bp{pointer-events:none;opacity:.7}
+.mapw.big .bp{font-size:12.5px;padding:5px 9px;max-width:16%}
+.mapw .bigonly{display:none}.mapw.big .bigonly{display:inline-flex}.mapw.big .smallonly{display:none}
 .fl{display:grid;gap:8px}
 .fi{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .fi.got{border-color:var(--mint);background:linear-gradient(135deg,light-dark(#ecfbf6,#1f3a3a),var(--card))}
@@ -152,7 +167,12 @@ select.inp{width:auto;flex:1 1 140px}
 details.own{margin-top:16px}details.own summary{cursor:pointer;font:600 16px Fredoka,sans-serif;color:var(--deep);min-height:44px;display:flex;align-items:center}
 </style>
 <div class="rchips" id="fRealms" role="group" aria-label="Gebiet"></div>
-<div id="fMap"></div>
+<div class="mapw" id="fWrap">
+<div class="mtools"><button class="btn ghost smallonly" id="fBig" type="button">⤢ Groß</button><button class="btn ghost bigonly" id="fSmall" type="button">✕ Fertig</button>
+<button class="btn ghost" id="fMark" type="button" aria-pressed="false">📍 Markieren</button><span id="fLayers" class="row" style="gap:4px"></span></div>
+<p class="hint bigonly" id="fBigHint" style="margin:0 0 6px"></p>
+<div class="mscroll"><div class="mapc" id="fMap"></div></div>
+</div>
 <p class="hint" id="fMapHint" style="margin-top:8px"></p>
 <a class="wl" id="fOrig" target="_blank" rel="noopener" style="display:inline-block;margin:-6px 0 6px">Originalkarte im Wiki ansehen ↗</a>
 <div class="row"><input class="inp" id="fq" type="search" placeholder="Fundstück suchen …" style="flex:2 1 180px">
@@ -282,7 +302,7 @@ footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--
 </nav>
 
 <style>
-.dlg{position:fixed;inset:0;z-index:20;background:#2a174a88;display:grid;place-items:end center;padding:12px}
+.dlg{position:fixed;inset:0;z-index:40;background:#2a174a88;display:grid;place-items:end center;padding:12px}
 .dlg[hidden]{display:none}.dlg .card{width:100%;max-width:520px;max-height:85vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
 .dlg h2{font-size:20px;color:var(--deep)}.dlg h3{font-size:16px;margin-top:16px}
 </style>
@@ -297,6 +317,13 @@ footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--
 <div class="row"><button class="btn ghost" id="bakCopy" type="button">Sicherung kopieren</button></div>
 <textarea class="inp" id="bakText" rows="3" placeholder="Sicherung hier einfügen …" style="margin-top:8px"></textarea>
 <div class="row" style="margin-top:8px"><button class="btn ghost" id="bakLoad" type="button">Wiederherstellen</button></div>
+</div></div>
+<div class="dlg" id="pinDlg" hidden role="dialog" aria-modal="true" aria-labelledby="pinH"><div class="card">
+<h2 id="pinH">Neue Markierung</h2>
+<div class="chips" id="pinTypes" style="margin:12px 0"></div>
+<select class="inp" id="pinVill" aria-label="Bewohner" style="width:100%;margin-bottom:8px"></select>
+<input class="inp" id="pinLabel" autocomplete="off">
+<div class="row" style="margin-top:12px"><button class="btn" id="pinSave" type="button">Speichern</button><button class="btn ghost" id="pinCancel" type="button">Abbrechen</button><button class="btn ghost" id="pinDel" type="button" style="margin-left:auto">Löschen</button></div>
 </div></div>
 <script src="data.js"></script>
 <script src="de.js"></script>
@@ -325,7 +352,7 @@ const dateDe=s=>{if(!s)return'';const [y,m,d]=s.split('-');return `${+d}.${+m}.$
 
 /* ---------- Zustand: auf dem Gerät + Firebase-Sicherung (wie Bücherregal) ---------- */
 let S;
-function adopt(d){d=d||{};S={cooked:d.cooked||{},unl:d.unl||d.have||{},found:d.found||{},fown:d.fown||[],quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],game:d.game||{realms:{...REALM0},cats:{},date:'2026-12-05'},savedAt:d.savedAt||0}}
+function adopt(d){d=d||{};S={cooked:d.cooked||{},unl:d.unl||d.have||{},found:d.found||{},fown:d.fown||[],pins:d.pins||[],quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],game:d.game||{realms:{...REALM0},cats:{},date:'2026-12-05'},savedAt:d.savedAt||0}}
 adopt(null);
 const LS='ddv-begleiter-v2',LSM='ddv-begleiter-sync';
 try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l)adopt(l)}catch(e){}
@@ -426,17 +453,16 @@ $('fOLoc').innerHTML=Object.entries(REALMS).map(([k,v])=>`<optgroup label="${esc
 function fFilter(xs,withBiome){const q=$('fq').value.trim().toLowerCase(),c=$('fCat').value,miss=$('fMiss').checked;
   return xs.filter(it=>(!c||(c==='o'?it.own:it.c===c))&&(!q||it.n.toLowerCase().includes(q))&&(!miss||!fGot(it))&&(!withBiome||!fBiome||it.b.includes(fBiome)))}
 function bp(id,xs){const b=FB[id],h=xs.filter(it=>it.b.includes(id)),d=h.filter(fGot).length;
-  const st=b.r==='V'?` style="left:${b.x}%;top:${b.y}%"`:'';
+  const st=` style="left:${b.x}%;top:${b.y}%"`;
   return `<button class="bp${h.length&&d===h.length?' full':''}" data-fb="${id}" aria-pressed="${fBiome===id}"${st}>${esc(b.n)}${b.en?' <span class="en">EN</span>':''}<small>${h.length?`${d}/${h.length}`:'–'}</small></button>`}
 function renderFund(){
   document.querySelectorAll('[data-fr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fr===fRealm));
   const all=fItems(),inR=all.filter(it=>fRealmOf(it).includes(fRealm));
   const cnt=fFilter(inR.filter(it=>!$('fMiss').checked||!fGot(it)),false);
-  if(fRealm==='V')$('fMap').innerHTML=`<div class="vmap"><svg class="castle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2-2 2 2v3h2V6l2-3 2 3v6h2V9l2-2 2 2v12z" fill="var(--lila)"/></svg>${FR.V.map(id=>bp(id,cnt)).join('')}</div>`;
-  else $('fMap').innerHTML='<div class="isles">'+Object.values(FG).filter(g=>g.r===fRealm).map(g=>`<div class="isl">${g.n?`<h3>${esc(g.n)}</h3>`:''}<div class="bps">${g.b.map(id=>bp(id,cnt)).join('')}</div></div>`).join('')+'</div>';
+  drawMap(cnt);
   $('fOrig').href='https://dreamlightvalleywiki.com/Maps/'+{V:'Dreamlight_Valley',E:'Eternity_Isle',S:'Storybook_Vale',W:'Wishblossom_Mountains',K:'Keepsake_Sea',H:'Honeyglow_Woods'}[fRealm];
-  $('fMapHint').textContent=fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
-    fRealm==='V'?'Lage wie auf der Karte im Spiel. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
+  $('fMapHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen. Markierungen kannst du ziehen – kurz antippen zum Ändern oder Löschen.':fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
+    fRealm==='V'?'Lage wie auf der Karte im Spiel. Tipp ein Gebiet an, um nur seine Funde zu sehen – oder setz mit „Markieren“ eigene Häuser, Obstbäume und mehr.':
     fRealm==='H'?'Für den Honigschimmerwald kenne ich nur die englischen Gebietsnamen und noch keine Funde – trag sie gern unten selbst ein.':
     fRealm==='K'?'„Königreich Oublié“ und seine Orte heißen hier noch englisch – sag mir die deutschen Namen von deiner Karte, dann tausche ich sie aus. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
     'Tipp ein Gebiet an, um nur seine Funde zu sehen.';
@@ -459,6 +485,57 @@ $('sMat').addEventListener('change',e=>{const k=e.target.dataset&&e.target.datas
 ['fq','fCat','fMiss'].forEach(id=>$(id).addEventListener('input',renderFund));
 $('fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim();if(!n)return;const loc=$('fOLoc').value;
   S.fown.unshift({id:Date.now().toString(36),n,c:$('fOCat').value,b:loc});$('fName').value='';save();fRealm=FB[loc]?FB[loc].r:loc;fBiome='';$('fCat').value='';renderFund()});
+
+/* ---------- Karte zeichnen + eigene Markierungen ---------- */
+const BCOL={vergessen:'#cbb9ec',sonnige:'#f5c9a4',eisige:'#e4eefb',lichtung:'#a6d09d',platz:'#f3e4bd',wald:'#97cc93',wiese:'#c6e7a3',strand:'#f6e1b0',
+  E1:'#d9cbe8',E2:'#f2cda0',E3:'#a6d39f',S0:'#eadcc2',S1:'#a9c1ea',S2:'#f3b57a',W1:'#b8da8c',W2:'#c39b9b',W3:'#e3e9f4',K1:'#a3d68d',K2:'#f4c6dc',K3:'#8bd5c2',H1:'#c9dc8c'};
+const PT={haus:['🏠','Bewohnerhaus'],baum:['🌳','Obstbaum'],strauch:['🫐','Obststrauch'],brunnen:['⛲','Wunschbrunnen'],stand:['🥕','Goofys Stand'],truhe:['🎁','Truhe'],eigen:['⭐','Eigenes']};
+let marking=false,LAY={};try{LAY=JSON.parse(localStorage.getItem('ddv-layers')||'{}')||{}}catch(e){}
+const layOn=t=>LAY[t]!==false;
+function drawMap(cnt){const ids=FR[fRealm]||[],big=fRealm==='V'?[17,14]:[13,11];
+  const land=ids.map(id=>{const b=FB[id];return `<ellipse cx="${b.x}" cy="${b.y}" rx="${big[0]}" ry="${big[1]}" fill="${BCOL[id]||BCOL[b.g]||'#cfe8b0'}"/>`}).join('');
+  const labs=Object.values(FG).filter(g=>g.r===fRealm&&g.n).map(g=>{const bs=g.b.map(i=>FB[i]);const x=bs.reduce((a,b)=>a+b.x,0)/bs.length,y=Math.min(...bs.map(b=>b.y))-9;return `<span class="rlab" style="left:${x}%;top:${Math.max(4,y)}%">${esc(g.n)}</span>`}).join('');
+  const pins=S.pins.filter(p=>p.r===fRealm&&layOn(p.t)).map(p=>`<button class="mpin" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(PT[p.t][1]+(p.l?': '+p.l:''))}"><i><span>${PT[p.t][0]}</span></i>${p.l?`<b>${esc(p.l)}</b>`:''}</button>`).join('');
+  $('fMap').innerHTML=`<svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter></defs><g filter="url(#soft)">${land}</g></svg>`
+    +(fRealm==='V'?'<svg class="castle" style="left:57%;top:39%" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2-2 2 2v3h2V6l2-3 2 3v6h2V9l2-2 2 2v12z" fill="var(--lila)"/></svg>':'')
+    +labs+ids.map(id=>bp(id,cnt)).join('')+pins;
+  $('fMap').classList.toggle('marking',marking);
+  $('fMark').setAttribute('aria-pressed',marking);$('fMark').textContent=marking?'✓ Markieren an':'📍 Markieren';$('fMark').classList.toggle('rosa',marking);$('fMark').classList.toggle('ghost',!marking);
+  const n=S.pins.filter(p=>p.r===fRealm).length;
+  $('fLayers').innerHTML=Object.entries(PT).filter(([t])=>S.pins.some(p=>p.r===fRealm&&p.t===t)).map(([t,[e,n]])=>`<button class="lay" data-lay="${t}" aria-pressed="${layOn(t)}" aria-label="${n} ein/aus" title="${n}">${e}</button>`).join('');
+  $('fBigHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen. Markierungen ziehen zum Verschieben, antippen zum Ändern.':`${n} eigene Markierung${n===1?'':'en'} hier · mit zwei Fingern zoomen, wischen zum Verschieben.`}
+const mpos=e=>{const r=$('fMap').getBoundingClientRect();return[Math.max(1,Math.min(99,(e.clientX-r.left)/r.width*100)),Math.max(1,Math.min(99,(e.clientY-r.top)/r.height*100))].map(v=>Math.round(v*10)/10)};
+let drag=null,justDragged=false;
+$('fMap').addEventListener('pointerdown',e=>{const p=e.target.closest('.mpin');if(!p)return;if(!marking){p.classList.toggle('show');return}
+  e.preventDefault();drag={el:p,id:p.dataset.pin,x0:e.clientX,y0:e.clientY,moved:false};p.setPointerCapture(e.pointerId)});
+$('fMap').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;drag.el.classList.add('drag');const [x,y]=mpos(e);drag.el.style.left=x+'%';drag.el.style.top=y+'%'});
+$('fMap').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');justDragged=true;setTimeout(()=>{justDragged=false},50);
+  const p=S.pins.find(x=>x.id===d.id);if(!p)return;if(d.moved){[p.x,p.y]=mpos(e);save()}else openPin(p)});
+$('fMap').addEventListener('click',e=>{if(!marking||justDragged||e.target.closest('.mpin,.bp'))return;const [x,y]=mpos(e);openPin(null,x,y)});
+$('fMark').addEventListener('click',()=>{marking=!marking;renderFund()});
+$('fBig').addEventListener('click',()=>{$('fWrap').classList.add('big');document.body.style.overflow='hidden';renderFund();const sc=document.querySelector('#fWrap .mscroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2});
+$('fSmall').addEventListener('click',()=>{$('fWrap').classList.remove('big');document.body.style.overflow='';marking=false;renderFund()});
+$('fLayers').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;LAY[b.dataset.lay]=!layOn(b.dataset.lay);try{localStorage.setItem('ddv-layers',JSON.stringify(LAY))}catch(e){}renderFund()});
+/* Dialog */
+let pinEdit=null,pinNew=null,pinType='haus';
+$('pinTypes').innerHTML=Object.entries(PT).map(([t,[e,n]])=>`<button type="button" class="chip" data-pt="${t}">${e} ${n}</button>`).join('');
+{const dl=document.createElement('datalist');dl.id='fruitList';dl.innerHTML=[...new Set(ING.map(iname))].sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}">`).join('');document.body.appendChild(dl)}
+function pinTypeUI(){document.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===pinType));
+  $('pinVill').hidden=pinType!=='haus';const fr=pinType==='baum'||pinType==='strauch';$('pinLabel').setAttribute('list',fr?'fruitList':'');
+  $('pinLabel').placeholder=pinType==='haus'?'… oder Name selbst eintippen':fr?'Welches Obst? z. B. Apfel':'Notiz (optional)'}
+function openPin(p,x,y){pinEdit=p;pinNew=p?null:{x,y};pinType=p?p.t:'haus';
+  const on=V.filter(v=>vs(v.en).on),off=V.filter(v=>!vs(v.en).on);const used=new Set(S.pins.filter(q=>q.t==='haus'&&q!==p).map(q=>q.l));
+  const opt=v=>`<option${used.has(v.de)?' disabled':''}>${esc(v.de)}</option>`;
+  $('pinVill').innerHTML='<option value="">Bewohner wählen …</option>'+(on.length?`<optgroup label="Im Tal">${on.map(opt).join('')}</optgroup>`:'')+`<optgroup label="${on.length?'Weitere':'Alle Bewohner'}">${off.map(opt).join('')}</optgroup>`;
+  const isV=p&&p.t==='haus'&&V.some(v=>v.de===p.l);$('pinVill').value=isV?p.l:'';$('pinLabel').value=p&&!isV?p.l:'';
+  $('pinH').textContent=p?'Markierung ändern':'Neue Markierung';$('pinDel').hidden=!p;$('pinDel').textContent='Löschen';delete $('pinDel').dataset.sure;
+  pinTypeUI();$('pinDlg').hidden=false}
+$('pinTypes').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;pinType=b.dataset.pt;pinTypeUI()});
+$('pinCancel').addEventListener('click',()=>{$('pinDlg').hidden=true});
+$('pinSave').addEventListener('click',()=>{const l=(pinType==='haus'&&$('pinVill').value)||$('pinLabel').value.trim();
+  if(pinEdit){pinEdit.t=pinType;pinEdit.l=l}else S.pins.push({id:Date.now().toString(36),r:fRealm,x:pinNew.x,y:pinNew.y,t:pinType,l});
+  LAY[pinType]=true;save();$('pinDlg').hidden=true;renderFund()});
+$('pinDel').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich löschen?';return}S.pins=S.pins.filter(x=>x!==pinEdit);save();$('pinDlg').hidden=true;renderFund()});
 segs('sseg',{kat:['sKat',renderCats],zut:['sZut',renderIng],mat:['sMat',renderFund]});
 
 /* ---------- Rezepte ---------- */

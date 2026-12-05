@@ -3,68 +3,68 @@
    Dreamlight Valley Wiki + playnews.gg (Meer der Erinnerungen), deutsche Ortsnamen Meer der Erinnerungen: eigene Screenshots.
    Namen ohne bekannte deutsche Übersetzung bleiben englisch und tragen in der App „EN“.
 
-   GEBIETE: Reich|Gruppen-ID|Gruppenname|Biom-ID|Biomname|x|y   (x/y nur fürs Tal, in Prozent)
+   GEBIETE: Reich|Gruppen-ID|Gruppenname|Biom-ID|Biomname|x|y   (x/y = Lage auf der Karte in Prozent, abgelesen von den Wiki-Karten)
    FUNDE:   Kategorie|Name|Fundorte (Biom-ID, @Gruppe oder V* = ganzes Tal)|Farbe der Wellen|Hinweis|EN
             Kategorien: g = Edelstein, e = Erz & Boden, f = Fisch & Meeresfund
             Farben: w = weiß, b = blau, o = orange/gold, x = offenes Wasser */
-window.FUND_B=`V|V||vergessen|Vergessenes Land|24|29
-V|V||sonnige|Sonnige Ebene|21|51
-V|V||eisige|Eisige Höhen|79|21
-V|V||lichtung|Lichtung des Vertrauens|27|80
-V|V||platz|Hauptplatz|52|46
-V|V||wald|Wald der Tapferkeit|80|44
-V|V||wiese|Friedliche Wiese|49|65
-V|V||strand|Schillernder Strand|81|69
-E|E1||docks|Docks
-E|E1||aussicht|Aussichtspunkt
-E|E1||innenhof|Innenhof
-E|E1||ruinen|Ruinen
-E|E2||steppe|Steppe
-E|E2||oednis|Ödnis
-E|E2||grenz|Grenzland
-E|E2||oase|Oase
-E|E3||grasland|Grasland
-E|E3||promenade|Promenade
-E|E3||hain|Hain
-E|E3||lagune|Lagune
-S|S0||bindung|Bindung
-S|S1||tiefwald|Tiefer Wald
-S|S1||teekanne|Teekannenfälle
-S|S1||festung|Gefallene Festung
-S|S1||bohnen|Bohnenrankensumpf
-S|S2||elysium|Elysische Gefilde
-S|S2||feuersteppe|Feurige Steppe
-S|S2||statue|Schatten der Statue
-S|S2||olymp|Olymp
-W|W1|Feenlichtung|eisbecher|Eisbecher-Ufer
-W|W1|Feenlichtung|feenhuegel|Feen-Hügel
-W|W1|Feenlichtung|honigfaelle|Honigfälle
-W|W1|Feenlichtung|hundert|Hundertmorgenfelder
-W|W2|Reizvolle Schlucht|laufsteg|Laufsteg-Fluss
-W|W2|Reizvolle Schlucht|paisley|Paisley-Park
-W|W2|Reizvolle Schlucht|morast|Modischer Morast
-W|W2|Reizvolle Schlucht|haute|Haute-Plateau
-W|W3|Verzauberte Alpen|bfarm|Wunschblüten-Farm
-W|W3|Verzauberte Alpen|hochland|Hochland-Farm
-W|W3|Verzauberte Alpen|gipfel|Silberner Gipfel
-W|W3|Verzauberte Alpen|toelpel|Tölpel-Tal
-W|W3|Verzauberte Alpen|wunschweg|Wunschweg
-K|K1|Schiffswrackküste|haifisch|Haifischflossen-Insel
-K|K1|Schiffswrackküste|hoelle|Höllenfestung
-K|K1|Schiffswrackküste|muschel|Muschelbucht
-K|K1|Schiffswrackküste|grotte|Grotte des Entdeckergeists
-K|K2|Bonbonbucht|kuchen|Kuchengipfel
-K|K2|Bonbonbucht|fjord|Glasiertes Fjord
-K|K2|Bonbonbucht|minz|Pfefferminzplatz
-K|K2|Bonbonbucht|suess|Süßwasserbucht
-K|K3|Königreich Oublié|salz|Saltwater Square
-K|K3|Königreich Oublié|lagune2|Forgotten Lagoon
-K|K3|Königreich Oublié|koralle|Coral Coast
-K|K3|Königreich Oublié|garten|Grand Garden
-H|H1||schlummer|Schlummerblüten-Felder
-H|H1||gloom|Gloommeadow
-H|H1||brave|Braveheart Grove
-H|H1||nectar|Nectar Apiary`;
+window.FUND_B=`V|V||vergessen|Vergessenes Land|27|38
+V|V||sonnige|Sonnige Ebene|30|57
+V|V||eisige|Eisige Höhen|80|31
+V|V||lichtung|Lichtung des Vertrauens|38|82
+V|V||platz|Hauptplatz|57|53
+V|V||wald|Wald der Tapferkeit|79|50
+V|V||wiese|Friedliche Wiese|58|68
+V|V||strand|Schillernder Strand|80|72
+E|E1||docks|Docks|36|70
+E|E1||aussicht|Aussichtspunkt|57|66
+E|E1||innenhof|Innenhof|50|46
+E|E1||ruinen|Ruinen|60|56
+E|E2||steppe|Steppe|32|34
+E|E2||oednis|Ödnis|22|16
+E|E2||grenz|Grenzland|42|20
+E|E2||oase|Oase|20|44
+E|E3||grasland|Grasland|57|12
+E|E3||promenade|Promenade|53|27
+E|E3||hain|Hain|73|31
+E|E3||lagune|Lagune|78|16
+S|S0||bindung|Bindung|44|80
+S|S1||tiefwald|Tiefer Wald|17|65
+S|S1||teekanne|Teekannenfälle|33|52
+S|S1||festung|Gefallene Festung|12|43
+S|S1||bohnen|Bohnenrankensumpf|26|28
+S|S2||elysium|Elysische Gefilde|73|66
+S|S2||feuersteppe|Feurige Steppe|59|44
+S|S2||statue|Schatten der Statue|86|40
+S|S2||olymp|Olymp|64|24
+W|W1|Feenlichtung|eisbecher|Eisbecher-Ufer|55|30
+W|W1|Feenlichtung|feenhuegel|Feen-Hügel|67|16
+W|W1|Feenlichtung|honigfaelle|Honigfälle|89|26
+W|W1|Feenlichtung|hundert|Hundertmorgenfelder|76|41
+W|W2|Reizvolle Schlucht|laufsteg|Laufsteg-Fluss|29|45
+W|W2|Reizvolle Schlucht|paisley|Paisley-Park|13|17
+W|W2|Reizvolle Schlucht|morast|Modischer Morast|36|23
+W|W2|Reizvolle Schlucht|haute|Haute-Plateau|9|34
+W|W3|Verzauberte Alpen|bfarm|Wunschblüten-Farm|30|77
+W|W3|Verzauberte Alpen|hochland|Hochland-Farm|60|59
+W|W3|Verzauberte Alpen|gipfel|Silberner Gipfel|21|59
+W|W3|Verzauberte Alpen|toelpel|Tölpel-Tal|53|88
+W|W3|Verzauberte Alpen|wunschweg|Wunschweg|78|75
+K|K1|Schiffswrackküste|haifisch|Haifischflossen-Insel|12|46
+K|K1|Schiffswrackküste|hoelle|Höllenfestung|28|57
+K|K1|Schiffswrackküste|muschel|Muschelbucht|18|75
+K|K1|Schiffswrackküste|grotte|Grotte des Entdeckergeists|39|70
+K|K2|Bonbonbucht|kuchen|Kuchengipfel|50|15
+K|K2|Bonbonbucht|fjord|Glasiertes Fjord|29|24
+K|K2|Bonbonbucht|minz|Pfefferminzplatz|54|34
+K|K2|Bonbonbucht|suess|Süßwasserbucht|77|27
+K|K3|Königreich Oublié|salz|Saltwater Square|79|75
+K|K3|Königreich Oublié|lagune2|Forgotten Lagoon|61|87
+K|K3|Königreich Oublié|koralle|Coral Coast|88|60
+K|K3|Königreich Oublié|garten|Grand Garden|66|55
+H|H1||schlummer|Schlummerblüten-Felder|51|67
+H|H1||gloom|Gloommeadow|25|45
+H|H1||brave|Braveheart Grove|49|20
+H|H1||nectar|Nectar Apiary|75|56`;
 
 window.FUND_I=`g|Amethyst|vergessen;eisige
 g|Glänzender Amethyst|vergessen;eisige
