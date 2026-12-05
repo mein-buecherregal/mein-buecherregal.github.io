@@ -133,6 +133,10 @@ select.inp{width:auto;flex:1 1 140px}
 .mtools .lay[aria-pressed=false]{opacity:.35;filter:grayscale(1)}
 .mscroll{border-radius:26px;overflow:hidden;border:1px solid var(--line)}
 .mapc{position:relative;aspect-ratio:1/1;width:100%;touch-action:manipulation;background:radial-gradient(circle at 50% 45%,light-dark(#d9f0ff,#20385a),light-dark(#a9d6f5,#152a47));user-select:none;-webkit-user-select:none}
+.mapc.img{background-size:100% 100%;background-repeat:no-repeat}
+.mpin.mine i{border-color:var(--deep)}
+.mpin.mine b{display:none!important;white-space:normal;width:max-content;max-width:180px;text-align:left;font-size:11px;line-height:1.3;padding:4px 7px}
+.mpin.mine.show b{display:block!important}
 .mapc>svg.land{position:absolute;inset:0;width:100%;height:100%}
 .mapc.marking{cursor:crosshair;outline:3px dashed var(--rosa);outline-offset:-3px}
 .mapc .castle{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;opacity:.6;pointer-events:none}
@@ -150,7 +154,7 @@ select.inp{width:auto;flex:1 1 140px}
 .mapw.big .mpin b,.mpin.show b{display:block}
 .mapw.big{position:fixed;inset:0;z-index:30;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .mapw.big .mscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
-.mapw.big .mapc{width:min(1100px,230vw);aspect-ratio:1/1}
+.mapw.big .mapc{width:min(1100px,230vw)}
 .mapw:not(.big) .bp .en{display:none}
 .mapc.marking .bp{pointer-events:none;opacity:.7}
 .mapw.big .bp{font-size:12.5px;padding:5px 9px;max-width:16%}
@@ -169,9 +173,12 @@ details.own{margin-top:16px}details.own summary{cursor:pointer;font:600 16px Fre
 <div class="rchips" id="fRealms" role="group" aria-label="Gebiet"></div>
 <div class="mapw" id="fWrap">
 <div class="mtools"><button class="btn ghost smallonly" id="fBig" type="button">⤢ Groß</button><button class="btn ghost bigonly" id="fSmall" type="button">✕ Fertig</button>
-<button class="btn ghost" id="fMark" type="button" aria-pressed="false">📍 Markieren</button><span id="fLayers" class="row" style="gap:4px"></span></div>
+<button class="btn ghost" id="fMark" type="button" aria-pressed="false">📍 Markieren</button>
+<label class="btn ghost" id="fImgBtn" style="display:inline-flex;align-items:center;cursor:pointer">🖼 Meine Karte<input type="file" accept="image/*" id="fImg" hidden></label>
+<button class="btn ghost" id="fImgDel" type="button" hidden>Bild entfernen</button><span id="fLayers" class="row" style="gap:4px"></span></div>
 <p class="hint bigonly" id="fBigHint" style="margin:0 0 6px"></p>
 <div class="mscroll"><div class="mapc" id="fMap"></div></div>
+<div class="rchips" id="fBChips" style="margin-top:8px" hidden></div>
 </div>
 <p class="hint" id="fMapHint" style="margin-top:8px"></p>
 <a class="wl" id="fOrig" target="_blank" rel="noopener" style="display:inline-block;margin:-6px 0 6px">Originalkarte im Wiki ansehen ↗</a>
@@ -322,6 +329,7 @@ footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--
 <h2 id="pinH">Neue Markierung</h2>
 <div class="chips" id="pinTypes" style="margin:12px 0"></div>
 <select class="inp" id="pinVill" aria-label="Bewohner" style="width:100%;margin-bottom:8px"></select>
+<select class="inp" id="pinBiome" aria-label="Gebiet" style="width:100%;margin-bottom:8px"></select>
 <input class="inp" id="pinLabel" autocomplete="off">
 <div class="row" style="margin-top:12px"><button class="btn" id="pinSave" type="button">Speichern</button><button class="btn ghost" id="pinCancel" type="button">Abbrechen</button><button class="btn ghost" id="pinDel" type="button" style="margin-left:auto">Löschen</button></div>
 </div></div>
@@ -461,7 +469,8 @@ function renderFund(){
   const cnt=fFilter(inR.filter(it=>!$('fMiss').checked||!fGot(it)),false);
   drawMap(cnt);
   $('fOrig').href='https://dreamlightvalleywiki.com/Maps/'+{V:'Dreamlight_Valley',E:'Eternity_Isle',S:'Storybook_Vale',W:'Wishblossom_Mountains',K:'Keepsake_Sea',H:'Honeyglow_Woods'}[fRealm];
-  $('fMapHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen. Markierungen kannst du ziehen – kurz antippen zum Ändern oder Löschen.':fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
+  if(IMG[fRealm]){$('fMapHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen – z. B. ⛏️ auf jeden Stein zum Abbauen. Ziehen zum Verschieben, antippen zum Ändern.':'Deine eigene Karte (nur auf diesem Gerät gespeichert). Tipp eine ⛏️ an, um zu sehen, was es dort gibt. Gebiete filterst du mit den Knöpfen unter der Karte.'}
+  else $('fMapHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen. Markierungen kannst du ziehen – kurz antippen zum Ändern oder Löschen.':fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
     fRealm==='V'?'Lage wie auf der Karte im Spiel. Tipp ein Gebiet an, um nur seine Funde zu sehen – oder setz mit „Markieren“ eigene Häuser, Obstbäume und mehr.':
     fRealm==='H'?'Für den Honigschimmerwald kenne ich nur die englischen Gebietsnamen und noch keine Funde – trag sie gern unten selbst ein.':
     fRealm==='K'?'„Königreich Oublié“ und seine Orte heißen hier noch englisch – sag mir die deutschen Namen von deiner Karte, dann tausche ich sie aus. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
@@ -489,41 +498,68 @@ $('fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').v
 /* ---------- Karte zeichnen + eigene Markierungen ---------- */
 const BCOL={vergessen:'#cbb9ec',sonnige:'#f5c9a4',eisige:'#e4eefb',lichtung:'#a6d09d',platz:'#f3e4bd',wald:'#97cc93',wiese:'#c6e7a3',strand:'#f6e1b0',
   E1:'#d9cbe8',E2:'#f2cda0',E3:'#a6d39f',S0:'#eadcc2',S1:'#a9c1ea',S2:'#f3b57a',W1:'#b8da8c',W2:'#c39b9b',W3:'#e3e9f4',K1:'#a3d68d',K2:'#f4c6dc',K3:'#8bd5c2',H1:'#c9dc8c'};
-const PT={haus:['🏠','Bewohnerhaus'],baum:['🌳','Obstbaum'],strauch:['🫐','Obststrauch'],brunnen:['⛲','Wunschbrunnen'],stand:['🥕','Goofys Stand'],truhe:['🎁','Truhe'],eigen:['⭐','Eigenes']};
+const PT={mine:['⛏️','Abbaustelle'],haus:['🏠','Bewohnerhaus'],baum:['🌳','Obstbaum'],strauch:['🫐','Obststrauch'],brunnen:['⛲','Wunschbrunnen'],stand:['🥕','Goofys Stand'],truhe:['🎁','Truhe'],eigen:['⭐','Eigenes']};
 let marking=false,LAY={};try{LAY=JSON.parse(localStorage.getItem('ddv-layers')||'{}')||{}}catch(e){}
 const layOn=t=>LAY[t]!==false;
-function drawMap(cnt){const ids=FR[fRealm]||[],big=fRealm==='V'?[17,14]:[13,11];
+const IMG={};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('ddv-karten',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function imgGet(k){return idb().then(db=>new Promise(res=>{const q=db.transaction('k').objectStore('k').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})).catch(()=>null)}
+function imgPut(k,v){return idb().then(db=>new Promise(res=>{const t=db.transaction('k','readwrite');v?t.objectStore('k').put(v,k):t.objectStore('k').delete(k);t.oncomplete=res}))}
+Object.keys(REALMS).forEach(k=>imgGet(k).then(v=>{if(v){IMG[k]=v;if(fRealm===k&&!$('sMat').hidden)renderFund()}}));
+const bgOf=()=>IMG[fRealm]?1:0;
+function nearestBiome(x,y){let best='',d=1e9;for(const id of FR[fRealm]||[]){const b=FB[id],dd=(b.x-x)**2+(b.y-y)**2;if(dd<d){d=dd;best=id}}return best}
+function mineText(p){const b=FB[p.b];if(!b)return'Gebiet wählen';const xs=fItems().filter(it=>(it.c==='g'||it.c==='e')&&!/Graben/.test(it.note)&&it.b.includes(p.b));
+  return `<u>${esc(b.n)}</u><br>`+(xs.length?xs.map(it=>(fGot(it)?'✓ ':'○ ')+esc(it.n)).join('<br>'):'noch keine Funde bekannt')}
+function drawMap(cnt){const ids=FR[fRealm]||[],big=fRealm==='V'?[17,14]:[13,11],im=IMG[fRealm];
+  if(im){const mc=$('fMap');mc.classList.add('img');mc.style.backgroundImage=`url(${im.src})`;mc.style.aspectRatio=im.w+'/'+im.h;
+    const pins=S.pins.filter(p=>p.r===fRealm&&(p.bg||0)===1&&layOn(p.t)).map(pinHTML).join('');
+    mc.innerHTML=pins;$('fBChips').hidden=false;$('fBChips').innerHTML=ids.map(id=>{const h=cnt.filter(it=>it.b.includes(id)),d=h.filter(fGot).length;return `<button class="chip" data-fb="${id}" aria-pressed="${fBiome===id}">${esc(FB[id].n)} · ${d}/${h.length}</button>`}).join('');
+    toolsUI();return}
+  $('fMap').classList.remove('img');$('fMap').style.backgroundImage='';$('fMap').style.aspectRatio='';$('fBChips').hidden=true;
   const land=ids.map(id=>{const b=FB[id];return `<ellipse cx="${b.x}" cy="${b.y}" rx="${big[0]}" ry="${big[1]}" fill="${BCOL[id]||BCOL[b.g]||'#cfe8b0'}"/>`}).join('');
   const labs=Object.values(FG).filter(g=>g.r===fRealm&&g.n).map(g=>{const bs=g.b.map(i=>FB[i]);const x=bs.reduce((a,b)=>a+b.x,0)/bs.length,y=Math.min(...bs.map(b=>b.y))-9;return `<span class="rlab" style="left:${x}%;top:${Math.max(4,y)}%">${esc(g.n)}</span>`}).join('');
-  const pins=S.pins.filter(p=>p.r===fRealm&&layOn(p.t)).map(p=>`<button class="mpin" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(PT[p.t][1]+(p.l?': '+p.l:''))}"><i><span>${PT[p.t][0]}</span></i>${p.l?`<b>${esc(p.l)}</b>`:''}</button>`).join('');
+  const pins=S.pins.filter(p=>p.r===fRealm&&!(p.bg||0)&&layOn(p.t)).map(pinHTML).join('');
   $('fMap').innerHTML=`<svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter></defs><g filter="url(#soft)">${land}</g></svg>`
     +(fRealm==='V'?'<svg class="castle" style="left:57%;top:39%" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2-2 2 2v3h2V6l2-3 2 3v6h2V9l2-2 2 2v12z" fill="var(--lila)"/></svg>':'')
     +labs+ids.map(id=>bp(id,cnt)).join('')+pins;
+  toolsUI()}
+function pinHTML(p){const mine=p.t==='mine';return `<button class="mpin${mine?' mine':''}" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(PT[p.t][1]+(p.l?': '+p.l:''))}"><i><span>${PT[p.t][0]}</span></i>${mine?`<b>${mineText(p)}</b>`:p.l?`<b>${esc(p.l)}</b>`:''}</button>`}
+function toolsUI(){
+  $('fImgDel').hidden=!IMG[fRealm];$('fImgBtn').firstChild.textContent=IMG[fRealm]?'🖼 Bild ändern':'🖼 Meine Karte';
   $('fMap').classList.toggle('marking',marking);
   $('fMark').setAttribute('aria-pressed',marking);$('fMark').textContent=marking?'✓ Markieren an':'📍 Markieren';$('fMark').classList.toggle('rosa',marking);$('fMark').classList.toggle('ghost',!marking);
-  const n=S.pins.filter(p=>p.r===fRealm).length;
-  $('fLayers').innerHTML=Object.entries(PT).filter(([t])=>S.pins.some(p=>p.r===fRealm&&p.t===t)).map(([t,[e,n]])=>`<button class="lay" data-lay="${t}" aria-pressed="${layOn(t)}" aria-label="${n} ein/aus" title="${n}">${e}</button>`).join('');
+  const n=S.pins.filter(p=>p.r===fRealm&&(p.bg||0)===bgOf()).length;
+  $('fLayers').innerHTML=Object.entries(PT).filter(([t])=>S.pins.some(p=>p.r===fRealm&&(p.bg||0)===bgOf()&&p.t===t)).map(([t,[e,n]])=>`<button class="lay" data-lay="${t}" aria-pressed="${layOn(t)}" aria-label="${n} ein/aus" title="${n}">${e}</button>`).join('');
   $('fBigHint').textContent=marking?'Tipp auf die Karte, um etwas zu setzen. Markierungen ziehen zum Verschieben, antippen zum Ändern.':`${n} eigene Markierung${n===1?'':'en'} hier · mit zwei Fingern zoomen, wischen zum Verschieben.`}
 const mpos=e=>{const r=$('fMap').getBoundingClientRect();return[Math.max(1,Math.min(99,(e.clientX-r.left)/r.width*100)),Math.max(1,Math.min(99,(e.clientY-r.top)/r.height*100))].map(v=>Math.round(v*10)/10)};
 let drag=null,justDragged=false;
-$('fMap').addEventListener('pointerdown',e=>{const p=e.target.closest('.mpin');if(!p)return;if(!marking){p.classList.toggle('show');return}
+$('fMap').addEventListener('pointerdown',e=>{const p=e.target.closest('.mpin');if(!p)return;if(!marking){const was=p.classList.contains('show');document.querySelectorAll('.mpin.mine.show').forEach(x=>x.classList.remove('show'));p.classList.toggle('show',!was);return}
   e.preventDefault();drag={el:p,id:p.dataset.pin,x0:e.clientX,y0:e.clientY,moved:false};p.setPointerCapture(e.pointerId)});
 $('fMap').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.moved=true;drag.el.classList.add('drag');const [x,y]=mpos(e);drag.el.style.left=x+'%';drag.el.style.top=y+'%'});
 $('fMap').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');justDragged=true;setTimeout(()=>{justDragged=false},50);
   const p=S.pins.find(x=>x.id===d.id);if(!p)return;if(d.moved){[p.x,p.y]=mpos(e);save()}else openPin(p)});
 $('fMap').addEventListener('click',e=>{if(!marking||justDragged||e.target.closest('.mpin,.bp'))return;const [x,y]=mpos(e);openPin(null,x,y)});
 $('fMark').addEventListener('click',()=>{marking=!marking;renderFund()});
+$('fImg').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const sc=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);const v={src:c.toDataURL('image/jpeg',.85),w:c.width,h:c.height};
+    IMG[fRealm]=v;imgPut(fRealm,v);fBiome='';renderFund()};
+  im.onerror=()=>{alert('Das Bild konnte nicht geladen werden.')};im.src=url});
+$('fImgDel').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich entfernen?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Bild entfernen'},4000);return}
+  delete IMG[fRealm];imgPut(fRealm,null);delete b.dataset.sure;b.textContent='Bild entfernen';renderFund()});
 $('fBig').addEventListener('click',()=>{$('fWrap').classList.add('big');document.body.style.overflow='hidden';renderFund();const sc=document.querySelector('#fWrap .mscroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2});
 $('fSmall').addEventListener('click',()=>{$('fWrap').classList.remove('big');document.body.style.overflow='';marking=false;renderFund()});
 $('fLayers').addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(!b)return;LAY[b.dataset.lay]=!layOn(b.dataset.lay);try{localStorage.setItem('ddv-layers',JSON.stringify(LAY))}catch(e){}renderFund()});
 /* Dialog */
-let pinEdit=null,pinNew=null,pinType='haus';
+let pinEdit=null,pinNew=null,pinType='mine',LAST_PT='';
 $('pinTypes').innerHTML=Object.entries(PT).map(([t,[e,n]])=>`<button type="button" class="chip" data-pt="${t}">${e} ${n}</button>`).join('');
 {const dl=document.createElement('datalist');dl.id='fruitList';dl.innerHTML=[...new Set(ING.map(iname))].sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}">`).join('');document.body.appendChild(dl)}
 function pinTypeUI(){document.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===pinType));
-  $('pinVill').hidden=pinType!=='haus';const fr=pinType==='baum'||pinType==='strauch';$('pinLabel').setAttribute('list',fr?'fruitList':'');
+  $('pinVill').hidden=pinType!=='haus';$('pinBiome').hidden=pinType!=='mine';$('pinLabel').hidden=pinType==='mine';const fr=pinType==='baum'||pinType==='strauch';$('pinLabel').setAttribute('list',fr?'fruitList':'');
   $('pinLabel').placeholder=pinType==='haus'?'… oder Name selbst eintippen':fr?'Welches Obst? z. B. Apfel':'Notiz (optional)'}
-function openPin(p,x,y){pinEdit=p;pinNew=p?null:{x,y};pinType=p?p.t:'haus';
+function openPin(p,x,y){pinEdit=p;pinNew=p?null:{x,y};pinType=p?p.t:(LAST_PT||'mine');
+  $('pinBiome').innerHTML='<option value="">In welchem Gebiet?</option>'+(FR[fRealm]||[]).map(id=>`<option value="${id}">${esc(FB[id].n)}</option>`).join('');
+  $('pinBiome').value=p?(p.b||''):(bgOf()?'':nearestBiome(x,y));
   const on=V.filter(v=>vs(v.en).on),off=V.filter(v=>!vs(v.en).on);const used=new Set(S.pins.filter(q=>q.t==='haus'&&q!==p).map(q=>q.l));
   const opt=v=>`<option${used.has(v.de)?' disabled':''}>${esc(v.de)}</option>`;
   $('pinVill').innerHTML='<option value="">Bewohner wählen …</option>'+(on.length?`<optgroup label="Im Tal">${on.map(opt).join('')}</optgroup>`:'')+`<optgroup label="${on.length?'Weitere':'Alle Bewohner'}">${off.map(opt).join('')}</optgroup>`;
@@ -533,8 +569,10 @@ function openPin(p,x,y){pinEdit=p;pinNew=p?null:{x,y};pinType=p?p.t:'haus';
 $('pinTypes').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;pinType=b.dataset.pt;pinTypeUI()});
 $('pinCancel').addEventListener('click',()=>{$('pinDlg').hidden=true});
 $('pinSave').addEventListener('click',()=>{const l=(pinType==='haus'&&$('pinVill').value)||$('pinLabel').value.trim();
-  if(pinEdit){pinEdit.t=pinType;pinEdit.l=l}else S.pins.push({id:Date.now().toString(36),r:fRealm,x:pinNew.x,y:pinNew.y,t:pinType,l});
-  LAY[pinType]=true;save();$('pinDlg').hidden=true;renderFund()});
+  if(pinType==='mine'&&!$('pinBiome').value){$('pinBiome').focus();return}
+  if(pinEdit){pinEdit.t=pinType;pinEdit.l=l}else S.pins.push({id:Date.now().toString(36),r:fRealm,x:pinNew.x,y:pinNew.y,t:pinType,l,bg:bgOf(),b:pinType==='mine'?$('pinBiome').value:''});
+  if(pinEdit&&pinType==='mine')pinEdit.b=$('pinBiome').value;
+  LAY[pinType]=true;LAST_PT=pinType;save();$('pinDlg').hidden=true;renderFund()});
 $('pinDel').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich löschen?';return}S.pins=S.pins.filter(x=>x!==pinEdit);save();$('pinDlg').hidden=true;renderFund()});
 segs('sseg',{kat:['sKat',renderCats],zut:['sZut',renderIng],mat:['sMat',renderFund]});
 
