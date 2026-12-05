@@ -5,104 +5,140 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dreamlight">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mein Valley">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" id="touchIcon" href="icon.svg">
-<script>/* iPhone braucht ein PNG-Symbol: aus icon.svg zeichnen */(function(){var i=new Image();i.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=180;c.getContext("2d").drawImage(i,0,0,180,180);document.getElementById("touchIcon").href=c.toDataURL("image/png")}catch(e){}};i.src="icon.svg"})()</script>
-<meta name="theme-color" content="#1d1240">
-<title>Dreamlight Begleiter</title>
+<script>(function(){var i=new Image();i.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=180;c.getContext("2d").drawImage(i,0,0,180,180);document.getElementById("touchIcon").href=c.toDataURL("image/png")}catch(e){}};i.src="icon.svg"})()</script>
+<meta name="theme-color" content="#f3e9ff">
+<title>Mein Valley</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: verspielt, warm, wie ein Spielbegleiter – aber aufgeräumt
-   IDEA: Kochbuch + Sammelheft aus dem Tal, unter einem Nachthimmel voller Dreamlight
-   PICTURE: das Werkzeug selbst; große Daumen-Ziele, Tab-Leiste unten wie eine iPhone-App
-   COLOUR+TYPE: Nachtviolett, Dreamlight-Türkis, Sternengold; Fredoka + Nunito
-   LAYOUT: kompakter Kopf mit Fortschritt, Inhalt, feste Leiste unten (Safe Area) */
-:root{color-scheme:light dark;--bg:light-dark(#f5f0ff,#140d29);--card:light-dark(#fff,#211843);--ink:light-dark(#22153f,#efe9ff);--mute:light-dark(#6b5c8f,#a99bd0);--line:light-dark(#e2d8f7,#33285a);--night:#2a1b56;--dl:light-dark(#0f8f81,#6ee7d8);--gold:#ffc94a;--chip:light-dark(#efe8ff,#2b2152);--miss:light-dark(#ffe0e7,#4a2236)}
+/* VOICE: süß, verspielt, liebevoll – wie ein Sammelalbum
+   IDEA: das eigene Sammelheft vom Tal: runde Pastellkacheln, Sternchen, Fortschrittsringe
+   PICTURE: großer Fortschrittsring „Alle Bereiche“ oben, darunter die Gebiete als Kacheln
+   COLOUR+TYPE: Lila pastell, Rosa, Minze, Gold; Fredoka + Nunito
+   LAYOUT: Kopf, Inhalt, feste Tab-Leiste unten (Safe Area) */
+:root{color-scheme:light dark;--bg:light-dark(#f8f1ff,#1a1230);--card:light-dark(#fff,#271d45);--soft:light-dark(#efe3ff,#33275a);--ink:light-dark(#3b2566,#f3ecff);--mute:light-dark(#8a76b0,#b3a3d8);--line:light-dark(#e6d8fb,#3d3068);--lila:#a77ff0;--deep:light-dark(#6c45c4,#c7a8ff);--rosa:#ff9fcf;--mint:#7fdcc4;--gold:#ffc94a;--miss:light-dark(#ffe1ef,#4b2442)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:radial-gradient(ellipse at 85% -20%,#5a38a8 0%,transparent 60%),linear-gradient(180deg,#1d1240,#2a1b56);color:#f3eeff;padding:calc(18px + env(safe-area-inset-top)) 0 18px;position:relative;overflow:hidden}
-.hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.hero h1{font-size:clamp(26px,6vw,40px)}
-.sync{font-size:13px;color:#cfc3f2;margin-top:4px;background:#ffffff18;border:0;border-radius:999px;padding:6px 12px;min-height:32px}
-.meter{flex:1 1 220px;max-width:340px}
-.meter b{font:600 30px/1 Fredoka,sans-serif;color:var(--gold)}.meter small{color:#cfc3f2}
-.bar{height:9px;border-radius:9px;background:#ffffff22;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#6ee7d8,#ffc94a);border-radius:9px;transition:width .5s}
+.top{padding:calc(16px + env(safe-area-inset-top)) 0 8px;background:linear-gradient(180deg,light-dark(#efe1ff,#241a40),transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:clamp(26px,6.5vw,38px);white-space:nowrap;color:var(--deep);display:flex;align-items:center;gap:8px}
+.top h1 svg{width:30px;height:30px}
+.sync{font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;font-weight:700}
 </style>
-<header class="hero"><svg id="sky" aria-hidden="true"></svg>
-<div class="wrap"><div><h1>Dreamlight Begleiter</h1><button class="sync" id="sync" type="button">Lade …</button></div>
-<div class="meter"><b id="mNum">0</b> <small id="mTxt"></small><div class="bar"><i id="mBar" style="width:0"></i></div></div></div>
-</header>
+<header class="top"><div class="wrap"><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="var(--gold)"/></svg>Mein Valley</h1><button class="sync" id="sync" type="button">Lade …</button></div></header>
 
 <style>
-main{padding:18px 0 32px}.view[hidden]{display:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+main{padding:12px 0 32px}.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 6px 18px light-dark(#a77ff01f,#0003)}
 .hint{color:var(--mute);font-size:14px;margin:4px 0 12px}
-.inp{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:46px}
+.inp{width:100%;font-size:16px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft);min-height:46px}
 select.inp{width:auto;flex:1 1 140px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--night);color:#fff;font-weight:700}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#2a1b56}
-.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:transparent;border-radius:10px;min-height:42px;font-weight:700;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0002}
-.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin:16px 0 10px}
-.head h2{font-size:22px}
+.btn{border:0;border-radius:14px;padding:10px 16px;min-height:44px;background:var(--lila);color:#fff;font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.rosa{background:var(--rosa);color:#4a1a35}
+.seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;gap:4px;margin-bottom:14px;overflow-x:auto}
+.seg button{flex:1 0 auto;border:0;background:transparent;border-radius:14px;min-height:42px;padding:0 12px;font-weight:800;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--deep);box-shadow:0 2px 6px #a77ff033}
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin:20px 0 10px}
+.head h2{font-size:22px;color:var(--deep)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.empty{color:var(--mute);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.empty{color:var(--mute);padding:22px;text-align:center;border:2px dashed var(--line);border-radius:22px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 13px;font-size:15px;min-height:40px}
-.chip[aria-pressed=true]{background:var(--dl);border-color:var(--dl);color:#081a18;font-weight:700}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:15px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff;font-weight:800}
 .chip.any{border-style:dashed}
-.grp{font:600 14px Fredoka,sans-serif;color:var(--mute);margin:16px 0 8px;display:flex;justify-content:space-between}
-.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.rc.done{border-color:var(--dl)}.rc h3{font-size:17px}
-.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
-.stars{color:var(--gold);white-space:nowrap}
-.ings{display:flex;flex-wrap:wrap;gap:4px}
-.ing{font-size:13px;padding:2px 8px;border-radius:8px;background:var(--chip)}
-.ing.miss{background:var(--miss)}.ing.any{font-style:italic}
-.en{font:700 10px Nunito,sans-serif;border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--mute);vertical-align:middle}
-.tick{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px;cursor:pointer}
-.tick input,.ck{width:24px;height:24px;accent-color:var(--dl);flex:none}
+.grp{font:600 15px Fredoka,sans-serif;color:var(--deep);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.grp span:last-child{font:700 13px Nunito,sans-serif;color:var(--mute)}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lila),var(--rosa));border-radius:9px;transition:width .5s}
+.en{font:800 10px Nunito,sans-serif;border:1px solid var(--line);border-radius:6px;padding:0 4px;color:var(--mute);vertical-align:middle}
+.ck{width:24px;height:24px;accent-color:var(--lila);flex:none}
+.x{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:40px;font-size:14px;font-weight:700}
 </style>
 <main class="wrap">
 
-<section class="view" id="v-kochen">
-<div class="seg" role="group" aria-label="Ansicht"><button data-seg="cook" aria-pressed="true">Kochbar</button><button data-seg="ing" aria-pressed="false">Zutaten abhaken</button></div>
-<div id="cookPane">
-<div class="row"><select class="inp" id="cMode" aria-label="Anzeige"><option value="new">Neu & kochbar</option><option value="all">Alles Kochbare</option><option value="near">Fehlt 1 Zutat</option></select>
+<!-- ================= START ================= -->
+<section class="view" id="v-start">
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(135deg,light-dark(#e9d9ff,#33275a),light-dark(#ffe3f1,#3a2350));border:0}
+.ring{width:132px;height:132px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 34px Fredoka,sans-serif;color:var(--deep)}
+.hero h2{font-size:24px;color:var(--deep)}
+.hero p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pin{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:800;color:var(--deep)}
+.pin input{width:76px;text-align:center;min-height:40px;padding:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:8px}
+.tile .t{font:600 15px Fredoka,sans-serif;line-height:1.2;min-height:2.4em}
+.tile .v{display:flex;align-items:center;gap:6px;font:700 22px Fredoka,sans-serif;color:var(--deep)}
+.tile .v input{width:64px;font:700 20px Fredoka,sans-serif;color:var(--deep);border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:4px 6px;text-align:right}
+.tile.done{background:linear-gradient(135deg,light-dark(#fff6d6,#3b3220),var(--card));border-color:var(--gold)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;text-decoration:none;color:inherit;display:grid;gap:4px}
+.stat b{font:700 26px Fredoka,sans-serif;color:var(--deep)}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.c1{background:light-dark(#efe3ff,#30245a)}.stat.c2{background:light-dark(#ffe6f3,#3d2347)}.stat.c3{background:light-dark(#dcf7ef,#1f3a3a)}.stat.c4{background:light-dark(#fff3cf,#3a3220)}
+@media(max-width:420px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.ring{width:120px;height:120px}}
+</style>
+<div class="card hero">
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--card)" stroke-width="14"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#a77ff0"/><stop offset="1" stop-color="#ff9fcf"/></linearGradient></defs></svg><b id="ringNum">0%</b></div>
+<div><h2>Mein Spielstand</h2><p id="gameDate">Werte aus deiner Sammlung im Spiel – tipp eine Zahl an, um sie zu ändern.</p>
+<label class="pin">Alle Bereiche <input class="inp" id="allPct" type="number" inputmode="numeric" min="0" max="100"> %</label></div>
+</div>
+<div class="head"><h2>Gebiete</h2><span class="hint" style="margin:0">Sammlung im Spiel, links</span></div>
+<div class="tiles" id="realmTiles"></div>
+<div class="head"><h2>Hier in der App</h2></div>
+<div class="tiles" id="appStats"></div>
+<div class="head"><h2>Heute</h2></div>
+<div id="todayBox"></div>
+</section>
+
+<!-- ================= SAMMLUNG ================= -->
+<section class="view" id="v-sammlung" hidden>
+<div class="seg" role="group" aria-label="Sammlung"><button data-sseg="kat" aria-pressed="true">Kategorien</button><button data-sseg="zut" aria-pressed="false">Zutaten</button><button data-sseg="mat" aria-pressed="false">Fundstücke</button></div>
+<div id="sKat">
+<p class="hint">Trag hier die Prozente aus dem Spiel ein (Sammlung → links „Alle Bereiche“ wählen). So siehst du jederzeit, wo noch etwas fehlt.</p>
+<div class="tiles" id="catTiles"></div>
+</div>
+<div id="sZut" hidden>
+<p class="hint">Hak einmal ab, welche Zutaten du schon entdeckt hast (Sammlung → Zutaten). Mengen spielen keine Rolle – damit weiß die App, was du kochen kannst.</p>
+<input class="inp" id="ingQ" type="search" placeholder="Zutat suchen …" autocomplete="off">
+<div class="grp"><span>Platzhalter „Beliebiges …“</span><span></span></div>
+<div class="chips" id="anyChips"></div>
+<div id="ingGroups"></div>
+</div>
+<div id="sMat" hidden>
+<div class="empty">Edelsteine, Erze, Erde, Sand, Blumen und Fische kommen zusammen mit der Karte: Dann siehst du hier, was du schon gefunden hast – und tippst dich direkt zum Fundort durch. Schick mir dafür gern noch die Karten der übrigen Gebiete.</div>
+</div>
+</section>
+
+<!-- ================= REZEPTE ================= -->
+<section class="view" id="v-rezepte" hidden>
+<div class="seg" role="group" aria-label="Rezepte"><button data-rseg="cook" aria-pressed="true">Kann ich kochen</button><button data-rseg="all" aria-pressed="false">Alle Rezepte</button></div>
+<div id="rCook">
+<div class="row"><select class="inp" id="cMode" aria-label="Anzeige"><option value="new">Neu für die Sammlung</option><option value="all">Alles Kochbare</option><option value="near">Fehlt 1 Zutat</option></select>
 <select class="inp" id="cRealm" aria-label="Gebiet"></select></div>
 <div class="head"><h2 id="cookTitle">Kochbar</h2></div>
 <div class="list" id="cookList"></div>
 <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" id="cMore" hidden>Mehr anzeigen</button></div>
 </div>
-<div id="ingPane" hidden>
-<p class="hint">Hak einmal ab, welche Zutaten du im Spiel schon entdeckt hast (Sammlung → Zutaten). Mengen spielen keine Rolle.</p>
-<input class="inp" id="ingQ" type="search" placeholder="Zutat suchen …" autocomplete="off">
-<div class="grp"><span>Platzhalter „Beliebiges …“</span></div>
-<div class="chips" id="anyChips"></div>
-<div id="ingGroups"></div>
-</div>
-</section>
-
-<section class="view" id="v-rezepte" hidden>
+<div id="rAll" hidden>
 <input class="inp" id="rq" type="search" placeholder="Rezept oder Zutat suchen …">
 <div class="row" style="margin-top:8px">
 <select class="inp" id="rRealm" aria-label="Gebiet"></select>
@@ -110,44 +146,51 @@ select.inp{width:auto;flex:1 1 140px}
 <select class="inp" id="rStars" aria-label="Sterne"><option value="">Alle Sterne</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
 <select class="inp" id="rDone" aria-label="Status"><option value="">Gekocht & offen</option><option value="no">Noch nicht gekocht</option><option value="yes">Schon gekocht</option></select>
 </div>
-<div class="realms" id="realmBars"></div>
 <div class="head"><h2 id="rTitle">Rezepte</h2></div>
 <div class="list" id="rList"></div>
 <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" id="rMore" hidden>Mehr anzeigen</button></div>
+</div>
 </section>
 <style>
-.realms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 16px;margin-top:14px}
-.realms div{font-size:13px}.realms span{float:right;color:var(--mute);font-variant-numeric:tabular-nums}
-.realms .bar{background:var(--chip);height:7px;margin-top:3px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.rc.done{border-color:var(--mint);background:linear-gradient(135deg,light-dark(#ecfbf6,#1f3a3a),var(--card))}.rc h3{font-size:17px}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.stars{color:var(--gold);white-space:nowrap}
+.ings{display:flex;flex-wrap:wrap;gap:4px}
+.ing{font-size:13px;padding:2px 9px;border-radius:10px;background:var(--soft)}
+.ing.miss{background:var(--miss)}.ing.any{font-style:italic}
+.tick{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:15px;min-height:40px;cursor:pointer;font-weight:700}
 </style>
 
+<!-- ================= BEWOHNER ================= -->
 <section class="view" id="v-bewohner" hidden>
-<div class="seg" role="group" aria-label="Bewohner-Ansicht"><button data-vseg="today" aria-pressed="true">Heute</button><button data-vseg="all" aria-pressed="false">Alle Bewohner</button></div>
+<div class="seg" role="group" aria-label="Bewohner-Ansicht"><button data-vseg="today" aria-pressed="true">Lieblinge heute</button><button data-vseg="all" aria-pressed="false">Alle Bewohner</button></div>
 <div id="vToday"></div>
 <div id="vAll" hidden>
 <div class="row"><input class="inp" id="vq" type="search" placeholder="Bewohner suchen …" style="flex:2 1 200px">
-<select class="inp" id="vRole" aria-label="Rolle"><option value="">Alle Rollen</option></select>
+<select class="inp" id="vRole" aria-label="Rolle"></select>
 <select class="inp" id="vShow" aria-label="Filter"><option value="">Alle</option><option value="on">Im Tal</option><option value="off">Noch nicht im Tal</option></select></div>
 <div id="vList"></div>
 </div>
 </section>
 <style>
-.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:8px}
 .vc.off{opacity:.6}.vc h3{font-size:18px}
 .vtop{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.lvl{display:flex;align-items:center;gap:6px}.lvl button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-weight:700;font-size:18px}
-.lvl b{min-width:52px;text-align:center;font:600 16px Fredoka}
-.fav{display:flex;gap:8px;align-items:center}
-.fav .inp{min-height:42px;padding:8px 12px;flex:1}.fav .badge{flex:none;max-width:45%;white-space:normal}
-.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap}
-.badge.ok{background:color-mix(in srgb,var(--dl) 28%,transparent)}.badge.no{background:var(--miss)}
+.lvl{display:flex;align-items:center;gap:6px}.lvl button{width:40px;height:40px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:18px}
+.lvl b{min-width:58px;text-align:center;font:600 16px Fredoka,sans-serif}
+.fav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fav .inp{min-height:42px;padding:8px 12px;flex:1 1 160px}
+.badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:10px}
+.badge.ok{background:light-dark(#dcf7ef,#1f3a3a)}.badge.no{background:var(--miss)}
 .hist{font-size:13px;color:var(--mute)}
 </style>
 
+<!-- ================= DEKO ================= -->
 <section class="view" id="v-deko" hidden>
-<form class="panel" id="dForm">
-<h2 style="font-size:20px">Deko-Objekt hinzufügen</h2>
-<p class="hint">Trag Objekte so ein, wie sie im Spiel heißen. Daraus wird später dein Planer.</p>
+<form class="card" id="dForm">
+<h2 style="font-size:20px;color:var(--deep)">Deko-Stück hinzufügen</h2>
+<p class="hint">So eintragen, wie es im Spiel heißt. Daraus wird später dein Deko-Planer.</p>
 <input class="inp" id="dName" required placeholder="z. B. Gartenbank aus Holz">
 <div class="row" style="margin-top:8px"><select class="inp" id="dCat" aria-label="Kategorie"></select><select class="inp" id="dSrc" aria-label="Herkunft"></select></div>
 <div class="row" style="margin-top:10px"><button class="btn" type="submit">Hinzufügen</button></div>
@@ -157,14 +200,14 @@ select.inp{width:auto;flex:1 1 140px}
 <div id="dList" style="display:grid;gap:8px"></div>
 </section>
 <style>
-.di{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.di .t{flex:1}.di small{display:block;color:var(--mute);font-size:13px}
-.x{border:0;background:transparent;color:var(--mute);min-width:44px;min-height:44px;font-size:14px}
+.di{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.di .t{flex:1;font-weight:700}.di small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 </style>
 
+<!-- ================= QUESTS ================= -->
 <section class="view" id="v-quests" hidden>
-<form class="panel" id="qForm">
-<h2 style="font-size:20px">Quest eintragen</h2>
+<form class="card" id="qForm">
+<h2 style="font-size:20px;color:var(--deep)">Quest eintragen</h2>
 <input class="inp" id="qName" required placeholder="Quest-Name wie im Spiel" style="margin-top:10px">
 <input class="inp" id="qWho" placeholder="Figur / Gebiet (optional)" style="margin-top:8px">
 <textarea class="inp" id="qNote" rows="2" placeholder="Wo hängst du fest? (optional)" style="margin-top:8px"></textarea>
@@ -174,36 +217,35 @@ select.inp{width:auto;flex:1 1 140px}
 <div id="qList" style="display:grid;gap:10px"></div>
 </section>
 <style>
-.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.q.done{opacity:.6}.q h3{font-size:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}.q.done{opacity:.6}.q h3{font-size:18px}
 .q .note{margin:6px 0 0;color:var(--mute);font-size:14px;white-space:pre-wrap}.q .row{margin-top:10px}.q .btn{min-height:40px;padding:8px 13px;font-size:14px}
-.ans{margin-top:10px;padding:12px;border-radius:12px;background:var(--chip);white-space:pre-wrap;font-size:15px}
-.ans small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
-a.wl{color:var(--dl);font-weight:700;font-size:14px;padding:8px 4px}
-footer{font-size:13px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--dl)}
+a.wl{color:var(--deep);font-weight:800;font-size:14px;padding:8px 4px}
+footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--deep)}
 </style>
 </main>
-<footer class="wrap">Rezeptdaten: <a href="https://dreamlightvalleywiki.com/Cooking">Dreamlight Valley Wiki</a> (CC BY-NC-SA 4.0); deutsche Namen: GIGA und playnews.gg. Tipp oben auf den Speicher-Status für Sicherung und weitere Geräte. Stand Dezember 2026. „EN“ = deutscher Spielname noch nicht bekannt. Kein offizielles Produkt von Disney oder Gameloft.</footer>
+<footer class="wrap">Rezeptdaten: <a href="https://dreamlightvalleywiki.com/Cooking">Dreamlight Valley Wiki</a> (CC BY-NC-SA 4.0); deutsche Namen: GIGA, playnews.gg und deine Screenshots. „EN“ = deutscher Spielname noch nicht bekannt. Tipp oben auf den Speicher-Status für Sicherung und weitere Geräte. Kein offizielles Produkt von Disney oder Gameloft.</footer>
 
 <style>
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font:600 11px Nunito,system-ui,sans-serif;padding:6px 0;min-height:52px;border-radius:12px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px max(4px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font:800 10.5px Nunito,system-ui,sans-serif;padding:6px 0;min-height:52px;border-radius:14px}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a[aria-current]{color:var(--ink)}.tabbar a[aria-current] svg{stroke:var(--dl)}
+.tabbar a[aria-current]{color:var(--deep);background:var(--soft)}
 </style>
 <nav class="tabbar" aria-label="Bereiche">
-<a href="#kochen"><svg viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>Kochen</a>
-<a href="#rezepte"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Rezepte</a>
+<a href="#start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+<a href="#sammlung"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg>Sammlung</a>
+<a href="#rezepte"><svg viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>Rezepte</a>
 <a href="#bewohner"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Bewohner</a>
 <a href="#deko"><svg viewBox="0 0 24 24"><path d="M4 20v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6M4 16h16M7 11V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/></svg>Deko</a>
 <a href="#quests"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>Quests</a>
 </nav>
 
 <style>
-.dlg{position:fixed;inset:0;z-index:20;background:#0008;display:grid;place-items:end center;padding:12px}
-.dlg[hidden]{display:none}.dlg .panel{width:100%;max-width:520px;max-height:85vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
-.dlg h2{font-size:20px}.dlg h3{font-size:16px;margin-top:16px}
+.dlg{position:fixed;inset:0;z-index:20;background:#2a174a88;display:grid;place-items:end center;padding:12px}
+.dlg[hidden]{display:none}.dlg .card{width:100%;max-width:520px;max-height:85vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom)}
+.dlg h2{font-size:20px;color:var(--deep)}.dlg h3{font-size:16px;margin-top:16px}
 </style>
-<div class="dlg" id="syncDlg" hidden role="dialog" aria-modal="true" aria-labelledby="syncH"><div class="panel">
+<div class="dlg" id="syncDlg" hidden role="dialog" aria-modal="true" aria-labelledby="syncH"><div class="card">
 <div class="row" style="justify-content:space-between"><h2 id="syncH">Speichern &amp; Geräte</h2><button class="btn ghost" id="syncClose" type="button">Fertig</button></div>
 <p class="hint">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert und online gesichert – wie beim Bücherregal.</p>
 <h3>Auf einem anderen Gerät öffnen (z. B. Mac)</h3>
@@ -221,7 +263,9 @@ footer{font-size:13px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const REALMS={V:'Dreamlight Valley',E:'Insel der Ewigkeit',S:'Tal der Geschichten',W:'Blütenwunsch-Berge',H:'Honigschimmerwald',K:'Meer der Erinnerungen'};
+const REALMS={V:'Dreamlight Valley',E:'Insel der Ewigkeit',S:'Tal der Geschichten',W:'Blütenwunsch-Berge',K:'Meer der Erinnerungen',H:'Honigschimmerwald'};
+const REALM0={V:100,E:57,S:73,W:54,K:34,H:68,all:84};
+const CATS0=['Erinnerungen','Charaktere','Werkbank','Begleiter','Abenteuer-Begleiter','Fisch','Sammeln','Zutaten','Gericht','Edelsteine','Kleidungssets','Möbelsets','Zeitveränderung','Brettspiel','Schnipsel','Geschichten der Wissenshüterin','Aufgaben-Puzzle','Reittiere','Ausstellung'];
 const TYPES={A:'Vorspeise',E:'Hauptspeise',D:'Nachspeise'};
 const ANY={'Any Vegetable':'Beliebiges Gemüse','Any Fruit':'Beliebiges Obst','Any Fish':'Beliebiger Fisch','Any Seafood':'Beliebige Meeresfrüchte','Any Spice':'Beliebiges Gewürz','Any Grain':'Beliebiges Getreide','Any Sweet':'Beliebige Süßigkeit','Any Dairy or Oil':'Beliebiges Milchprodukt/Öl','Any Meat':'Beliebiges Fleisch'};
 const ROLES=['Angeln','Gärtnern','Bergbau','Graben','Sammeln'];
@@ -235,12 +279,14 @@ const ingRealm={};for(const r of R)for(const x of r.i)if(!ANY[x]&&!(x in ingReal
 for(const r of R)for(const x of r.i)if(!ANY[x]&&r.r==='V')ingRealm[x]='V';
 const V=(window.VILL||'').split('\n').filter(Boolean).map(l=>{const [r,de,en,film]=l.split('|');return{r,de,en,film}});
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dateDe=s=>{if(!s)return'';const [y,m,d]=s.split('-');return `${+d}.${+m}.${y}`};
 
 /* ---------- Zustand: auf dem Gerät + Firebase-Sicherung (wie Bücherregal) ---------- */
-let S={cooked:{},unl:{},quests:[],vill:{},deco:[],savedAt:0};
+let S;
+function adopt(d){d=d||{};S={cooked:d.cooked||{},unl:d.unl||d.have||{},quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],game:d.game||{realms:{...REALM0},cats:{},date:'2026-12-05'},savedAt:d.savedAt||0}}
+adopt(null);
 const LS='ddv-begleiter-v2',LSM='ddv-begleiter-sync';
-function adopt(d){if(!d)return;S={cooked:d.cooked||{},unl:d.unl||d.have||{},quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],savedAt:d.savedAt||0}}
-try{adopt(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l)adopt(l)}catch(e){}
 let M={};try{M=JSON.parse(localStorage.getItem(LSM)||'{}')||{}}catch(e){}
 const rid=n=>{const a='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=new Uint8Array(n);crypto.getRandomValues(r);for(const x of r)s+=a[x%a.length];return s};
 if(!M.client)M.client=rid(12);
@@ -262,52 +308,75 @@ function chunks(s,n){const o=[];for(let i=0;i<s.length;i+=n)o.push(s.slice(i,i+n
 let pushT=null,pulling=false;
 function save(){S.savedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,2000)}
 function push(){return cloud().then(()=>{const parts=chunks(JSON.stringify(S),450000),r=ref(),b=C.db.batch();parts.forEach((p,i)=>b.set(r.collection('parts').doc(String(i)),{d:p}));b.set(r,{type:'dreamlight',parts:parts.length,savedAt:S.savedAt,by:M.client,updatedAt:Date.now()},{merge:true});return b.commit()}).then(()=>sync('Gesichert · '+hm())).catch(e=>sync(/script|network|unavailable/.test(String(e&&(e.code||e.message)))?'Offline – wird später gesichert':'Auf diesem Gerät gespeichert'))}
-function pull(d){pulling=true;const r=ref();return r.collection('parts').get().then(q=>{const a=[];q.forEach(x=>{a[+x.id]=x.data().d});const st=JSON.parse(a.slice(0,d.parts).join(''));adopt(st);S.savedAt=d.savedAt;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}pulling=false;renderAll();sync('Mit anderem Gerät abgeglichen · '+hm())}).catch(()=>{pulling=false})}
+function pull(d){pulling=true;const r=ref();return r.collection('parts').get().then(q=>{const a=[];q.forEach(x=>{a[+x.id]=x.data().d});const st=JSON.parse(a.slice(0,d.parts).join(''));adopt(st);S.savedAt=d.savedAt;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}pulling=false;go();sync('Abgeglichen · '+hm())}).catch(()=>{pulling=false})}
 cloud().then(()=>{ref().onSnapshot(doc=>{const d=doc.data();if(!d){if(S.savedAt)push();else sync('Bereit');return}
   if(d.by===M.client||pulling)return;if((d.savedAt||0)>(S.savedAt||0))pull(d);else if((d.savedAt||0)<(S.savedAt||0))push();},()=>{});
   if(M.joined){M.joined=0;saveM()}sync('Gesichert · '+hm())}).catch(()=>sync('Auf diesem Gerät gespeichert'));
-/* Sync-Fenster */
-function openSync(){const link=location.origin+location.pathname+'#sync='+M.key;$('syncLink').value=link;$('syncDlg').hidden=false}
-$('sync').addEventListener('click',openSync);
+$('sync').addEventListener('click',()=>{$('syncLink').value=location.origin+location.pathname+'#sync='+M.key;$('syncDlg').hidden=false});
 $('syncClose').addEventListener('click',()=>{$('syncDlg').hidden=true});
 $('syncCopy').addEventListener('click',()=>{navigator.clipboard.writeText($('syncLink').value).then(()=>{$('syncCopy').textContent='Kopiert ✓'},()=>{$('syncLink').select()})});
 $('bakCopy').addEventListener('click',()=>{navigator.clipboard.writeText(JSON.stringify(S)).then(()=>{$('bakCopy').textContent='Kopiert ✓'},()=>{})});
-$('bakLoad').addEventListener('click',()=>{const t=$('bakText').value.trim();try{const d=JSON.parse(t);if(!d.cooked&&!d.unl)throw 0;adopt(d);save();renderAll();$('bakText').value='';$('bakLoad').textContent='Wiederhergestellt ✓'}catch(e){$('bakLoad').textContent='Das passt nicht – ganzen Text einfügen'}});
+$('bakLoad').addEventListener('click',()=>{const t=$('bakText').value.trim();try{const d=JSON.parse(t);if(!d.cooked&&!d.unl)throw 0;adopt(d);save();go();$('bakText').value='';$('bakLoad').textContent='Wiederhergestellt ✓'}catch(e){$('bakLoad').textContent='Das passt nicht – ganzen Text einfügen'}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-/* ---------- Himmel & Fortschritt ---------- */
-{let h='';for(let k=0;k<40;k++){const x=(k*137.5)%100,y=(k*61.8)%100;h+=`<circle cx="${x}%" cy="${y}%" r="${k%7?1.1:2}" fill="${k%5?'#fff':'#6ee7d8'}" opacity="${.25+(k%4)*.15}"/>`}$('sky').innerHTML=h}
-function progress(){const n=R.filter(r=>S.cooked[r.n]).length;$('mNum').textContent=n;$('mTxt').textContent=`von ${R.length} Rezepten gekocht`;$('mBar').style.width=(n/R.length*100)+'%';
-  $('realmBars').innerHTML=Object.entries(REALMS).map(([k,v])=>{const all=R.filter(r=>r.r===k),d=all.filter(r=>S.cooked[r.n]).length;return `<div>${esc(v)}<span>${d}/${all.length}</span><div class="bar"><i style="width:${d/all.length*100}%"></i></div></div>`}).join('')}
 
-/* ---------- Rezeptkarte ---------- */
+/* ---------- Hilfen ---------- */
 const unl=x=>!!S.unl[x];
 const missing=r=>[...new Set(r.i)].filter(x=>!unl(x));
+const vs=en=>S.vill[en]||(S.vill[en]={on:false,lvl:0,role:'',day:'',fav:['','',''],got:[0,0,0],hist:[]});
+const pct=v=>Math.max(0,Math.min(100,Math.round(+v||0)));
+function segs(attr,map){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));for(const [k,[el,fn]] of Object.entries(map)){$(el).hidden=k!==b.dataset[attr];if(k===b.dataset[attr])fn()}}))}
+
+/* ---------- Start ---------- */
+function renderStart(){const g=S.game;
+  const all=pct(g.realms.all);$('allPct').value=all;$('ringNum').textContent=all+'%';$('ringArc').style.strokeDashoffset=314.16*(1-all/100);
+  $('gameDate').textContent='Werte aus deiner Sammlung im Spiel · Stand '+dateDe(g.date)+' · tipp eine Zahl an, um sie zu ändern.';
+  $('realmTiles').innerHTML=Object.entries(REALMS).map(([k,v])=>{const p=pct(g.realms[k]);return `<div class="tile${p>=100?' done':''}"><div class="t">${esc(v)}</div><label class="v"><input type="number" inputmode="numeric" min="0" max="100" data-realm="${k}" value="${p}" aria-label="${esc(v)} in Prozent">%</label><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+  const cooked=R.filter(r=>S.cooked[r.n]).length,ingD=ING.filter(unl).length,on=V.filter(p=>vs(p.en).on),best=on.filter(p=>vs(p.en).lvl>=10).length,open=S.quests.filter(q=>!q.done).length;
+  const kb=R.filter(r=>!S.cooked[r.n]&&!missing(r).length).length;
+  $('appStats').innerHTML=[
+    ['c1','#rezepte',`${cooked}/${R.length}`,'Gerichte gekocht'],
+    ['c3','#rezepte',kb,'neue Gerichte kochbar'],
+    ['c2','#sammlung',`${ingD}/${ING.length}`,'Zutaten entdeckt'],
+    ['c1','#bewohner',`${on.length}/${V.length}`,'Bewohner im Tal'],
+    ['c4','#bewohner',best,'beste Freunde (Stufe 10)'],
+    ['c2','#quests',open,'offene Quests'],
+    ['c3','#deko',S.deco.length,'Deko-Stücke']].map(([c,h,b,s])=>`<a class="stat ${c}" href="${h}"><b>${b}</b><span>${s}</span></a>`).join('');
+  on.forEach(p=>rollDay(vs(p.en)));
+  const todo=on.filter(p=>{const v=vs(p.en);return v.fav.some((f,i)=>f&&!v.got[i])});
+  const noFav=on.filter(p=>!vs(p.en).fav.some(Boolean)).length;
+  $('todayBox').innerHTML=!on.length?'<div class="empty">Markier unter Bewohner, wer schon im Tal wohnt – dann siehst du hier jeden Tag, wem du noch ein Lieblingsgeschenk geben kannst.</div>'
+   :`<a class="card" href="#bewohner" style="display:block;text-decoration:none;color:inherit"><b style="font:600 18px Fredoka,sans-serif;color:var(--deep)">${todo.length?`${todo.length} Bewohner warten auf ihr Lieblingsgeschenk`:'Alle eingetragenen Lieblingsgeschenke sind verschenkt ♡'}</b><p class="hint" style="margin:6px 0 0">${todo.length?esc(todo.slice(0,6).map(p=>p.de).join(', '))+(todo.length>6?' …':''):''}${noFav?`${todo.length?' · ':''}Bei ${noFav} Bewohnern sind die Lieblinge von heute noch nicht eingetragen.`:''}</p></a>`}
+$('allPct').addEventListener('change',e=>{S.game.realms.all=pct(e.target.value);S.game.date=today();save();renderStart()});
+$('realmTiles').addEventListener('change',e=>{const k=e.target.dataset.realm;if(!k)return;S.game.realms[k]=pct(e.target.value);S.game.date=today();save();renderStart()});
+
+/* ---------- Sammlung ---------- */
+function renderCats(){const c=S.game.cats;
+  $('catTiles').innerHTML=CATS0.map(n=>{const has=c[n]!==undefined&&c[n]!=='';const p=has?pct(c[n]):0;return `<div class="tile${p>=100?' done':''}"><div class="t">${esc(n)}</div><label class="v"><input type="number" inputmode="numeric" min="0" max="100" data-cat="${esc(n)}" value="${has?p:''}" placeholder="–" aria-label="${esc(n)} in Prozent">%</label><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}
+$('catTiles').addEventListener('change',e=>{const n=e.target.dataset.cat;if(!n)return;if(e.target.value==='')delete S.game.cats[n];else S.game.cats[n]=pct(e.target.value);S.game.date=today();save();renderCats()});
+function renderIng(){const q=$('ingQ').value.trim().toLowerCase();
+  $('anyChips').innerHTML=Object.entries(ANY).map(([k,v])=>`<button class="chip any" data-u="${esc(k)}" aria-pressed="${unl(k)}">${esc(v)}</button>`).join('');
+  $('ingGroups').innerHTML=Object.entries(REALMS).map(([k,v])=>{const xs=ING.filter(x=>ingRealm[x]===k&&(!q||iname(x).toLowerCase().includes(q)||x.toLowerCase().includes(q))).sort((a,b)=>iname(a).localeCompare(iname(b),'de'));if(!xs.length)return'';const d=xs.filter(unl).length;
+    return `<div class="grp"><span>${esc(v)}</span><span>${d}/${xs.length} <button class="x" style="min-height:32px" data-all="${k}">alle</button></span></div><div class="chips">${xs.map(x=>`<button class="chip" data-u="${esc(x)}" aria-pressed="${unl(x)}">${esc(iname(x))}${DE_I[x]?'':' <span class="en">EN</span>'}</button>`).join('')}</div>`}).join('')||'<div class="empty">Keine Zutat gefunden.</div>'}
+$('sZut').addEventListener('click',e=>{const a=e.target.closest('[data-all]');if(a){const xs=ING.filter(x=>ingRealm[x]===a.dataset.all);const all=xs.every(unl);xs.forEach(x=>{if(all)delete S.unl[x];else S.unl[x]=1});save();renderIng();return}
+  const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;if(S.unl[k])delete S.unl[k];else S.unl[k]=1;b.setAttribute('aria-pressed',!!S.unl[k]);save()});
+$('ingQ').addEventListener('input',renderIng);
+segs('sseg',{kat:['sKat',renderCats],zut:['sZut',renderIng],mat:['sMat',()=>{}]});
+
+/* ---------- Rezepte ---------- */
 const stars=s=>'★'.repeat(s)+'<span style="opacity:.25">'+'★'.repeat(5-s)+'</span>';
-function card(r,mark){const ok=S.cooked[r.n];return `<article class="rc${ok?' done':''}"><h3>${esc(r.de)}${r.en?' <span class="en">EN</span>':''}</h3><div class="meta"><span class="stars" aria-label="${r.s} Sterne">${stars(r.s)}</span><span>${TYPES[r.t]}</span><span>${esc(REALMS[r.r])}</span></div><div class="ings">${r.i.map(x=>`<span class="ing${ANY[x]?' any':''}${mark&&!unl(x)?' miss':''}">${esc(iname(x))}</span>`).join('')}</div><label class="tick"><input type="checkbox" data-r="${esc(r.n)}"${ok?' checked':''}> schon gekocht</label></article>`}
-document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.r;if(n===undefined)return;if(e.target.checked)S.cooked[n]=1;else delete S.cooked[n];save();progress();e.target.closest('.rc').classList.toggle('done',e.target.checked)});
+function card(r,mark){const ok=S.cooked[r.n];return `<article class="rc${ok?' done':''}"><h3>${esc(r.de)}${r.en?' <span class="en">EN</span>':''}</h3><div class="meta"><span class="stars" aria-label="${r.s} Sterne">${stars(r.s)}</span><span>${TYPES[r.t]}</span><span>${esc(REALMS[r.r])}</span></div><div class="ings">${r.i.map(x=>`<span class="ing${ANY[x]?' any':''}${mark&&!unl(x)?' miss':''}">${esc(iname(x))}</span>`).join('')}</div><label class="tick"><input type="checkbox" class="ck" data-r="${esc(r.n)}"${ok?' checked':''}> schon gekocht</label></article>`}
+document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.r;if(n===undefined)return;if(e.target.checked)S.cooked[n]=1;else delete S.cooked[n];save();e.target.closest('.rc').classList.toggle('done',e.target.checked)});
 const realmOpts='<option value="">Alle Gebiete</option>'+Object.entries(REALMS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
 $('cRealm').innerHTML=realmOpts;$('rRealm').innerHTML=realmOpts;
-
-/* ---------- Kochen ---------- */
 let cShown=60;
 function renderCook(){const m=$('cMode').value,rr=$('cRealm').value;
-  if(!Object.keys(S.unl).length){$('cookTitle').textContent='Noch keine Zutaten abgehakt';$('cookList').innerHTML='<div class="empty">Tipp oben auf „Zutaten abhaken“ und markier einmal alles, was du im Spiel schon entdeckt hast. Danach siehst du hier, was du kochen kannst.</div>';$('cMore').hidden=true;return}
+  if(!Object.keys(S.unl).length){$('cookTitle').textContent='Noch keine Zutaten abgehakt';$('cookList').innerHTML='<div class="empty">Geh unter <a href="#sammlung" style="color:var(--deep)">Sammlung → Zutaten</a> und hak einmal ab, was du schon entdeckt hast. Dann siehst du hier, was du kochen kannst.</div>';$('cMore').hidden=true;return}
   const res=R.filter(r=>(!rr||r.r===rr)).filter(r=>{const k=missing(r).length;return m==='near'?k===1:(k===0&&(m==='all'||!S.cooked[r.n]))}).sort((a,b)=>b.s-a.s||a.de.localeCompare(b.de,'de'));
   $('cookTitle').textContent=m==='near'?`${res.length} Rezepte – fehlt nur 1 Zutat`:`${res.length} Rezept${res.length===1?'':'e'} ${m==='new'?'kochbar und neu für deine Sammlung':'kochbar'}`;
   $('cookList').innerHTML=res.length?res.slice(0,cShown).map(r=>card(r,true)).join(''):'<div class="empty">Hier ist gerade nichts. Probier eine andere Anzeige oder hak weitere Zutaten ab.</div>';
   $('cMore').hidden=res.length<=cShown}
 ['cMode','cRealm'].forEach(id=>$(id).addEventListener('input',()=>{cShown=60;renderCook()}));
 $('cMore').addEventListener('click',()=>{cShown+=60;renderCook()});
-document.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{const ing=b.dataset.seg==='ing';document.querySelectorAll('[data-seg]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cookPane').hidden=ing;$('ingPane').hidden=!ing;ing?renderIng():renderCook()}));
-function renderIng(){const q=$('ingQ').value.trim().toLowerCase();
-  $('anyChips').innerHTML=Object.entries(ANY).map(([k,v])=>`<button class="chip any" data-u="${esc(k)}" aria-pressed="${unl(k)}">${esc(v)}</button>`).join('');
-  $('ingGroups').innerHTML=Object.entries(REALMS).map(([k,v])=>{const xs=ING.filter(x=>ingRealm[x]===k&&(!q||iname(x).toLowerCase().includes(q)||x.toLowerCase().includes(q))).sort((a,b)=>iname(a).localeCompare(iname(b),'de'));if(!xs.length)return'';const d=xs.filter(unl).length;
-    return `<div class="grp"><span>${esc(v)}</span><span>${d}/${xs.length} <button class="x" style="min-height:32px" data-all="${k}">alle</button></span></div><div class="chips">${xs.map(x=>`<button class="chip" data-u="${esc(x)}" aria-pressed="${unl(x)}">${esc(iname(x))}${DE_I[x]?'':' <span class="en">EN</span>'}</button>`).join('')}</div>`}).join('')||'<div class="empty">Keine Zutat gefunden.</div>'}
-$('ingPane').addEventListener('click',e=>{const a=e.target.closest('[data-all]');if(a){const xs=ING.filter(x=>ingRealm[x]===a.dataset.all);const all=xs.every(unl);xs.forEach(x=>{if(all)delete S.unl[x];else S.unl[x]=1});save();renderIng();return}
-  const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;if(S.unl[k])delete S.unl[k];else S.unl[k]=1;b.setAttribute('aria-pressed',!!S.unl[k]);save()});
-$('ingQ').addEventListener('input',renderIng);
-
-/* ---------- Rezepte ---------- */
 let rShown=60;
 function renderR(){const q=$('rq').value.trim().toLowerCase(),rr=$('rRealm').value,t=$('rType').value,s=$('rStars').value,d=$('rDone').value;
   const res=R.filter(r=>(!rr||r.r===rr)&&(!t||r.t===t)&&(!s||r.s===+s)&&(!d||(d==='yes')===!!S.cooked[r.n])&&(!q||r.de.toLowerCase().includes(q)||r.n.toLowerCase().includes(q)||r.i.some(x=>iname(x).toLowerCase().includes(q))));
@@ -316,28 +385,28 @@ function renderR(){const q=$('rq').value.trim().toLowerCase(),rr=$('rRealm').val
   $('rMore').hidden=res.length<=rShown}
 ['rq','rRealm','rType','rStars','rDone'].forEach(id=>$(id).addEventListener('input',()=>{rShown=60;renderR()}));
 $('rMore').addEventListener('click',()=>{rShown+=60;renderR()});
+segs('rseg',{cook:['rCook',renderCook],all:['rAll',renderR]});
 
 /* ---------- Bewohner ---------- */
 $('vRole').innerHTML='<option value="">Alle Rollen</option>'+ROLES.map(r=>`<option>${r}</option>`).join('')+'<option value="-">Ohne Rolle</option>';
-const vs=en=>S.vill[en]||(S.vill[en]={on:false,lvl:0,role:'',day:'',fav:['','',''],got:[0,0,0],hist:[]});
 const byDe={};R.forEach(r=>{byDe[r.de.toLowerCase()]=r});
 const ingDe={};ING.forEach(x=>{ingDe[iname(x).toLowerCase()]=x});
 function favBadge(t){const k=t.trim().toLowerCase();if(!k)return'';const r=byDe[k];
-  if(r){const m=missing(r).length;return m?`<span class="badge no">fehlt: ${esc(missing(r).map(iname).join(', '))}</span>`:`<span class="badge ok">kochbar</span>`}
-  const x=ingDe[k];if(x)return unl(x)?'<span class="badge ok">freigeschaltet</span>':'<span class="badge no">noch nicht entdeckt</span>';return''}
+  if(r){const m=missing(r);return m.length?`<span class="badge no">fehlt: ${esc(m.map(iname).join(', '))}</span>`:`<span class="badge ok">kochbar</span>`}
+  const x=ingDe[k];if(x)return unl(x)?'<span class="badge ok">entdeckt</span>':'<span class="badge no">noch nicht entdeckt</span>';return''}
 function rollDay(v){if(v.day!==today()){v.fav.forEach(f=>{if(f&&!v.hist.includes(f))v.hist.unshift(f)});v.hist=v.hist.slice(0,12);v.day=today();v.fav=['','',''];v.got=[0,0,0]}}
 function favRows(p,v){return v.fav.map((f,i)=>`<div class="fav"><input type="checkbox" class="ck" data-got="${esc(p.en)}" data-i="${i}" aria-label="verschenkt"${v.got[i]?' checked':''}><input class="inp" list="favList" data-fav="${esc(p.en)}" data-i="${i}" value="${esc(f)}" placeholder="Lieblingsgeschenk ${i+1}">${favBadge(f)}</div>`).join('')}
 function renderToday(){const on=V.filter(p=>vs(p.en).on);
   if(!on.length){$('vToday').innerHTML='<div class="empty">Markier unter „Alle Bewohner“, wer schon bei dir im Tal wohnt. Dann kannst du hier jeden Tag die Lieblingsgeschenke eintragen.</div>';return}
   on.forEach(p=>rollDay(vs(p.en)));
   const done=on.filter(p=>vs(p.en).got.filter(Boolean).length===3).length;
-  $('vToday').innerHTML=`<p class="hint">Trag die 3 Lieblingsgeschenke des Tages ein (im Spiel: Sammlung → Figuren). Haken = heute schon verschenkt. Um Mitternacht wird zurückgesetzt. ${done}/${on.length} komplett.</p><div class="list">`+on.map(p=>{const v=vs(p.en);return `<article class="vc"><div class="vtop"><h3>${esc(p.de)}</h3><span class="meta">${v.role?esc(v.role)+' · ':''}Stufe ${v.lvl}</span></div>${favRows(p,v)}${v.hist.length?`<div class="hist">Früher: ${esc(v.hist.slice(0,6).join(', '))}</div>`:''}</article>`}).join('')+'</div>'}
+  $('vToday').innerHTML=`<p class="hint">Trag die 3 Lieblingsgeschenke des Tages ein (im Spiel: Sammlung → Charaktere). Haken = heute schon verschenkt. Um Mitternacht wird zurückgesetzt. ${done}/${on.length} komplett.</p><div class="list">`+on.map(p=>{const v=vs(p.en);return `<article class="vc"><div class="vtop"><h3>${esc(p.de)}</h3><span class="meta">${v.role?esc(v.role)+' · ':''}Stufe ${v.lvl}</span></div>${favRows(p,v)}${v.hist.length?`<div class="hist">Früher: ${esc(v.hist.slice(0,6).join(', '))}</div>`:''}</article>`}).join('')+'</div>'}
 function renderAllV(){const q=$('vq').value.trim().toLowerCase(),ro=$('vRole').value,sh=$('vShow').value;
   $('vList').innerHTML=Object.entries(REALMS).map(([k,rn])=>{const ps=V.filter(p=>p.r===k).filter(p=>{const v=vs(p.en);return(!q||p.de.toLowerCase().includes(q)||p.en.toLowerCase().includes(q)||p.film.toLowerCase().includes(q))&&(!ro||(ro==='-'?!v.role:v.role===ro))&&(!sh||(sh==='on')===v.on)});if(!ps.length)return'';
-    return `<div class="grp"><span>${esc(rn)}</span><span>${ps.filter(p=>vs(p.en).on).length}/${ps.length} im Tal</span></div><div class="list">`+ps.map(p=>{const v=vs(p.en);return `<article class="vc${v.on?'':' off'}"><div class="vtop"><div><h3>${esc(p.de)}</h3><div class="meta">${esc(p.film)}</div></div><label class="tick" style="margin:0"><input type="checkbox" data-on="${esc(p.en)}"${v.on?' checked':''}> im Tal</label></div>
+    return `<div class="grp"><span>${esc(rn)}</span><span>${ps.filter(p=>vs(p.en).on).length}/${ps.length} im Tal</span></div><div class="list">`+ps.map(p=>{const v=vs(p.en);return `<article class="vc${v.on?'':' off'}"><div class="vtop"><div><h3>${esc(p.de)}</h3><div class="meta">${esc(p.film)}</div></div><label class="tick" style="margin:0"><input type="checkbox" class="ck" data-on="${esc(p.en)}"${v.on?' checked':''}> im Tal</label></div>
     <div class="row"><select class="inp" data-role="${esc(p.en)}" aria-label="Rolle von ${esc(p.de)}"><option value="">Keine Rolle</option>${ROLES.map(r=>`<option${v.role===r?' selected':''}>${r}</option>`).join('')}</select>
     <div class="lvl" aria-label="Freundschaftsstufe"><button data-lv="${esc(p.en)}" data-d="-1" aria-label="Stufe runter">−</button><b>Stufe ${v.lvl}</b><button data-lv="${esc(p.en)}" data-d="1" aria-label="Stufe hoch">+</button></div></div>
-    ${v.lvl>=10?'<div class="meta">Stufe 10: Rollen-Bonus aktiv</div>':''}</article>`}).join('')+'</div>'}).join('')||'<div class="empty">Niemand gefunden.</div>'}
+    ${v.lvl>=10?'<div class="meta">♡ Stufe 10: Rollen-Bonus aktiv</div>':''}</article>`}).join('')+'</div>'}).join('')||'<div class="empty">Niemand gefunden.</div>'}
 $('v-bewohner').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const v=vs(b.dataset.lv);v.lvl=Math.max(0,Math.min(10,v.lvl+(+b.dataset.d)));save();b.parentElement.querySelector('b').textContent='Stufe '+v.lvl});
 $('v-bewohner').addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.on){vs(d.on).on=t.checked;t.closest('.vc').classList.toggle('off',!t.checked);save()}
@@ -345,14 +414,14 @@ $('v-bewohner').addEventListener('change',e=>{const t=e.target,d=t.dataset;
   else if(d.got){vs(d.got).got[+d.i]=t.checked?1:0;save()}
   else if(d.fav){vs(d.fav).fav[+d.i]=t.value.trim();save();const old=t.parentElement.querySelector('.badge');if(old)old.remove();t.insertAdjacentHTML('afterend',favBadge(t.value))}});
 ['vq','vRole','vShow'].forEach(id=>$(id).addEventListener('input',renderAllV));
-document.querySelectorAll('[data-vseg]').forEach(b=>b.addEventListener('click',()=>{const all=b.dataset.vseg==='all';document.querySelectorAll('[data-vseg]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('vAll').hidden=!all;$('vToday').hidden=all;all?renderAllV():renderToday()}));
+segs('vseg',{today:['vToday',renderToday],all:['vAll',renderAllV]});
 {const dl=document.createElement('datalist');dl.id='favList';dl.innerHTML=[...new Set([...R.map(r=>r.de),...ING.map(iname)])].sort((a,b)=>a.localeCompare(b,'de')).map(x=>`<option value="${esc(x)}">`).join('');document.body.appendChild(dl)}
 
 /* ---------- Deko ---------- */
-const CATS=['Möbel','Deko','Beleuchtung','Pflanzen & Außen','Zäune & Wege','Wand & Boden','Sonstiges'];
-const SRCS=['Dagoberts Laden','Gebastelt','Sternenpfad','Premium-Laden','Belohnung / Quest','Freundschaft','Sonstiges'];
-$('dCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('dSrc').innerHTML=SRCS.map(c=>`<option>${c}</option>`).join('');
-$('dFilter').innerHTML='<option value="">Alle Kategorien</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+const DCATS=['Möbel','Deko','Beleuchtung','Pflanzen & Außen','Zäune & Wege','Wand & Boden','Sonstiges'];
+const SRCS=['Dagoberts Laden','Werkbank','Sternenpfad','Premium-Laden','Belohnung / Quest','Freundschaft','Sonstiges'];
+$('dCat').innerHTML=DCATS.map(c=>`<option>${c}</option>`).join('');$('dSrc').innerHTML=SRCS.map(c=>`<option>${c}</option>`).join('');
+$('dFilter').innerHTML='<option value="">Alle Kategorien</option>'+DCATS.map(c=>`<option>${c}</option>`).join('');
 function renderD(){const q=$('dq').value.trim().toLowerCase(),f=$('dFilter').value;const xs=S.deco.filter(d=>(!f||d.c===f)&&(!q||d.n.toLowerCase().includes(q)));
   $('dTitle').textContent=`Meine Deko (${S.deco.length})`;
   $('dList').innerHTML=xs.length?xs.map(d=>`<div class="di"><div class="t">${esc(d.n)}<small>${esc(d.c)} · ${esc(d.s)}</small></div><button class="x" data-dd="${d.id}">${d.sure?'Wirklich?':'Entfernen'}</button></div>`).join(''):`<div class="empty">${S.deco.length?'Nichts gefunden.':'Noch leer. Trag oben deine Lieblingsstücke ein – im nächsten Schritt kannst du sie im Planer auf einer Fläche anordnen.'}</div>`}
@@ -364,23 +433,22 @@ $('dList').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if
 function qPrompt(q){return `Ich spiele Disney Dreamlight Valley auf der Nintendo Switch (Spiel auf Deutsch, alle Erweiterungen). Hilf mir bitte kurz und in Schritten bei dieser Quest. Nutze die deutschen Spielbegriffe und sag ehrlich, wenn du bei einem Detail unsicher bist.\n\nQuest: ${q.t}\nFigur/Gebiet: ${q.who||'unbekannt'}\nWo ich festhänge: ${q.note||'Bitte gib mir einen Überblick über die Schritte.'}`}
 function renderQ(){const sd=$('qShowDone').checked;const qs=S.quests.filter(q=>sd||!q.done);const open=S.quests.filter(q=>!q.done).length;
   $('qTitle').textContent=open?`${open} offene Quest${open===1?'':'s'}`:'Deine Quests';
-  $('qList').innerHTML=qs.length?qs.map(q=>`<article class="q${q.done?' done':''}"><h3>${esc(q.t)}</h3>${q.who?`<div class="meta">${esc(q.who)}</div>`:''}${q.note?`<p class="note">${esc(q.note)}</p>`:''}<div class="row"><button class="btn gold" data-ask="${q.id}">Frage für Claude kopieren</button><a class="wl" href="https://dreamlightvalleywiki.com/index.php?search=${encodeURIComponent(q.t)}" target="_blank" rel="noopener">Wiki ↗</a><button class="btn ghost" data-done="${q.id}">${q.done?'Öffnen':'Erledigt'}</button><button class="btn ghost" data-del="${q.id}">Löschen</button></div></article>`).join(''):'<div class="empty">Noch keine Quests. Trag oben die Quest ein, bei der du gerade bist.</div>'}
+  $('qList').innerHTML=qs.length?qs.map(q=>`<article class="q${q.done?' done':''}"><h3>${esc(q.t)}</h3>${q.who?`<div class="meta">${esc(q.who)}</div>`:''}${q.note?`<p class="note">${esc(q.note)}</p>`:''}<div class="row"><button class="btn rosa" data-ask="${q.id}">Frage für Claude kopieren</button><a class="wl" href="https://dreamlightvalleywiki.com/index.php?search=${encodeURIComponent(q.t)}" target="_blank" rel="noopener">Wiki ↗</a><button class="btn ghost" data-done="${q.id}">${q.done?'Öffnen':'Erledigt'}</button><button class="btn ghost" data-del="${q.id}">Löschen</button></div></article>`).join(''):'<div class="empty">Noch keine Quests. Trag oben die Quest ein, bei der du gerade bist.</div>'}
 $('qForm').addEventListener('submit',e=>{e.preventDefault();const t=$('qName').value.trim();if(!t)return;S.quests.unshift({id:Date.now().toString(36),t,who:$('qWho').value.trim(),note:$('qNote').value.trim(),done:false});$('qName').value=$('qWho').value=$('qNote').value='';save();renderQ()});
 $('qShowDone').addEventListener('change',renderQ);
 $('qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.ask){const q=S.quests.find(x=>x.id===b.dataset.ask);navigator.clipboard.writeText(qPrompt(q)).then(()=>{b.textContent='Kopiert – jetzt in Claude einfügen'},()=>{b.textContent='Kopieren ging nicht'});return}
   if(b.dataset.done){const q=S.quests.find(x=>x.id===b.dataset.done);q.done=!q.done;save();renderQ();return}
   if(b.dataset.del){if(b.dataset.sure){S.quests=S.quests.filter(x=>x.id!==b.dataset.del);save();renderQ()}else{b.dataset.sure=1;b.textContent='Wirklich?'}}});
+
 /* ---------- Navigation ---------- */
-let route='kochen';const VIEWS=['kochen','rezepte','bewohner','deko','quests'];
-function go(){route=(location.hash||'#kochen').slice(1);if(!VIEWS.includes(route))route='kochen';
-  VIEWS.forEach(v=>$('v-'+v).hidden=v!==route);
-  document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+route));
-  if(route==='kochen')($('ingPane').hidden?renderCook():renderIng());if(route==='rezepte')renderR();
-  if(route==='bewohner')($('vAll').hidden?renderToday():renderAllV());if(route==='deko')renderD();if(route==='quests')renderQ();window.scrollTo(0,0)}
+const VIEWS={start:renderStart,sammlung:()=>{$('sKat').hidden||renderCats();$('sZut').hidden||renderIng()},rezepte:()=>{$('rCook').hidden?renderR():renderCook()},bewohner:()=>{$('vAll').hidden?renderToday():renderAllV()},deko:renderD,quests:renderQ};
+function go(){let r=(location.hash||'#start').slice(1);if(!VIEWS[r])r='start';
+  Object.keys(VIEWS).forEach(v=>$('v-'+v).hidden=v!==r);
+  document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+r));
+  VIEWS[r]();window.scrollTo(0,0)}
 window.addEventListener('hashchange',go);
-function renderAll(){progress();go()}
-renderAll();
+go();
 }
 </script>
 </body>
