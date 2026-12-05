@@ -1,11 +1,11 @@
 {
- "name": "Dreamlight Begleiter",
- "short_name": "Dreamlight",
+ "name": "Mein Valley",
+ "short_name": "Mein Valley",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#140d29",
- "theme_color": "#1d1240",
+ "background_color": "#f8f1ff",
+ "theme_color": "#f3e9ff",
  "lang": "de",
  "icons": [
   {
