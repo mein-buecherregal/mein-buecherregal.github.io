@@ -124,7 +124,47 @@ select.inp{width:auto;flex:1 1 140px}
 <div id="ingGroups"></div>
 </div>
 <div id="sMat" hidden>
-<div class="empty">Edelsteine, Erze, Erde, Sand, Blumen und Fische kommen zusammen mit der Karte: Dann siehst du hier, was du schon gefunden hast – und tippst dich direkt zum Fundort durch. Schick mir dafür gern noch die Karten der übrigen Gebiete.</div>
+<style>
+.rchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.rchips .chip{flex:none}
+.vmap{position:relative;aspect-ratio:1/1.05;max-height:440px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(60% 40% at 100% 105%,light-dark(#bfe6ff,#1d3a5c) 60%,transparent 61%),radial-gradient(45% 30% at 85% 108%,light-dark(#d6f0ff,#24456a) 70%,transparent 71%),
+  radial-gradient(40% 32% at 18% 28%,light-dark(#ece4ff,#2f2552),transparent),radial-gradient(40% 30% at 80% 20%,light-dark(#eef7ff,#2a3150),transparent),
+  radial-gradient(45% 35% at 50% 52%,light-dark(#fff4d9,#3a3220),transparent),linear-gradient(160deg,light-dark(#e9fbf2,#1f3330),light-dark(#f6efff,#271d45))}
+.vmap .castle{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);width:34px;height:34px;opacity:.55}
+.bp{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:6px 9px;
+  font:700 12.5px/1.15 Nunito,sans-serif;color:var(--ink);text-align:center;box-shadow:0 3px 10px light-dark(#a77ff026,#0004);min-height:44px;display:grid;place-items:center;gap:2px}
+.bp small{font:800 11px Nunito,sans-serif;color:var(--mute)}
+.bp.full{border-color:var(--gold);background:linear-gradient(135deg,light-dark(#fff6d6,#3b3220),var(--card))}
+.bp[aria-pressed=true]{background:var(--lila);border-color:var(--lila);color:#fff}.bp[aria-pressed=true] small{color:#fff}
+.isles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.isl{border-radius:26px;padding:12px;border:1px solid var(--line);background:linear-gradient(150deg,light-dark(#e3f4ff,#1e3352),light-dark(#f3ecff,#2a2048))}
+.isl h3{font-size:16px;color:var(--deep);margin:2px 4px 8px}
+.isl .bps{display:flex;flex-wrap:wrap;gap:6px}.isl .bp{position:static;transform:none;max-width:none;flex:1 1 120px}
+.fl{display:grid;gap:8px}
+.fi{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.fi.got{border-color:var(--mint);background:linear-gradient(135deg,light-dark(#ecfbf6,#1f3a3a),var(--card))}
+.fi .ck{margin-top:2px}.fi .t{flex:1;font-weight:800;cursor:pointer}
+.fi .m{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.loc{border:0;background:var(--soft);border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--ink);min-height:30px}
+.loc.here{background:var(--lila);color:#fff}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #0002}
+.dot.w{background:#fff}.dot.b{background:#6fb6ff}.dot.o{background:#ffb347}.dot.n{background:transparent;border:2px dashed var(--mute)}
+details.own{margin-top:16px}details.own summary{cursor:pointer;font:600 16px Fredoka,sans-serif;color:var(--deep);min-height:44px;display:flex;align-items:center}
+</style>
+<div class="rchips" id="fRealms" role="group" aria-label="Gebiet"></div>
+<div id="fMap"></div>
+<p class="hint" id="fMapHint" style="margin-top:8px"></p>
+<div class="row"><input class="inp" id="fq" type="search" placeholder="Fundstück suchen …" style="flex:2 1 180px">
+<select class="inp" id="fCat" aria-label="Art"><option value="">Alles</option><option value="g">Edelsteine</option><option value="e">Erze &amp; Boden</option><option value="f">Fische &amp; Meeresfunde</option><option value="o">Eigene</option></select>
+<label class="row hint" style="margin:0"><input type="checkbox" class="ck" id="fMiss"> nur fehlende</label></div>
+<div class="head"><h2 id="fTitle">Fundstücke</h2><span class="hint" style="margin:0" id="fSub"></span></div>
+<div class="fl" id="fList"></div>
+<details class="own"><summary>＋ Eigenes Fundstück eintragen</summary>
+<p class="hint">Für alles, was hier noch fehlt – z. B. Blumen oder Funde aus dem Honigschimmerwald.</p>
+<form id="fForm"><input class="inp" id="fName" required placeholder="Name wie im Spiel">
+<div class="row" style="margin-top:8px"><select class="inp" id="fOCat" aria-label="Art"><option value="g">Edelstein</option><option value="e">Erz &amp; Boden</option><option value="f">Fisch &amp; Meeresfund</option><option value="b">Blume</option><option value="s">Sonstiges</option></select><select class="inp" id="fOLoc" aria-label="Fundort"></select></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="submit">Hinzufügen</button></div></form>
+</details>
 </div>
 </section>
 
@@ -223,7 +263,7 @@ a.wl{color:var(--deep);font-weight:800;font-size:14px;padding:8px 4px}
 footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--deep)}
 </style>
 </main>
-<footer class="wrap">Rezeptdaten: <a href="https://dreamlightvalleywiki.com/Cooking">Dreamlight Valley Wiki</a> (CC BY-NC-SA 4.0); deutsche Namen: GIGA, playnews.gg und deine Screenshots. „EN“ = deutscher Spielname noch nicht bekannt. Tipp oben auf den Speicher-Status für Sicherung und weitere Geräte. Kein offizielles Produkt von Disney oder Gameloft.</footer>
+<footer class="wrap">Rezeptdaten: <a href="https://dreamlightvalleywiki.com/Cooking">Dreamlight Valley Wiki</a> (CC BY-NC-SA 4.0); deutsche Namen: GIGA, playnews.gg und deine Screenshots. Fundorte: GIGA, GamePro, GameSpot, playnews.gg, Dreamlight Valley Wiki. „EN“ = deutscher Spielname noch nicht bekannt. Tipp oben auf den Speicher-Status für Sicherung und weitere Geräte. Kein offizielles Produkt von Disney oder Gameloft.</footer>
 
 <style>
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px max(4px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
@@ -259,6 +299,7 @@ footer{font-size:12px;color:var(--mute);padding:8px 0 24px}footer a{color:var(--
 </div></div>
 <script src="data.js"></script>
 <script src="de.js"></script>
+<script src="fund.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -283,7 +324,7 @@ const dateDe=s=>{if(!s)return'';const [y,m,d]=s.split('-');return `${+d}.${+m}.$
 
 /* ---------- Zustand: auf dem Gerät + Firebase-Sicherung (wie Bücherregal) ---------- */
 let S;
-function adopt(d){d=d||{};S={cooked:d.cooked||{},unl:d.unl||d.have||{},quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],game:d.game||{realms:{...REALM0},cats:{},date:'2026-12-05'},savedAt:d.savedAt||0}}
+function adopt(d){d=d||{};S={cooked:d.cooked||{},unl:d.unl||d.have||{},found:d.found||{},fown:d.fown||[],quests:d.quests||[],vill:d.vill||{},deco:d.deco||[],game:d.game||{realms:{...REALM0},cats:{},date:'2026-12-05'},savedAt:d.savedAt||0}}
 adopt(null);
 const LS='ddv-begleiter-v2',LSM='ddv-begleiter-sync';
 try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l)adopt(l)}catch(e){}
@@ -340,6 +381,7 @@ function renderStart(){const g=S.game;
     ['c1','#bewohner',`${on.length}/${V.length}`,'Bewohner im Tal'],
     ['c4','#bewohner',best,'beste Freunde (Stufe 10)'],
     ['c2','#quests',open,'offene Quests'],
+    ['c4','#sammlung',`${fItems().filter(fGot).length}/${fItems().length}`,'Fundstücke gefunden'],
     ['c3','#deko',S.deco.length,'Deko-Stücke']].map(([c,h,b,s])=>`<a class="stat ${c}" href="${h}"><b>${b}</b><span>${s}</span></a>`).join('');
   on.forEach(p=>rollDay(vs(p.en)));
   const todo=on.filter(p=>{const v=vs(p.en);return v.fav.some((f,i)=>f&&!v.got[i])});
@@ -360,7 +402,62 @@ function renderIng(){const q=$('ingQ').value.trim().toLowerCase();
 $('sZut').addEventListener('click',e=>{const a=e.target.closest('[data-all]');if(a){const xs=ING.filter(x=>ingRealm[x]===a.dataset.all);const all=xs.every(unl);xs.forEach(x=>{if(all)delete S.unl[x];else S.unl[x]=1});save();renderIng();return}
   const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;if(S.unl[k])delete S.unl[k];else S.unl[k]=1;b.setAttribute('aria-pressed',!!S.unl[k]);save()});
 $('ingQ').addEventListener('input',renderIng);
-segs('sseg',{kat:['sKat',renderCats],zut:['sZut',renderIng],mat:['sMat',()=>{}]});
+/* ---------- Fundstücke & Karte ---------- */
+const FB={},FG={},FR={};
+for(const l of (window.FUND_B||'').split('\n')){if(!l)continue;const [r,g,gn,id,n,x,y]=l.split('|');const b={r,g,id,n,x:+x,y:+y,en:/^[A-Za-z' ]+$/.test(n)&&r==='K'};FB[id]=b;(FG[g]=FG[g]||{id:g,r,n:gn,b:[]}).b.push(id);(FR[r]=FR[r]||[]).push(id)}
+const CATN={g:'Edelstein',e:'Erz & Boden',f:'Fisch & Meeresfund',b:'Blume',s:'Sonstiges'};
+const COLN={w:'weiße Wellen',b:'blaue Wellen',o:'orange Wellen',n:'offenes Wasser'};
+function locChips(it){const out=[],left=new Set(it.b);
+  for(const g of Object.values(FG)){if((g.n||g.r==='V')&&g.b.length>1&&g.b.every(b=>left.has(b))){g.b.forEach(b=>left.delete(b));
+    out.push([g.r,`<button class="loc" data-gr="${g.r}">${g.r==='V'?'überall im Tal':esc(g.n)+' (alle Orte)'}${g.r!==fRealm&&g.r!=='V'?' · '+esc(REALMS[g.r]):''}</button>`])}}
+  const one=[...left].map(b=>[FB[b].r,`<button class="loc${b===fBiome?' here':''}" data-go="${b}">${esc(FB[b].n)}${FB[b].r!==fRealm?' · '+esc(REALMS[FB[b].r]):''}</button>`]);
+  return out.concat(one).sort((a,b)=>(a[0]!==fRealm)-(b[0]!==fRealm)).map(x=>x[1]).join('')}
+const deIng={};for(const [k,v] of Object.entries(DE_I))if(ING.includes(k))deIng[v]=k;
+const expand=t=>t==='V*'?FR.V:t[0]==='@'?(FG[t.slice(1)]||{b:[]}).b:FB[t]?[t]:[];
+const FI=(window.FUND_I||'').split('\n').filter(Boolean).map(l=>{const [c,n,locs,col,note,en]=l.split('|');return{k:n,c,n,b:[...new Set(locs.split(';').flatMap(expand))],col:col==='x'?'n':(col||''),note:note||'',en:!!en,ing:c==='f'?deIng[n]:null}});
+const fItems=()=>FI.concat(S.fown.map(o=>({k:'own:'+o.id,c:o.c,n:o.n,b:FB[o.b]?[o.b]:[],r:o.b&&!FB[o.b]?o.b:'',col:'',note:'',own:o.id})));
+const fGot=it=>it.ing?unl(it.ing):!!S.found[it.k];
+function fSet(it,on){if(it.ing){if(on)S.unl[it.ing]=1;else delete S.unl[it.ing]}else{if(on)S.found[it.k]=1;else delete S.found[it.k]}save()}
+const fRealmOf=it=>it.b.length?[...new Set(it.b.map(b=>FB[b].r))]:(it.r?[it.r]:[]);
+let fRealm='V',fBiome='';
+$('fRealms').innerHTML=Object.entries(REALMS).map(([k,v])=>`<button class="chip" data-fr="${k}" aria-pressed="${k==='V'}">${esc(v)}</button>`).join('');
+$('fOLoc').innerHTML=Object.entries(REALMS).map(([k,v])=>`<optgroup label="${esc(v)}"><option value="${k}">${esc(v)} (allgemein)</option>${(FR[k]||[]).map(id=>`<option value="${id}">${esc(FB[id].n)}</option>`).join('')}</optgroup>`).join('');
+function fFilter(xs,withBiome){const q=$('fq').value.trim().toLowerCase(),c=$('fCat').value,miss=$('fMiss').checked;
+  return xs.filter(it=>(!c||(c==='o'?it.own:it.c===c))&&(!q||it.n.toLowerCase().includes(q))&&(!miss||!fGot(it))&&(!withBiome||!fBiome||it.b.includes(fBiome)))}
+function bp(id,xs){const b=FB[id],h=xs.filter(it=>it.b.includes(id)),d=h.filter(fGot).length;
+  const st=b.r==='V'?` style="left:${b.x}%;top:${b.y}%"`:'';
+  return `<button class="bp${h.length&&d===h.length?' full':''}" data-fb="${id}" aria-pressed="${fBiome===id}"${st}>${esc(b.n)}${b.en?' <span class="en">EN</span>':''}<small>${h.length?`${d}/${h.length}`:'–'}</small></button>`}
+function renderFund(){
+  document.querySelectorAll('[data-fr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fr===fRealm));
+  const all=fItems(),inR=all.filter(it=>fRealmOf(it).includes(fRealm));
+  const cnt=fFilter(inR.filter(it=>!$('fMiss').checked||!fGot(it)),false);
+  if(fRealm==='V')$('fMap').innerHTML=`<div class="vmap"><svg class="castle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2-2 2 2v3h2V6l2-3 2 3v6h2V9l2-2 2 2v12z" fill="var(--lila)"/></svg>${FR.V.map(id=>bp(id,cnt)).join('')}</div>`;
+  else $('fMap').innerHTML='<div class="isles">'+Object.values(FG).filter(g=>g.r===fRealm).map(g=>`<div class="isl">${g.n?`<h3>${esc(g.n)}</h3>`:''}<div class="bps">${g.b.map(id=>bp(id,cnt)).join('')}</div></div>`).join('')+'</div>';
+  $('fMapHint').textContent=fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
+    fRealm==='V'?'Grobe Lage der Gebiete, nicht maßstabsgetreu. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
+    fRealm==='H'?'Vom Honigschimmerwald kenne ich bisher nur die Schlummerblüten-Felder – trag die anderen Gebiete und Funde gern unten selbst ein.':
+    fRealm==='K'?'„Königreich Oublié“ und seine Orte heißen hier noch englisch – sag mir die deutschen Namen von deiner Karte, dann tausche ich sie aus. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
+    'Tipp ein Gebiet an, um nur seine Funde zu sehen.';
+  const xs=fFilter(inR,true).sort((a,b)=>(fGot(a)-fGot(b))||a.c.localeCompare(b.c)||a.n.localeCompare(b.n,'de'));
+  const tot=inR.length,got=inR.filter(fGot).length;
+  $('fTitle').textContent=fBiome?FB[fBiome].n:REALMS[fRealm];
+  $('fSub').textContent=`${got}/${tot} gefunden`;
+  $('fList').innerHTML=xs.length?xs.map(it=>{const g=fGot(it);
+    return `<div class="fi${g?' got':''}"><input type="checkbox" class="ck" data-fk="${esc(it.k)}" aria-label="${esc(it.n)} gefunden"${g?' checked':''}><div style="flex:1"><div class="t" data-fk2="${esc(it.k)}">${esc(it.n)}${it.en?' <span class="en">EN</span>':''}</div>
+    <div class="m"><span>${CATN[it.c]||''}</span>${it.col?`<span><i class="dot ${it.col}"></i>${COLN[it.col]}</span>`:''}${it.note?`<span>· ${esc(it.note)}</span>`:''}${it.ing?'<span>· zählt als Zutat</span>':''}</div>
+    <div class="m">${locChips(it)}${it.own?`<button class="x" data-fdel="${it.own}" style="margin-left:auto">Löschen</button>`:''}</div></div></div>`}).join('')
+   :`<div class="empty">${tot?'Hier ist gerade nichts – probier einen anderen Filter.':'Für dieses Gebiet sind noch keine Fundstücke hinterlegt. Trag sie unten selbst ein.'}</div>`}
+$('sMat').addEventListener('click',e=>{const r=e.target.closest('[data-fr]');if(r){fRealm=r.dataset.fr;fBiome='';renderFund();return}
+  const b=e.target.closest('[data-fb]');if(b){fBiome=fBiome===b.dataset.fb?'':b.dataset.fb;renderFund();return}
+  const gr=e.target.closest('[data-gr]');if(gr){fRealm=gr.dataset.gr;fBiome='';renderFund();$('fRealms').scrollIntoView({behavior:'smooth'});return}
+  const g=e.target.closest('[data-go]');if(g){fBiome=g.dataset.go;fRealm=FB[fBiome].r;renderFund();$('fRealms').scrollIntoView({behavior:'smooth'});return}
+  const t=e.target.closest('[data-fk2]');if(t){const it=fItems().find(x=>x.k===t.dataset.fk2);fSet(it,!fGot(it));renderFund();return}
+  const d=e.target.closest('[data-fdel]');if(d){if(d.dataset.sure){S.fown=S.fown.filter(o=>o.id!==d.dataset.fdel);delete S.found['own:'+d.dataset.fdel];save();renderFund()}else{d.dataset.sure=1;d.textContent='Wirklich?'}}});
+$('sMat').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.fk;if(k===undefined)return;const it=fItems().find(x=>x.k===k);fSet(it,e.target.checked);renderFund()});
+['fq','fCat','fMiss'].forEach(id=>$(id).addEventListener('input',renderFund));
+$('fForm').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim();if(!n)return;const loc=$('fOLoc').value;
+  S.fown.unshift({id:Date.now().toString(36),n,c:$('fOCat').value,b:loc});$('fName').value='';save();fRealm=FB[loc]?FB[loc].r:loc;fBiome='';$('fCat').value='';renderFund()});
+segs('sseg',{kat:['sKat',renderCats],zut:['sZut',renderIng],mat:['sMat',renderFund]});
 
 /* ---------- Rezepte ---------- */
 const stars=s=>'★'.repeat(s)+'<span style="opacity:.25">'+'★'.repeat(5-s)+'</span>';
@@ -442,7 +539,7 @@ $('qList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.del){if(b.dataset.sure){S.quests=S.quests.filter(x=>x.id!==b.dataset.del);save();renderQ()}else{b.dataset.sure=1;b.textContent='Wirklich?'}}});
 
 /* ---------- Navigation ---------- */
-const VIEWS={start:renderStart,sammlung:()=>{$('sKat').hidden||renderCats();$('sZut').hidden||renderIng()},rezepte:()=>{$('rCook').hidden?renderR():renderCook()},bewohner:()=>{$('vAll').hidden?renderToday():renderAllV()},deko:renderD,quests:renderQ};
+const VIEWS={start:renderStart,sammlung:()=>{$('sKat').hidden||renderCats();$('sZut').hidden||renderIng();$('sMat').hidden||renderFund()},rezepte:()=>{$('rCook').hidden?renderR():renderCook()},bewohner:()=>{$('vAll').hidden?renderToday():renderAllV()},deko:renderD,quests:renderQ};
 function go(){let r=(location.hash||'#start').slice(1);if(!VIEWS[r])r='start';
   Object.keys(VIEWS).forEach(v=>$('v-'+v).hidden=v!==r);
   document.querySelectorAll('.tabbar a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+r));
