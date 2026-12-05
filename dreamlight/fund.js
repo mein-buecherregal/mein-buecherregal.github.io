@@ -7,14 +7,14 @@
    FUNDE:   Kategorie|Name|Fundorte (Biom-ID, @Gruppe oder V* = ganzes Tal)|Farbe der Wellen|Hinweis|EN
             Kategorien: g = Edelstein, e = Erz & Boden, f = Fisch & Meeresfund
             Farben: w = weiß, b = blau, o = orange/gold, x = offenes Wasser */
-window.FUND_B=`V|V||vergessen|Vergessenes Land|20|30
-V|V||sonnige|Sonnige Ebene|50|14
-V|V||eisige|Eisige Höhen|80|20
-V|V||lichtung|Lichtung des Vertrauens|20|68
-V|V||platz|Hauptplatz|50|50
-V|V||wald|Wald der Tapferkeit|81|52
-V|V||wiese|Friedliche Wiese|47|84
-V|V||strand|Schillernder Strand|80|84
+window.FUND_B=`V|V||vergessen|Vergessenes Land|24|29
+V|V||sonnige|Sonnige Ebene|21|51
+V|V||eisige|Eisige Höhen|79|21
+V|V||lichtung|Lichtung des Vertrauens|27|80
+V|V||platz|Hauptplatz|52|46
+V|V||wald|Wald der Tapferkeit|80|44
+V|V||wiese|Friedliche Wiese|49|65
+V|V||strand|Schillernder Strand|81|69
 E|E1||docks|Docks
 E|E1||aussicht|Aussichtspunkt
 E|E1||innenhof|Innenhof
@@ -61,7 +61,10 @@ K|K3|Königreich Oublié|salz|Saltwater Square
 K|K3|Königreich Oublié|lagune2|Forgotten Lagoon
 K|K3|Königreich Oublié|koralle|Coral Coast
 K|K3|Königreich Oublié|garten|Grand Garden
-H|H1||schlummer|Schlummerblüten-Felder`;
+H|H1||schlummer|Schlummerblüten-Felder
+H|H1||gloom|Gloommeadow
+H|H1||brave|Braveheart Grove
+H|H1||nectar|Nectar Apiary`;
 
 window.FUND_I=`g|Amethyst|vergessen;eisige
 g|Glänzender Amethyst|vergessen;eisige

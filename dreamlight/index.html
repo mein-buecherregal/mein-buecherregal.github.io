@@ -127,10 +127,10 @@ select.inp{width:auto;flex:1 1 140px}
 <style>
 .rchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.rchips .chip{flex:none}
 .vmap{position:relative;aspect-ratio:1/1.05;max-height:440px;margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(60% 40% at 100% 105%,light-dark(#bfe6ff,#1d3a5c) 60%,transparent 61%),radial-gradient(45% 30% at 85% 108%,light-dark(#d6f0ff,#24456a) 70%,transparent 71%),
+  background:radial-gradient(55% 34% at 92% 100%,light-dark(#bfe6ff,#1d3a5c) 60%,transparent 61%),radial-gradient(40% 26% at 60% 104%,light-dark(#d6f0ff,#24456a) 70%,transparent 71%),
   radial-gradient(40% 32% at 18% 28%,light-dark(#ece4ff,#2f2552),transparent),radial-gradient(40% 30% at 80% 20%,light-dark(#eef7ff,#2a3150),transparent),
   radial-gradient(45% 35% at 50% 52%,light-dark(#fff4d9,#3a3220),transparent),linear-gradient(160deg,light-dark(#e9fbf2,#1f3330),light-dark(#f6efff,#271d45))}
-.vmap .castle{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);width:34px;height:34px;opacity:.55}
+.vmap .castle{position:absolute;left:52%;top:28%;transform:translate(-50%,-50%);width:34px;height:34px;opacity:.55}
 .bp{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:31%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:6px 9px;
   font:700 12.5px/1.15 Nunito,sans-serif;color:var(--ink);text-align:center;box-shadow:0 3px 10px light-dark(#a77ff026,#0004);min-height:44px;display:grid;place-items:center;gap:2px}
 .bp small{font:800 11px Nunito,sans-serif;color:var(--mute)}
@@ -154,6 +154,7 @@ details.own{margin-top:16px}details.own summary{cursor:pointer;font:600 16px Fre
 <div class="rchips" id="fRealms" role="group" aria-label="Gebiet"></div>
 <div id="fMap"></div>
 <p class="hint" id="fMapHint" style="margin-top:8px"></p>
+<a class="wl" id="fOrig" target="_blank" rel="noopener" style="display:inline-block;margin:-6px 0 6px">Originalkarte im Wiki ansehen ↗</a>
 <div class="row"><input class="inp" id="fq" type="search" placeholder="Fundstück suchen …" style="flex:2 1 180px">
 <select class="inp" id="fCat" aria-label="Art"><option value="">Alles</option><option value="g">Edelsteine</option><option value="e">Erze &amp; Boden</option><option value="f">Fische &amp; Meeresfunde</option><option value="o">Eigene</option></select>
 <label class="row hint" style="margin:0"><input type="checkbox" class="ck" id="fMiss"> nur fehlende</label></div>
@@ -404,7 +405,7 @@ $('sZut').addEventListener('click',e=>{const a=e.target.closest('[data-all]');if
 $('ingQ').addEventListener('input',renderIng);
 /* ---------- Fundstücke & Karte ---------- */
 const FB={},FG={},FR={};
-for(const l of (window.FUND_B||'').split('\n')){if(!l)continue;const [r,g,gn,id,n,x,y]=l.split('|');const b={r,g,id,n,x:+x,y:+y,en:/^[A-Za-z' ]+$/.test(n)&&r==='K'};FB[id]=b;(FG[g]=FG[g]||{id:g,r,n:gn,b:[]}).b.push(id);(FR[r]=FR[r]||[]).push(id)}
+for(const l of (window.FUND_B||'').split('\n')){if(!l)continue;const [r,g,gn,id,n,x,y]=l.split('|');const b={r,g,id,n,x:+x,y:+y,en:/^[A-Za-z' ]+$/.test(n)&&(r==='K'||r==='H')};FB[id]=b;(FG[g]=FG[g]||{id:g,r,n:gn,b:[]}).b.push(id);(FR[r]=FR[r]||[]).push(id)}
 const CATN={g:'Edelstein',e:'Erz & Boden',f:'Fisch & Meeresfund',b:'Blume',s:'Sonstiges'};
 const COLN={w:'weiße Wellen',b:'blaue Wellen',o:'orange Wellen',n:'offenes Wasser'};
 function locChips(it){const out=[],left=new Set(it.b);
@@ -433,9 +434,10 @@ function renderFund(){
   const cnt=fFilter(inR.filter(it=>!$('fMiss').checked||!fGot(it)),false);
   if(fRealm==='V')$('fMap').innerHTML=`<div class="vmap"><svg class="castle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l2-2 2 2v3h2V6l2-3 2 3v6h2V9l2-2 2 2v12z" fill="var(--lila)"/></svg>${FR.V.map(id=>bp(id,cnt)).join('')}</div>`;
   else $('fMap').innerHTML='<div class="isles">'+Object.values(FG).filter(g=>g.r===fRealm).map(g=>`<div class="isl">${g.n?`<h3>${esc(g.n)}</h3>`:''}<div class="bps">${g.b.map(id=>bp(id,cnt)).join('')}</div></div>`).join('')+'</div>';
+  $('fOrig').href='https://dreamlightvalleywiki.com/Maps/'+{V:'Dreamlight_Valley',E:'Eternity_Isle',S:'Storybook_Vale',W:'Wishblossom_Mountains',K:'Keepsake_Sea',H:'Honeyglow_Woods'}[fRealm];
   $('fMapHint').textContent=fBiome?'Tipp das Gebiet noch einmal an, um wieder alles zu sehen.':
-    fRealm==='V'?'Grobe Lage der Gebiete, nicht maßstabsgetreu. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
-    fRealm==='H'?'Vom Honigschimmerwald kenne ich bisher nur die Schlummerblüten-Felder – trag die anderen Gebiete und Funde gern unten selbst ein.':
+    fRealm==='V'?'Lage wie auf der Karte im Spiel. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
+    fRealm==='H'?'Für den Honigschimmerwald kenne ich nur die englischen Gebietsnamen und noch keine Funde – trag sie gern unten selbst ein.':
     fRealm==='K'?'„Königreich Oublié“ und seine Orte heißen hier noch englisch – sag mir die deutschen Namen von deiner Karte, dann tausche ich sie aus. Tipp ein Gebiet an, um nur seine Funde zu sehen.':
     'Tipp ein Gebiet an, um nur seine Funde zu sehen.';
   const xs=fFilter(inR,true).sort((a,b)=>(fGot(a)-fGot(b))||a.c.localeCompare(b.c)||a.n.localeCompare(b.n,'de'));
