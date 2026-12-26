@@ -190,6 +190,7 @@ dialog::backdrop{background:#10061099}
 <div class="card"><h2>Verlauf</h2><p class="soft">Tippe auf einen Eintrag, um Tag oder Person zu ändern.</p><div id="hist" style="margin-top:8px"></div><button class="alt wide" id="hmore">Mehr anzeigen</button></div></div></section>
 <section class="v" id="v-profil" hidden><h1>Profile</h1><p class="soft" style="margin-bottom:14px">Wähle, wer du auf diesem Handy bist. Deine Häkchen zählen dann für dich.</p><div id="pf"></div>
 <div class="card"><h2>Eure Woche</h2><label style="margin-top:10px">Zeitraum<select id="ws" style="margin-top:4px"></select></label><p class="soft" id="wsi" style="margin-top:8px"></p></div>
+<div class="card" id="pc" hidden><h2>Mitteilungen</h2><p style="margin-top:6px" id="pct2"></p><p class="soft" id="pco" style="margin-top:4px"></p><button class="btn wide" id="pcb"></button></div>
 <div class="card"><h2>Pause</h2><p class="soft" style="margin:6px 0 10px">Bei Urlaub oder Krankheit: In der Pause kostet Verschieben nichts.</p><div class="pz"><div><strong id="pna"></strong><p class="soft" id="psa"></p></div><button class="alt" id="pba"></button><label id="pea">Bis (freiwillig)<input type="date" id="pda" style="margin-top:4px"></label></div><div class="pz"><div><strong id="pnb"></strong><p class="soft" id="psb"></p></div><button class="alt" id="pbb"></button><label id="peb">Bis (freiwillig)<input type="date" id="pdb" style="margin-top:4px"></label></div></div>
 <div class="card"><h2>Verbindung</h2><p style="margin:8px 0 2px">Haus-Code <strong id="hc" style="font:700 24px/1 var(--head);margin-left:6px"></strong></p><p class="soft" id="hcs"></p><p class="soft" style="margin:4px 0 14px">Auf allen verbundenen Geräten steht derselbe Code. Steht dort ein anderer, öffne den Einladungslink auf diesem Gerät neu.</p><p class="soft" style="margin:6px 0 12px">Wer diesen Link hat, kann alles sehen und bearbeiten.</p><button class="btn" id="inv">Einladungslink teilen</button><p id="invt" role="status" class="soft" style="overflow-wrap:anywhere;margin-top:8px"></p></div></section>
 </main>
@@ -219,7 +220,7 @@ dialog::backdrop{background:#10061099}
 <p id="en" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="ecan">Abbrechen</button><button type="button" class="alt" id="edel">Löschen</button></div></form></dialog>
 <dialog id="pld" aria-labelledby="plh"><form id="plg" class="f"><h2 id="plh">Wann ist es wieder dran?</h2><p id="plx"></p><label>Wiederholen<select id="plf"></select></label><div class="two" id="plm"><label>Nächstes Mal im<select id="pla"></select></label><label>In welcher Woche?<select id="plw"></select></label></div><p class="soft" id="pli" role="status"></p><button class="btn" id="plb">Speichern</button><button type="button" class="alt" id="plc">So lassen</button></form></dialog>
 <dialog id="alm" aria-labelledby="almc"><div class="siren" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500 22 20.500H2zM12 10v5M12 17.600v.4"/></svg></div><div id="almc"></div><button id="almz">Ich mache es gleich</button></dialog>
-<dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label>Was liegt da noch?<input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Müll</button><button type="button" class="alt">Schuhe</button><button type="button" class="alt">Essensreste</button></div><label>Wo?<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><button type="button" class="alt" id="sgs" hidden>Auch als Nachricht schicken</button><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
+<dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label>Was liegt da noch?<input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Müll</button><button type="button" class="alt">Schuhe</button><button type="button" class="alt">Essensreste</button></div><label>Wo?<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><p class="soft" id="sgp" role="status"></p><button type="button" class="alt" id="sgs" hidden>Auch als Nachricht schicken</button><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
 <div id="undo" role="status" hidden><span id="ut"></span><button id="ux" hidden>Wiederholen</button><button id="ub">Rückgängig</button></div>
 <script>
 /* Eigenständige Verbindung: Firebase (Firestore). Zugriff nur mit dem geheimen Schlüssel im Link (#haus=…).
@@ -256,6 +257,31 @@ dialog::backdrop{background:#10061099}
     join:t=>{const k=fromLink(t);if(!k)return false;keep(k);location.reload();return true},
     create:()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);keep([...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join(''));location.reload()}};
   if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+/* Mitteilungen: Verschlüsselung und Absenderausweis entstehen hier auf dem Gerät.
+   Der kleine Weiterleiter bei Cloudflare sieht nur verschlüsselte Bytes und kennt keine Schlüssel. */
+const PUSH=(()=>{
+  const te=new TextEncoder(),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+    un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+  const hkdf=async(salt,ikm,info,n)=>new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']),n*8));
+  async function keys(){const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);return{pub:b64(await crypto.subtle.exportKey('raw',k.publicKey)),jwk:JSON.stringify(await crypto.subtle.exportKey('jwk',k.privateKey))}}
+  async function seal(sub,text){ // RFC 8291, aes128gcm
+    const ua=un(sub.p),auth=un(sub.a),me=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),mp=new Uint8Array(await crypto.subtle.exportKey('raw',me.publicKey)),
+      ss=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:await crypto.subtle.importKey('raw',ua,{name:'ECDH',namedCurve:'P-256'},false,[])},me.privateKey,256)),
+      ikm=await hkdf(auth,ss,cat(te.encode('WebPush: info\0'),ua,mp),32),salt=crypto.getRandomValues(new Uint8Array(16)),
+      cek=await hkdf(salt,ikm,te.encode('Content-Encoding: aes128gcm\0'),16),nonce=await hkdf(salt,ikm,te.encode('Content-Encoding: nonce\0'),12),
+      c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['encrypt']),cat(te.encode(text),new Uint8Array([2]))));
+    return cat(salt,new Uint8Array([0,0,16,0,65]),mp,c);
+  }
+  async function pass(v,endpoint){ // VAPID
+    const k=await crypto.subtle.importKey('jwk',JSON.parse(v.jwk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']),j=o=>b64(te.encode(JSON.stringify(o))),
+      h=j({typ:'JWT',alg:'ES256'})+'.'+j({aud:new URL(endpoint).origin,exp:Math.floor(Date.now()/1000)+43200,sub:'https://mein-buecherregal.github.io/zuhause/'});
+    return`vapid t=${h}.${b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,te.encode(h)))}, k=${v.pub}`;
+  }
+  async function send(relay,v,sub,msg){
+    const r=await fetch(relay,{method:'POST',headers:{'X-Ziel':sub.e,'X-Ausweis':await pass(v,sub.e),'Content-Type':'application/octet-stream'},body:await seal(sub,JSON.stringify(msg))});return r.status;
+  }
+  return{keys,seal,pass,send,b64,un};
 })();
 </script>
 <script>
@@ -651,8 +677,8 @@ function draw(){
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
   B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
   A.hidden=V.v==='shuffle'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
-  dSig();
-  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet()}})[V.v]();
+  dSig();psKeep();
+  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
 }
 // Signal: etwas blieb liegen. Beim anderen erscheint es über den ganzen Bildschirm, bis es weggeräumt ist.
 const snooze=new Set();let snT;const told=new Set((()=>{try{return JSON.parse(ls.get('sigok')||'[]')}catch{return[]}})());
@@ -671,14 +697,14 @@ function dSig(){
   if($('sgd').open)set($('sgl'),l.length?`<strong>Deine Signale</strong>${l.map(s=>`<div class="h"><div>${esc(s.x)}<small>${esc(RN[s.r])} · ${s.ok?`weggeräumt um ${clock(s.ok)}`:s.seen?`gesehen um ${clock(s.seen)}`:'noch nicht gesehen'}</small></div>${s.ok?'':`<button type="button" class="x" data-x="${esc(s.id)}" aria-label="Signal zurücknehmen">×</button>`}</div>`).join('')}`:'');
 }
 $('alm').addEventListener('cancel',e=>e.preventDefault());
-$('almc').onclick=e=>{const i=e.target.closest('[data-ok]')?.dataset.ok;if(i)save([[i,{ok:Date.now()}]])};
+$('almc').onclick=e=>{const i=e.target.closest('[data-ok]')?.dataset.ok;if(!i)return;const x=SG.find(s=>s.id===i);save([[i,{ok:Date.now()}]]);if(x?.by&&x.by!==me)psSend(x.by,`${names()[me]} hat aufgeräumt`,`${x.x} (${RN[x.r]}) ist weg.`)};
 $('almz').onclick=()=>{SG.forEach(s=>snooze.add(s.id));$('alm').close();clearTimeout(snT);snT=setTimeout(()=>{snooze.clear();draw()},6e5)};
 $('abar').onclick=()=>{snooze.clear();draw()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){snooze.clear();if(ready)draw()}});
-$('hsig').onclick=()=>{const n=names(),o=other(me);$('sgh').textContent=`Signal an ${n[o]}`;$('sgi').textContent=`Erscheint bei ${n[o]} in Rot über den ganzen Bildschirm, bis es weggeräumt ist.`;$('sgr').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('sgr').value=V.r||'ku';$('sgx').value='';$('sgs').hidden=true;$('sgd').showModal();draw()};
+$('hsig').onclick=()=>{const n=names(),o=other(me);$('sgh').textContent=`Signal an ${n[o]}`;$('sgi').textContent=`Erscheint bei ${n[o]} in Rot über den ganzen Bildschirm, bis es weggeräumt ist.`;$('sgr').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('sgr').value=V.r||'ku';$('sgx').value='';$('sgs').hidden=true;$('sgp').textContent='';$('sgd').showModal();draw()};
 $('sgq').onclick=e=>{const b=e.target.closest('button');if(b){$('sgx').value=b.textContent}};
 let sgt='';$('sgf').onsubmit=e=>{e.preventDefault();const x=$('sgx').value.trim(),r=$('sgr').value;if(!x||!ready||ro)return;
-  save([[uid(),{sig:true,text:x,room:r,who:other(me),by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Liegen geblieben: ${x} (${RN[r]}). Bitte gleich wegräumen!`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false};
+  save([[uid(),{sig:true,text:x,room:r,who:other(me),by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Liegen geblieben: ${x} (${RN[r]}). Bitte gleich wegräumen!`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false;const o=other(me),nm=names()[o];$('sgp').textContent='';if(RELAY&&psOf(o).length)psSend(o,'Da liegt noch was!',`${x} (${RN[r]}). Bitte gleich wegräumen.`).then(ok=>$('sgp').textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung an ${nm} kam nicht durch. In der App steht das Signal trotzdem.`)};
 $('sgs').onclick=async()=>{if(navigator.share)try{await navigator.share({text:sgt});return}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(sgt);$('sgs').textContent='Text kopiert'}catch{}};
 $('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(i)save([[i,{hidden:true}]])};
 $('sgc').onclick=()=>$('sgd').close();
@@ -834,6 +860,39 @@ $('kd').onclick=e=>{const t=M.find(t=>t.id===e.target.closest('[data-t]')?.datas
 $('kr').onchange=e=>{kr=e.target.value;draw()};$('kw').onchange=e=>{kw=e.target.value;draw()};
 $('kp').onclick=()=>{ko-=12;ks='';draw()};$('kx').onclick=()=>{ko+=12;ks='';draw()};
 $('rk').onclick=()=>{kr=V.r;kw='';ko=0;ks='';hz='k';nav({v:'heute'})};
+// Mitteilungen aufs Handy. RELAY = Adresse des Weiterleiters; leer = Funktion aus
+const RELAY='';
+const psApp=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches,psOk=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const psDev=ls.get('geraet')||(ls.set('geraet',uid()),ls.get('geraet'));let psSub=null,psT;
+const psOf=w=>Object.entries(st('push_'+w).d||{}).filter(([,x])=>x?.e);
+// Dieses Gerät gehört immer zur gerade gewählten Person
+function psKeep(){if(!RELAY||!psSub||!me||!ready||ro)return;const j=psSub.toJSON(),mine=st('push_'+me).d?.[psDev],ops=[];
+  if(mine?.e!==j.endpoint)ops.push(['push_'+me,{d:{[psDev]:{e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth}}}]);
+  if(st('push_'+other(me)).d?.[psDev]?.e)ops.push(['push_'+other(me),{d:{[psDev]:null}}]);if(ops.length)save(ops)}
+const psLoad=async()=>{if(!RELAY||!psOk())return;try{const g=await navigator.serviceWorker.ready;psSub=Notification.permission==='granted'?await g.pushManager.getSubscription():null;if(ready)draw()}catch{}};psLoad();
+async function psOn(){
+  if(!me)return whoAreYou();if(!ready||ro||!live.t)return say('Dafür brauchst du kurz Internet.');
+  if(await Notification.requestPermission()!=='granted'){dPush();return}
+  try{let v=st('push_key');if(!v.pub){v=await PUSH.keys();save([['push_key',v]])}
+    const g=await navigator.serviceWorker.ready,old=await g.pushManager.getSubscription();if(old)await old.unsubscribe();
+    psSub=await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:PUSH.un(v.pub)});psKeep();draw();
+    const c=await psSend(me,'Mitteilungen sind an','So meldet sich euer Zuhause ab jetzt.',psDev);say(c?'Mitteilungen sind an. Gleich kommt eine zur Probe.':'Mitteilungen sind an, aber die Probe kam nicht durch. Versuch es gleich noch einmal.');
+  }catch(e){say('Das hat nicht geklappt: '+(e?.message||'unbekannter Fehler'))}
+}
+async function psOff(){try{await psSub?.unsubscribe()}catch{}psSub=null;save([['push_'+me,{d:{[psDev]:null}}]]);draw()}
+// Gibt zurück, ob mindestens ein Gerät erreicht wurde
+async function psSend(w,t,b,only){
+  const v=st('push_key');if(!RELAY||!v.pub)return false;let ok=false;
+  for(const[d,s]of psOf(w)){if(only&&d!==only)continue;try{const c=await PUSH.send(RELAY,v,s,{t,b});if(c>=200&&c<300)ok=true;else if(c===404||c===410)save([['push_'+w,{d:{[d]:null}}]])}catch{}}
+  return ok;
+}
+function dPush(){
+  $('pc').hidden=!RELAY;if(!RELAY)return;const on=!!psSub,n=names(),o=me?other(me):'b',den=psOk()&&Notification.permission==='denied',B=$('pcb');
+  $('pct2').textContent=!psOk()?psApp()?'Dieses iPhone kann hier keine Mitteilungen anzeigen. Dafür braucht es iOS 16.4 oder neuer.':'Mitteilungen gehen nur, wenn du die App über ihr Symbol auf dem Home-Bildschirm öffnest.':den?'Du hast Mitteilungen abgelehnt. Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen, Zuhause.':on?'Mitteilungen sind auf diesem Gerät an.':'Bekomm eine Mitteilung, sobald dir ein Signal geschickt wird, auch wenn die App zu ist.';
+  $('pco').textContent=me?`${n[o]}: ${psOf(o).length?'bekommt Mitteilungen':'hat sie noch nicht eingeschaltet'}.`:'';
+  B.hidden=!psOk()||den||ro;B.disabled=!ready;B.className=on?'alt wide':'btn wide';B.textContent=on?'Ausschalten':'Mitteilungen einschalten';
+}
+$('pcb').onclick=()=>psSub?psOff():psOn();
 // Shuffle: zufällige Aufgabe ziehen
 let sf={z:'0',p:'0',r:'',f:''},sid=null,seenS=new Set(),smore=false;
 try{sf={...sf,...JSON.parse(ls.get('shuffle')||'{}')}}catch{}
