@@ -55,7 +55,8 @@ section.v.t{animation:tiefer .22s ease-out}section.v.z{animation:zurueck .22s ea
 body[data-v=haus] #top{display:none}
 #v-haus{display:flex;flex-direction:column;height:calc(100svh - var(--tab) - var(--sb) - 12px);min-height:560px;padding-top:var(--st)}
 body[data-v=haus] main{padding-bottom:calc(var(--tab) + var(--sb) + 12px)}
-#v-haus h1{margin:10px 0 0;text-align:center}
+#v-haus{position:relative}#v-haus h1{margin:10px 0 0;text-align:center}
+#shb{position:absolute;right:0;top:calc(var(--st) + 7px);display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:var(--r);background:var(--act);color:var(--acti);font-weight:600;font-size:14px}#shb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:370px){#shb span{display:none}}
 .roof{background:var(--wall);color:#fff;clip-path:var(--roof);height:16%;min-height:88px;display:grid;align-content:end;justify-items:center;padding-bottom:4px;font-size:14px;line-height:1.2}
 .roof b{font:700 40px/1 var(--head)}
 .walls{background:var(--wall);margin:0 3%;padding:6px;display:grid;gap:6px;flex:1;grid-template-rows:auto 2fr auto 2fr}[data-style=modern] .walls{margin:0}
@@ -76,7 +77,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 </style>
 <p id="msg" role="status">Dein Stand wird geladen …</p>
 <main>
-<section class="v" id="v-haus"><h1>Zuhause</h1>
+<section class="v" id="v-haus"><h1>Zuhause</h1><button id="shb" aria-label="Shuffle: zufällige Aufgabe ziehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.500 0 2.600-.900 3.500-2.200M13.500 8.800C14.400 7.700 15.700 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Shuffle</span></button>
 <div class="roof"><b id="pct">0 %</b><span>geschafft</span></div>
 <div class="walls"><div class="room off thin"><strong>Dachboden</strong><small>zählt nicht mit</small></div><div class="floor og" id="og"></div><div id="tr"></div><div class="floor eg" id="eg"></div></div>
 <div class="floor out" id="out"></div></section>
@@ -105,6 +106,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .ckl{display:flex!important;align-items:center;gap:12px;font-weight:400;min-height:44px}.ckl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}.edt{cursor:pointer}#hy summary{min-height:32px;display:flex;align-items:center}
 .eo{display:none}.shop .eo{display:block}#v-room.shop>:not(h1,#mode,.eo),#v-heute.shop>:not(h1,#hm,.eo){display:none!important}
 .qa.buyf>input:first-child{grid-column:1/-1}.qa.buyf.qa{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}.kost b{font:700 38px/1.15 var(--head)}.qa .full{grid-column:1/-1}.lk{flex:none;display:grid;place-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r);color:var(--act);font-weight:600;font-size:15px;text-decoration:none;max-width:120px;overflow:hidden}.plain{background:none;border-radius:0}#bc2 .qa{padding:0;margin:12px 0 0}details.card>summary::after{content:"▾";margin-left:auto}details.card>summary{display:flex;min-height:32px;align-items:center}.seg button{overflow-wrap:anywhere}
+.scard h2{font-size:calc(var(--h2)*1.25);margin:2px 0 4px;overflow-wrap:anywhere}.scard:not(.on){border:2px solid var(--act)}.sz{margin:14px 0}.sz b{font:700 32px/1.1 var(--head);display:block;color:var(--ink)}.sz>div{font-size:14px;color:var(--soft);display:flex;flex-direction:column}.sl{margin:10px 0 0;padding-left:20px}
 .dots{display:flex;gap:5px;margin-top:6px;text-decoration:none!important}.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.dots .on{background:var(--c,var(--act))}
 .wnav{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 8px;font-size:15px;color:var(--soft)}.wnav button{width:44px;font-size:28px;color:var(--act)}.wnav button:disabled{opacity:.25}
 .push{border:1.5px solid var(--line);border-radius:var(--r);padding:2px 10px;font-size:14px;line-height:1.2;font-weight:600;margin-right:6px;flex:none}.push small{display:block;color:light-dark(#b3261e,#ffb1a6)}
@@ -117,6 +119,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 <section class="v" id="v-room" hidden><h1 id="rn"></h1>
 <div class="seg three" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button><button data-mode="e">Einkauf<small></small></button></div>
 <div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label>Aufwand<select id="qp"></select></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="more">Ganzen Raum zuteilen</button><div class="eo"><div id="re"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div></section>
+<section class="v" id="v-shuffle" hidden><h1>Shuffle</h1><div class="card qa" style="margin-top:0"><label>Zeit<select id="sz2"><option value="0">Egal</option><option value="5">Bis 5 Min.</option><option value="15">Bis 15 Min.</option><option value="30">Bis 30 Min.</option><option value="60">Bis 1 Stunde</option></select></label><label>Punkte<select id="sp2"><option value="0">Egal</option><option value="5">5, klein</option><option value="10">10, mittel</option><option value="20">20, groß</option><option value="40">40, sehr groß</option></select></label><label>Raum<select id="sr2"></select></label><label>Art<select id="sf2"><option value="">Alles</option><option value="o">Grundordnung</option><option value="r">Routine</option></select></label></div><div id="sc"></div></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div style="margin:16px 0"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
 <div class="list" id="tl"></div><form class="card qa qs" id="sa"><input id="sx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neuer Unterpunkt" placeholder="Neuer Unterpunkt"><button class="btn" id="sb">Hinzufügen</button><select id="sw" aria-label="Unterpunkt zuteilen an" style="grid-column:1/-1"></select></form><button class="btn wide" id="tall"></button>
@@ -295,7 +298,7 @@ function model(){
   const now=Date.now(),ids=[...new Set([...server.keys(),...pend.keys()])].filter(i=>!isL(i)).sort(),own=ids.map(id=>({id,...st(id)})).filter(d=>d.text&&!d.hidden);
   const mk=(id,d)=>{
     const s=st(id);if(s.hidden)return;
-    const f=FQ[s.f??d.f]?(s.f??d.f):'o',w=okW(s.who),t={id,f,r:RN[s.room??d.r]?(s.room??d.r):'gb',g:G[s.g??d.g]?(s.g??d.g):3,m:Math.max(1,+(s.m??d.m)||5),x:String(s.text??d.x),who:w,p:PT.some(q=>q[0]===s.pts)?s.pts:10,date:/^\d{4}-\d\d-\d\d$/.test(s.date||'')?s.date:null,sh:+s.sh||0,pb:s.pb==='a'||s.pb==='b'?s.pb:null,subs:[]};
+    const f=FQ[s.f??d.f]?(s.f??d.f):'o',w=okW(s.who),t={id,f,r:RN[s.room??d.r]?(s.room??d.r):'gb',g:G[s.g??d.g]?(s.g??d.g):3,m:Math.max(1,+(s.m??d.m)||5),x:String(s.text??d.x),who:w,p:PT.some(q=>q[0]===s.pts)?s.pts:10,date:/^\d{4}-\d\d-\d\d$/.test(s.date||'')?s.date:null,sh:+s.sh||0,pb:s.pb==='a'||s.pb==='b'?s.pb:null,acc:s.acc||null,subs:[]};
     const pr=f==='o'?[0,0]:period(f);t.c=+s.c||parseInt(id.slice(1,9),36)||now;t.fc=Math.max(t.c,+s.fc||0);
     const lf=(i,x,c,p)=>{const u=c.done==null&&p?p:c,at=+u.at||0,has=!!u.done,dn=has&&(f==='o'||at>=pr[0]);return{id:i,x,done:dn,at:has?at:0,by:u.by??null,ev:u.ev??null,due:f!=='o'?pr[1]:0,who:c.who!=null?okW(c.who):w,wb:(c.who!=null?c.wb:s.wb)||null,ow:p?c.who??null:null}};
     const add=(i,x)=>{const c=st(i);if(!c.hidden)t.subs.push(lf(i,String(c.text??x),c,s))};
@@ -341,6 +344,10 @@ function offer(text,u){undo=u;$('ut').textContent=text;$('undo').hidden=false;cl
 $('ub').onclick=()=>{const u=undo;undo=null;$('undo').hidden=true;if(typeof u==='function')u();else if(u)save(u)};
 
 // Abhaken mit Protokoll. Jede Erledigung ist ein Eintrag; Zurücknehmen löscht ihn und stellt den vorherigen Stand her.
+// Shuffle: wer heute eine Aufgabe der Grundordnung zieht und annimmt, bekommt ein Fünftel mehr
+const accepted=(t,w)=>t.acc?.[w]?.d===day(0);
+const bonus=(t,w)=>t.f==='o'&&accepted(t,w);
+const worth=(t,l,w)=>t.p*l.wt*(bonus(t,w)?1.2:1);
 // Nur den eigenen Teil einer gemeinsamen Aufgabe hakt man ab
 const can=l=>!l.shared||l.who===me;
 // Gehört ein Protokolleintrag zu diesem Schritt? Auch über einen Wechsel zwischen „einer“ und „gemeinsam“ hinweg
@@ -348,7 +355,7 @@ const covers=(e,l)=>e.l===l.id||String(e.l).split('~')[0]===(l.base||l.id)&&(!l.
 const pairs=ids=>M.flatMap(t=>t.leaf.filter(l=>ids.includes(l.id)).map(l=>({t,l})));
 function check(ps,who=me){
   if(!ps.length)return[];const at=Date.now(),d=new Date(at),k=`log/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}_${me||'a'}`,e={},out=[];
-  for(const{t,l}of ps){const i=uid(),w=l.shared?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
+  for(const{t,l}of ps){const i=uid(),w=l.shared?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(worth(t,l,w)*100)/100,r:t.r,x:t.x,s:l.x,...(bonus(t,w)?{sfl:1}:{})};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
   for(const t of new Set(ps.map(p=>p.t)))if(t.date&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){plans[t.id]={date:t.date,sh:t.sh};out.push([t.id,{date:null,sh:0}])}
   save([...out,[k,{e}]]);return ps.map(p=>p.l.id);
 }
@@ -471,7 +478,7 @@ function doVeto(w){
 function toggle(ps,on){
   if(on&&!me)return whoAreYou();
   if(!on){const q=ps.filter(p=>p.l.done),i=q.map(p=>p.l.id);uncheck(q);const o=pairs(i).filter(p=>p.l.done);if(o.length)offer(`Letzter Eintrag entfernt. Schon am ${dt(o[0].l.at)} erledigt, daher noch abgehakt.`,()=>check(pairs(i)));return}
-  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+p.t.p*p.l.wt,0))} Punkte`,()=>uncheck(pairs(ids)));
+  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+worth(p.t,p.l,p.l.shared?p.l.who:me),0))} Punkte`,()=>uncheck(pairs(ids)));
 }
 const hit=l=>!F||l.who===F||(l.who==='ab'&&F!=='0');
 const zwho=()=>zw||me||'a';
@@ -497,16 +504,16 @@ function info(t,v){ // Fälligkeit und letzte Erledigung
 
 
 // Ansichten: Haus → Raum → Aufgabe. Die Zurück-Geste des iPhones läuft über den Browser-Verlauf.
-const VS=['haus','room','task','heute','ziele','stats','profil'];
+const VS=['haus','room','task','heute','ziele','stats','profil','shuffle'];
 function show(dir){
   if(V.v==='task'&&ready&&!every().some(t=>t.id===V.id))V=up();
   document.body.dataset.v=V.v;
   for(const v of VS){const e=$('v-'+v);e.hidden=v!==V.v;e.className='v'+(v===V.v&&dir?' '+dir:'')}
-  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='room'||V.v==='task'?V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='room'||V.v==='task'||V.v==='shuffle'?V.from==='shuffle'?'haus':V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   if(V.v==='profil')prof(true);
   draw();
 }
-const up=()=>V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
+const up=()=>V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
 function nav(v,dir='t'){history.replaceState({...V,y:scrollY},'',location.href);V={...v,d:(V.d||0)+1};history.pushState(V,'',location.href);$('undo').hidden=true;show(dir);scrollTo(0,0)}
 function goBack(){if(V.d)history.back();else{V=V.v==='task'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
 addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg','byg'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
@@ -540,11 +547,11 @@ function draw(){
   if(root.dataset.style!==style)root.dataset.style=style;if(me&&ready)ls.set('stil',style);
   root.style.setProperty('--pa',color('a'));root.style.setProperty('--pb',color('b'));
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
-  const back=V.v==='room'||V.v==='task',B=$('back'),A=$('act');
+  const back=V.v==='room'||V.v==='task'||V.v==='shuffle',B=$('back'),A=$('act');
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
-  B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele'}[V.from]||RN[V.r]||'Haus'):'Haus';
-  A.hidden=!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
-  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,stats:()=>evalu(n,M.flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M).length),profil:()=>{prof(false);dSet()}})[V.v]();
+  B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
+  A.hidden=V.v==='shuffle'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
+  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,shuffle:dShuffle,stats:()=>evalu(n,M.flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M).length),profil:()=>{prof(false);dSet()}})[V.v]();
 }
 function dHaus(){
   $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
@@ -637,17 +644,18 @@ function dHeute(){
   if(E){document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
     const o=B.filter(b=>!b.done),rs=R.filter(r=>o.some(b=>b.r===r.id));
     set($('he'),costC(B,'Voraussichtliche Kosten insgesamt')+(o.length?rs.map(r=>buyG(r.n,o.filter(b=>b.r===r.id))).join(''):'<p class="soft" style="padding:20px 4px">Eure Einkaufsliste ist leer.</p>')+gotB(B.filter(b=>b.done)));return}
-  $('hf').hidden=!rt.length&&!every().some(t=>t.date||t.f==='g');
+  $('hf').hidden=!rt.length&&!every().some(t=>t.date||t.f==='g'||t.acc);
   document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
   const wk=PV.filter(e=>e.t>=since('w')),n=names(),la=isLast(),fi=!la&&isFirst(),sc=(la||fi)&&weekSum(fi?1:0);
   $('hw').hidden=!sc||!sc.l.length;if(sc)$('hwt').textContent=la?`Heute endet eure Woche. ${sc.w?n[sc.w]+' liegt vorn':'Es steht unentschieden'}. ${n.a} ${num(sc.a)}, ${n.b} ${num(sc.b)} Punkte.`:`Letzte Woche ${sc.w?'hat '+n[sc.w]+' gewonnen und bekommt ein Veto':'ging unentschieden aus'}. Endstand: ${n.a} ${num(sc.a)}, ${n.b} ${num(sc.b)} Punkte.`;
   set($('hs'),['a','b'].map(w=>`<span>${av(w)}<span>${esc(n[w])}</span><b>${num(share(wk,w))}</b></span>`).join(''));
   const sec=(x,l,push)=>l.length?`<div class="cat kd"><h2><span>${x}</span></h2><div class="list">${l.map(t=>rowT(t,true,push&&!!t.date&&t.date<=day(0))).join('')}</div></div>`:'';
-  const rest=due.filter(t=>!op.includes(t));set($('hf'),chipsF());
+  const acc=M.filter(t=>(accepted(t,'a')||accepted(t,'b'))&&seen(t).some(l=>!l.done&&accepted(t,l.who)));
+  const rest=due.filter(t=>!op.includes(t)&&!acc.includes(t));set($('hf'),chipsF());
   const none=M.length?'Heute ist nichts fällig. Aufgaben ohne Datum findest du in den Räumen.':'Hier erscheinen Aufgaben, sobald sie ein Datum haben oder als Routine fällig sind.';
   const my=hz==='d'?missedY():[];
   set($('hy'),my.length?`<details class="card" style="margin-top:20px"><summary><strong>Gestern nicht eingetragen (${my.length})</strong></summary><p class="soft" style="margin:6px 0">Doch gemacht? Dann trag es hier nach. Sonst entfällt es einfach, ohne Minuspunkte.</p>${my.map(({t,ls})=>`<div class="h"><div>${esc(t.x)}<small>${esc(RN[t.r])}${t.subs.length?`, ${ls.length} von ${t.n} Unterpunkten offen`:''}</small></div><button class="alt" data-y="${esc(t.id)}" ${!ready||ro?'disabled':''}>Gemacht</button></div>`).join('')}</details>`:'');
-  if(hz==='d'){set($('hp'),sec('Fällig',now,true));set($('hl'),!rest.length&&now.length?'':lists(groupsR(),rest,true,none,rt))}
+  if(hz==='d'){set($('hp'),sec('Aus dem Shuffle angenommen',acc)+sec('Fällig',now.filter(t=>!acc.includes(t)),true));set($('hl'),!rest.length&&(now.length||acc.length)?'':lists(groupsR(),rest,true,none,rt))}
   else{ // Woche nach Tagen: Datiertes und Routinen an ihrem nächsten Termin
     const end=week(0)[1],at=new Map(),put=(d,t)=>at.set(d,[...(at.get(d)||[]),t]);
     for(const t of[...now,...rest.filter(t=>t.f==='d')])put(day(0),t);
@@ -658,6 +666,43 @@ function dHeute(){
     set($('hl'),ds.length||goals.length||late.length||wr.length?'':'<p class="soft" style="padding:20px 4px">Diese Woche ist noch nichts geplant. Gib einer Aufgabe ein Datum oder lege eine Routine an.</p>');
   }
 }
+// Shuffle: zufällige Aufgabe ziehen
+let sf={z:'0',p:'0',r:'',f:''},sid=null,seenS=new Set(),smore=false;
+try{sf={...sf,...JSON.parse(ls.get('shuffle')||'{}')}}catch{}
+// Was ich hier selbst tun kann: mein Teil oder Unverteiltes, sofern kein Einkauf fehlt
+const blocked=(t,l)=>B.some(b=>!b.done&&b.t===t.id&&(!b.s||b.s===(l.base||l.id)));
+const doable=t=>t.leaf.filter(l=>!l.done&&(l.who===me||l.who==='0')&&!blocked(t,l));
+const sMin=t=>doable(t).reduce((a,l)=>a+t.m*l.wt,0),sPts=(t,k=1)=>doable(t).reduce((a,l)=>a+t.p*l.wt,0)*k;
+const pool=()=>M.filter(t=>!accepted(t,me)&&doable(t).length&&(!sf.r||t.r===sf.r)&&(!sf.f||(sf.f==='o')===(t.f==='o'))&&(sf.z==='0'||sMin(t)<=+sf.z+.01)&&(sf.p==='0'||t.p===+sf.p));
+function pick(){let l=pool();if(!l.length)return sid=null;let q=l.filter(t=>!seenS.has(t.id));if(!q.length){seenS=new Set(sid&&l.length>1?[sid]:[]);q=l.filter(t=>!seenS.has(t.id));if(l.length>1)say('Einmal durch, jetzt geht es von vorn los.')}return sid=q[Math.floor(Math.random()*q.length)].id}
+const sInfo=(t,k)=>`<p class="soft">${esc(RN[t.r])} · ${t.f==='o'?'Grundordnung':'Routine, '+FQ[t.f].toLowerCase()}</p><div class="two sz"><div><b>${dur(sMin(t))}</b>ungefähr</div><div><b>+${num(sPts(t,k))}</b>${k>1?`Punkte, davon ${num(sPts(t)*(k-1))} Bonus`:'Punkte'}</div></div>`;
+function dShuffle(){
+  if(!$('sr2')._h){$('sr2')._h=1;$('sr2').innerHTML='<option value="">Alle Räume</option>'+R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('')}
+  $('sz2').value=sf.z;$('sp2').value=sf.p;$('sr2').value=sf.r;$('sf2').value=sf.f;
+  if(!me||!ready){set($('sc'),`<p class="soft" style="padding:20px 4px">${ready?'Wähle zuerst unter „Profile“, wer du bist.':'Einen Moment …'}</p>`);return}
+  const on=M.filter(t=>accepted(t,me)&&doable(t).length),dis=ro?'disabled':'';
+  const act=on.map(t=>{const mine=t.log.filter(l=>(l.parts?l.parts.find(q=>q.who===me):l).who===me);
+    return`<div class="card k1 scard on" data-s="${esc(t.id)}"><p class="soft"><strong>Angenommen</strong></p><h2>${esc(t.x)}</h2>${sInfo(t,t.f==='o'?1.2:1)}${t.subs.length?`<div class="list plain">${mine.map(l=>{const q=l.parts?l.parts.find(q=>q.who===me):l;return`<div class="sub${q.done?' done':''}" data-l="${esc(q.id)}"><button class="ck" role="checkbox" aria-checked="${q.done}" aria-label="${esc(l.x)}" ${dis}></button><span class="tx">${esc(l.x)}</span></div>`}).join('')}</div>`:''}<button class="btn wide" data-a="fertig" ${dis}>Erledigt</button><div class="two" style="margin-top:10px"><button class="alt" data-a="edit" ${dis}>Bearbeiten</button><button class="alt" data-a="zurueck" ${dis}>Doch nicht</button></div></div>`}).join('');
+  const l=pool();if(!l.some(t=>t.id===sid))pick();const t=l.find(t=>t.id===sid);let h='';
+  if(on.length&&!smore)h=l.length?'<button class="alt wide" data-a="mehr">Noch eine Aufgabe ziehen</button>':'';
+  else if(!t)h=`<p class="soft" style="padding:20px 4px">${M.some(t=>doable(t).length)?'Mit diesen Filtern passt gerade nichts. Wähle mehr Zeit oder einen anderen Raum.':'Für dich ist gerade nichts offen. Lege in den Räumen Aufgaben an, dann kannst du hier ziehen.'}</p>`;
+  else{const o=doable(t),un=o.every(l=>l.who==='0');h=`<p class="soft" style="text-align:center;margin-bottom:8px">${l.length===1?'1 passende Aufgabe':`${l.length} passende Aufgaben`}</p><div class="card scard" data-s="${esc(t.id)}"><h2>${esc(t.x)}</h2>${sInfo(t,t.f==='o'?1.2:1)}<p class="soft">${[un?'Noch niemandem zugeteilt':t.w==='ab'?'Dein Teil einer gemeinsamen Aufgabe':'Dir zugeteilt',t.date?`fällig ${esc(dl(t.date))}`:''].filter(Boolean).join(' · ')}</p>${t.subs.length?`<ul class="sl">${o.map(l=>`<li>${esc(l.x)}</li>`).join('')}</ul>`:''}<button class="btn wide" data-a="ja" ${dis}>Annehmen</button><div class="two" style="margin-top:10px"><button class="alt" data-a="edit" ${dis}>Bearbeiten</button><button class="alt" data-a="nein">Nächste</button></div></div>`}
+  set($('sc'),act+h);
+}
+for(const[i,k]of[['sz2','z'],['sp2','p'],['sr2','r'],['sf2','f']])$(i).onchange=e=>{sf[k]=e.target.value;ls.set('shuffle',JSON.stringify(sf));seenS.clear();sid=null;smore=true;draw()};
+$('shb').onclick=()=>{if(!me)return whoAreYou();sid=null;seenS.clear();smore=false;nav({v:'shuffle'})};
+$('sc').onclick=e=>{
+  const a=e.target.closest('[data-a]')?.dataset.a,t=M.find(t=>t.id===e.target.closest('[data-s]')?.dataset.s);
+  if(a==='mehr'){smore=true;return draw()}if(!t)return;
+  if(a==='nein'){seenS.add(t.id);pick();draw();$('sc').querySelector('.scard:not(.on)')?.animate?.([{transform:'translateX(40px) rotate(3deg)',opacity:0},{transform:'none',opacity:1}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:220,easing:'ease-out'});return}
+  if(!ready||ro)return;
+  if(a==='ja'){const u=t.log.filter(l=>l.who==='0'&&!l.done).map(l=>l.id),all=u.length===t.log.length;
+    save([...(all?give(t,me):u.map(i=>[i,{who:me,wb:me}])),[t.id,{acc:{[me]:{d:day(0),u:all?[t.id]:u}}}]]);sid=null;smore=false;return say(t.f==='o'?'Angenommen, mit Bonus. Los geht’s!':'Angenommen. Los geht’s!')}
+  if(a==='edit')return edit(t);
+  if(a==='zurueck')return save([[t.id,{acc:{[me]:null}}],...(t.acc?.[me]?.u||[]).filter(i=>(i===t.id?t.who:t.log.find(l=>l.id===i)?.who)===me).map(i=>[i,{who:null}])]);
+  if(a==='fertig')return toggle(doable(t).filter(l=>l.who===me).map(l=>({t,l})),true);
+  if(e.target.closest('.ck')){const l=t.leaf.find(l=>l.id===e.target.closest('.sub').dataset.l);if(l)toggle([{t,l}],!l.done)}
+};
 // Auswertung
 const dayK=t=>+sod(t);
 function often(ev){
@@ -735,11 +780,11 @@ for(const i of['rl','hl','hp','zl','zd','zt2'])$(i).onclick=e=>{const b=e.target
 // Schnell erfassen: mehrere Aufgaben oder Unterpunkte nacheinander, das Feld bleibt aktiv
 const qk={o:'0',r:'w'},ptO=PT.map(([v,x])=>`<option value="${v}">${x}, ${v} P.</option>`).join('');$('qp').innerHTML=ptO;$('qp').value=10;
 $('qk').onchange=e=>{qk[mode]=e.target.value};
-$('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();save(newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:10,p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]}))};
+$('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();save(newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:{5:5,10:15,20:30,40:60}[$('qp').value],p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]}))};
 $('sa').onsubmit=e=>{e.preventDefault();const x=$('sx').value.trim(),t=curT();if(!x||!t||!ready||ro)return;$('sx').value='';$('sx').focus();const w=$('sw').value;save([[uid(),{p:t.id,text:x,done:false,at:0,who:w===''?null:w,wb:me}]])};
 const curT=()=>every().find(t=>t.id===V.id);
 $('tl').onclick=e=>{const b=e.target.closest('.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.who'))assign(t,s,nextW(s.who));else{if(!me)return whoAreYou();const l=s.parts?s.parts.find(q=>q.who===me):s;toggle([{t,l}],!l.done)}};
-$('tall').onclick=()=>{const t=curT();if(t.f==='g')return hitGoal(t);if(!me)return whoAreYou();const a=t.leaf.filter(can).map(l=>({t,l}));if(!a.every(p=>p.l.done))toggle(a,true);else if(t.f==='o')toggle(a,false);else{const ids=check(a);offer(`+${num(a.reduce((q,p)=>q+t.p*p.l.wt,0))} Punkte`,()=>uncheck(pairs(ids)))}};
+$('tall').onclick=()=>{const t=curT();if(t.f==='g')return hitGoal(t);if(!me)return whoAreYou();const a=t.leaf.filter(can).map(l=>({t,l}));if(!a.every(p=>p.l.done))toggle(a,true);else if(t.f==='o')toggle(a,false);else{const ids=check(a);offer(`+${num(a.reduce((q,p)=>q+worth(t,p.l,me),0))} Punkte`,()=>uncheck(pairs(ids)))}};
 $('tw').onclick=e=>{const w=e.target.closest('button')?.dataset.w,t=curT();if(w&&ready&&w!==t.w)assign(t,null,w)};
 $('nf').onsubmit=e=>{e.preventDefault();saveLate()};$('nc').onclick=()=>$('ndg').close();
 $('ndel').onclick=()=>{const g=PV.filter(e=>nt.g.includes(e.i));$('ndg').close();delG(g)};
