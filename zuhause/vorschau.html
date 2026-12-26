@@ -10,7 +10,7 @@ iframe{border:0;width:100%;height:100%;display:block}
 <script>
 // Zeigt die echte App in iPhone-Größe. Der Schlüssel wird aus der Adresse weitergereicht.
 const f=document.getElementById('f'),p=document.getElementById('p');
-f.src='./'+(location.hash||'');
+f.src='./?v='+Date.now()+(location.hash||''); // immer die neueste Version
 const fit=()=>{const s=Math.min(1,(innerHeight-32)/852,(innerWidth-32)/393);p.style.transform=`translate(-50%,-50%) scale(${s})`};addEventListener('resize',fit);fit();
 f.onload=()=>{const r=f.contentDocument.documentElement;r.style.setProperty('--st','56px');r.style.setProperty('--sb','28px');r.style.scrollbarWidth='none'};
 setInterval(()=>{document.getElementById('t').textContent=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});try{p.style.setProperty('--c',getComputedStyle(f.contentDocument.body).color)}catch{}},700);
