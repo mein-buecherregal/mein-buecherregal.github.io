@@ -105,7 +105,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .seg.three{grid-template-columns:repeat(3,1fr)}.seg.three button{font-size:clamp(12.5px,3.8vw,16px);padding:6px 1px}.guth b{font:700 28px/1 var(--head);display:block}.guth .two{font-size:15px}.tx small{display:block;color:var(--soft);font-size:14px}
 .pz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.pz label{grid-column:1/-1;font-weight:400;font-size:15px;color:var(--soft)}
 .hits{display:flex;gap:6px}.hits i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.hits .y{background:var(--act);border-color:var(--act)}.hits .h{background:linear-gradient(90deg,var(--act) 50%,#0000 50%);border-color:var(--act)}
-.ckl{display:flex!important;align-items:center;gap:12px;font-weight:400;min-height:44px}.ckl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}.edt{cursor:pointer}#hy summary{min-height:32px;display:flex;align-items:center}
+.ckl[hidden]{display:none!important}.hlp{display:block;color:var(--act);font-size:15px;font-weight:600;text-align:left}.ckl:not([hidden]){display:flex!important;align-items:center;gap:12px;font-weight:400;min-height:44px}.ckl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}.edt{cursor:pointer}#hy summary{min-height:32px;display:flex;align-items:center}
 .eo{display:none}.shop .eo{display:block}#v-room.shop>:not(h1,#mode,.eo),#v-heute.shop>:not(h1,#hm,.eo){display:none!important}
 .qa.buyf>input:first-child{grid-column:1/-1}.qa.buyf.qa{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}.kost b{font:700 38px/1.15 var(--head)}.qa .full{grid-column:1/-1}.lk{flex:none;display:grid;place-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r);color:var(--act);font-weight:600;font-size:15px;text-decoration:none;max-width:120px;overflow:hidden}.plain{background:none;border-radius:0}#bc2 .qa{padding:0;margin:12px 0 0}details.card>summary::after{content:"▾";margin-left:auto}details.card>summary{display:flex;min-height:32px;align-items:center}.seg button{overflow-wrap:anywhere}
 #swc{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:200px;padding-bottom:56px;will-change:transform;box-shadow:0 10px 0 -4px color-mix(in srgb,var(--card) 80%,var(--act)),0 19px 0 -9px color-mix(in srgb,var(--card) 60%,var(--act));margin-bottom:24px}#sc{overflow-x:clip;margin:0 -16px;padding:0 16px}
@@ -126,7 +126,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 <section class="v" id="v-shuffle" hidden><h1>Shuffle</h1><div class="card qa" style="margin-top:0"><label>Zeit<select id="sz2"><option value="0">Egal</option><option value="5">Bis 5 Min.</option><option value="15">Bis 15 Min.</option><option value="30">Bis 30 Min.</option><option value="60">Bis 1 Stunde</option></select></label><label>Punkte<select id="sp2"><option value="0">Egal</option><option value="5">Wenige</option><option value="10">Mittel</option><option value="20">Viele</option><option value="40">Sehr viele</option></select></label><label>Raum<select id="sr2"></select></label><label>Art<select id="sf2"><option value="">Alles</option><option value="o">Grundordnung</option><option value="r">Routine</option></select></label></div><div id="sc"></div></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div style="margin:16px 0"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
-<div class="list" id="tl"></div><form class="card qa qs" id="sa"><input id="sx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neuer Unterpunkt" placeholder="Neuer Unterpunkt"><button class="btn" id="sb">Hinzufügen</button><select id="sw" aria-label="Unterpunkt zuteilen an" style="grid-column:1/-1"></select></form><button class="btn wide" id="tall"></button>
+<div class="list" id="tl"></div><form class="card qa qs" id="sa"><input id="sx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neuer Unterpunkt" placeholder="Neuer Unterpunkt"><button class="btn" id="sb">Hinzufügen</button><select id="sw" aria-label="Unterpunkt zuteilen an" style="grid-column:1/-1"></select></form><button class="btn wide" id="tall"></button><button class="alt wide" id="thp" style="margin-top:10px" hidden></button>
 <div class="card" id="bc2" style="margin-top:16px"><h2>Dafür noch kaufen</h2><div id="bt" style="margin-top:8px"></div><form class="qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div>
 <div class="card" id="tpl" style="margin-top:16px"><h2 id="pt"></h2><p class="soft" id="ptx" style="margin:6px 0 12px"></p><div class="row" id="pbs"></div><label class="soft" style="margin-top:12px;font-weight:400">Anderer Tag<input type="date" id="pdt" style="margin-top:4px"></label></div>
 <div class="card" id="zt" style="margin-top:16px"><h2>Zugeteilt an</h2><div class="four" id="tw"></div></div>
@@ -175,7 +175,7 @@ dialog::backdrop{background:#10061099}
 <p>Hast du einen Einladungslink oder QR-Code bekommen? Dann öffne ihn, oder füge den Link hier ein.</p>
 <label>Einladungslink<input id="wl" autocomplete="off" inputmode="url"></label><p id="we" role="status"></p><button class="btn" id="wj">Verbinden</button><button class="alt" id="wn">Neues, leeres Haus anfangen</button><p class="soft">Ein neues Haus ist nicht mit eurem bisherigen verbunden.</p></div></dialog>
 <dialog id="bd" aria-labelledby="bh"><div class="f"><h2 id="bh">Ganzen Raum zuteilen</h2><p class="soft" id="bi"></p><div class="four" id="bw"></div><button class="alt" id="bc">Abbrechen</button></div></dialog>
-<dialog id="ndg" aria-labelledby="nh"><form id="nf" class="f"><h2 id="nh"></h2><p id="nx"></p><div class="two"><label>Wann?<input type="date" id="nd" required></label><label id="nwl">Von wem?<select id="nw"></select></label></div><div id="nl"></div><p id="ne" role="status" class="late"></p><button class="btn" id="nb2"></button><div class="two"><button type="button" class="alt" id="nc">Abbrechen</button><button type="button" class="alt" id="ndel">Löschen</button></div></form></dialog>
+<dialog id="ndg" aria-labelledby="nh"><form id="nf" class="f"><h2 id="nh"></h2><p id="nx"></p><div class="two"><label>Wann?<input type="date" id="nd" required></label><label id="nwl">Von wem?<select id="nw"></select></label></div><div id="nl"></div><label class="ckl" id="nml" hidden><input type="checkbox" id="nm"><span id="nmt"></span></label><p id="ne" role="status" class="late"></p><button class="btn" id="nb2"></button><div class="two"><button type="button" class="alt" id="nc">Abbrechen</button><button type="button" class="alt" id="ndel">Löschen</button></div></form></dialog>
 <dialog id="byg" aria-labelledby="byh"><form id="byf" class="f"><h2 id="byh"></h2><label>Was?<input id="bx" maxlength="140" required autocomplete="off"></label><label>Link (optional)<input id="bu" autocomplete="off" inputmode="url"></label>
 <div class="two"><label>Preis je Stück (optional)<input id="bp" inputmode="decimal" autocomplete="off"></label><label>Anzahl<input id="bqn" type="number" min="1" max="99" inputmode="numeric"></label><label>Raum<select id="br"></select></label><label>Wer kauft?<select id="bwh"></select></label></div>
 <label>Gebraucht für<select id="btk"></select></label><label id="bsl">Unterpunkt<select id="bs"></select></label><p id="bye" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="byc">Abbrechen</button><button type="button" class="alt" id="byd">Löschen</button></div></form></dialog>
@@ -355,11 +355,16 @@ const worth=(t,l)=>t.p*l.wt;
 // Nur den eigenen Teil einer gemeinsamen Aufgabe hakt man ab
 const can=l=>!l.shared||l.who===me;
 // Gehört ein Protokolleintrag zu diesem Schritt? Auch über einen Wechsel zwischen „einer“ und „gemeinsam“ hinweg
-const covers=(e,l)=>e.l===l.id||String(e.l).split('~')[0]===(l.base||l.id)&&(!l.shared||e.w===l.who||e.w==='ab');
+const covers=(e,l)=>e.l===l.id||String(e.l).split('~')[0]===(l.base||l.id)&&(!l.shared||!String(e.l).includes('~')&&(e.w===l.who||e.w==='ab'));
+// Miterledigt: der Schritt gehörte dem anderen, die Punkte bekommt, wer ihn gemacht hat
+const forW=e=>{const o=String(e.l).split('~')[1]||e.hf;return(o==='a'||o==='b')&&(e.w==='a'||e.w==='b')&&o!==e.w?o:''};
+const gen=x=>/[sxzß]$/i.test(x)?x+'’':x+'s'; // Andreas’ Teil, Nicoles Teil
+const steps=g=>new Set(g.map(e=>String(e.l).split('~')[0])).size;
+const hfor=(l,who)=>!l.shared&&(l.who==='a'||l.who==='b')&&(who==='a'||who==='b')&&l.who!==who?{hf:l.who}:{};
 const pairs=ids=>M.flatMap(t=>t.leaf.filter(l=>ids.includes(l.id)).map(l=>({t,l})));
-function check(ps,who=me){
+function check(ps,who=me,help){
   if(!ps.length)return[];const at=Date.now(),d=new Date(at),k=`log/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}_${me||'a'}`,e={},out=[];
-  for(const{t,l}of ps){const i=uid(),w=l.shared?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(worth(t,l)*100)/100,r:t.r,x:t.x,s:l.x};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
+  for(const{t,l}of ps){const i=uid(),w=l.shared&&!help?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(worth(t,l)*100)/100,r:t.r,x:t.x,s:l.x,...hfor(l,w)};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
   for(const t of new Set(ps.map(p=>p.t)))if(t.date&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){plans[t.id]={date:t.date,sh:t.sh};out.push([t.id,{date:null,sh:0}])}
   save([...out,[k,{e}]]);return ps.map(p=>p.l.id);
 }
@@ -417,13 +422,13 @@ function hitGoal(t){
   save(ops);offer(t.d+1>=t.n?`Wochenziel erreicht! +${t.p} Punkte und einmal gratis schieben`:`+${t.p} Punkte`,back);
 }
 // Nachtragen: Eintrag an einem früheren Tag. Abzüge fürs Schieben seit diesem Tag werden zurückgenommen.
-function late(t,ls,d,who){
+function late(t,ls,d,who,help){
   const today=d===day(0),at=today?Date.now():+pd(d)+72e6,k=`log/${d.slice(0,7)}_${me||'a'}`,e={},undoE={},ops=[],old=[],d0=+sod(at),goal=t.f==='g';
   if(goal){const[a,b]=weekAt(at);if(EV.filter(x=>x.k===t.id&&x.t>=a&&x.t<b).length>=t.z)return'In dieser Woche ist das Ziel schon erreicht.'}
   else{if(t.f==='o'&&ls.every(l=>l.done))return'Das ist schon erledigt.';ls=ls.filter(l=>!(t.f==='o'&&l.done)&&!EV.some(x=>covers(x,l)&&+sod(x.t)===d0));if(!ls.length)return'An diesem Tag ist das schon eingetragen.'}
   for(const l of goal?t.leaf:ls){const i=uid();undoE[i]=null;
-    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:l.shared?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x};
-    if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:l.shared?l.who:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
+    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:l.shared&&!help?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x,...hfor(l,who)};
+    if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:l.shared&&!help?l.who:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
   if(t.date&&!isR(t)&&(goal||t.leaf.every(l=>l.done||ls.includes(l)))){
     ops.push([t.id,{date:null,sh:0}]);old.push([t.id,{date:t.date,sh:t.sh}]);
     const m={},n={};for(const x of PV)if(x.art==='s'&&x.k===t.id&&x.t>=d0){const{i,k2,...v}=x;(m[k2]??={})[i]=null;(n[k2]??={})[i]=v}
@@ -434,23 +439,25 @@ function late(t,ls,d,who){
 let nt=null;
 function openLate(t,g){ // t: Aufgabe zum Nachtragen, g: vorhandene Einträge zum Ändern
   if(!me)return whoAreYou();nt={t:t?.id,g:g?.map(x=>x.i)};
-  $('nh').textContent=g?'Eintrag ändern':'Nachtragen';$('nx').textContent=g?`${g[0].x}${g.length>1?` (${g.length} Unterpunkte)`:g[0].s?' – '+g[0].s:''}`:t.x;
+  $('nh').textContent=g?'Eintrag ändern':'Nachtragen';$('nx').textContent=g?`${g[0].x}${steps(g)>1?` (${steps(g)} Unterpunkte)`:g[0].s?' – '+g[0].s:''}`:t.x;
   $('nd').max=day(0);$('nd').value=g?ymd(new Date(g[0].t)):day(-1);
-  $('nwl').hidden=g?!!g[0].z||String(g[0].l).includes('~'):t.f==='g';$('nw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('nw').value=g?g[0].w:me;
+  $('nwl').hidden=g?!!g[0].z:t.f==='g';$('nw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('nw').value=g?g[0].w:me;
   $('nl').innerHTML=!g&&t.subs.length?'<strong>Was wurde gemacht?</strong>'+t.subs.map(s=>`<label class="ckl"><input type="checkbox" value="${esc(s.id)}" ${t.f==='o'&&s.done?'disabled':'checked'}><span>${esc(s.x)}</span></label>`).join(''):'';
-  $('ndel').hidden=!g;$('ne').textContent='';$('nb2').textContent=g?'Speichern':'Eintragen';$('ndg').showModal();
+  $('nm').checked=false;nmO();$('ndel').hidden=!g;$('ne').textContent='';$('nb2').textContent=g?'Speichern':'Eintragen';$('ndg').showModal();
 }
+const nmO=()=>{const t=nt?.t&&every().find(t=>t.id===nt.t),w=$('nw').value;$('nml').hidden=!t||t.f==='g'||!t.leaf.some(l=>l.shared)||w!=='a'&&w!=='b';$('nmt').textContent=`Auch ${gen(names()[other(w)])} Teil miterledigt`};
+$('nw').onchange=nmO;
 function saveLate(){
   const d=$('nd').value,w=$('nw').value,err=x=>{$('ne').textContent=x};if(!d||d>day(0))return err('Bitte wähle heute oder einen früheren Tag.');
   if(nt.g){const ops=[],old=[];
-    for(const x of PV.filter(e=>nt.g.includes(e.i))){const at=ymd(new Date(x.t))===d?x.t:d===day(0)?Date.now():+pd(d)+72e6,nw=x.z||String(x.l).includes('~')?x.w:w;
+    for(const x of PV.filter(e=>nt.g.includes(e.i))){const at=ymd(new Date(x.t))===d?x.t:d===day(0)?Date.now():+pd(d)+72e6,nw=x.z?x.w:w;
       ops.push([x.k2,{e:{[x.i]:{t:at,w:nw}}}]);old.push([x.k2,{e:{[x.i]:{t:x.t,w:x.w}}}]);
       const l=x.z?null:M.flatMap(t=>t.leaf).find(l=>l.id===x.l);
       if(l){const n=EV.filter(e=>e.l===x.l).map(e=>e.i===x.i?{...e,t:at,w:nw}:e).sort((a,b)=>b.t-a.t)[0];if(l.done||l.at){ops.push([l.id,{at:n.t,by:n.w,ev:[n.k2,n.i]}]);old.push([l.id,{at:l.at,by:l.by,ev:l.ev}])}}}
     $('ndg').close();save(ops);offer('Eintrag geändert',old);return}
-  const t=every().find(t=>t.id===nt.t);if(!t)return;const ids=[...$('nl').querySelectorAll('input:checked')].map(i=>i.value),ls=t.f==='g'?t.leaf:t.log.filter(l=>!t.subs.length||ids.includes(l.id)).flatMap(l=>l.parts?l.parts.filter(q=>w==='ab'||q.who===w):[l]);
+  const t=every().find(t=>t.id===nt.t);if(!t)return;const hp=!$('nml').hidden&&$('nm').checked,ids=[...$('nl').querySelectorAll('input:checked')].map(i=>i.value),ls=t.f==='g'?t.leaf:t.log.filter(l=>!t.subs.length||ids.includes(l.id)).flatMap(l=>l.parts?l.parts.filter(q=>w==='ab'||hp||q.who===w):[l]);
   if(!ls.length)return err('Wähle mindestens einen Punkt aus.');
-  const er=late(t,ls,d,w);if(er)err(er);else $('ndg').close();
+  const er=late(t,ls,d,w,hp);if(er)err(er);else $('ndg').close();
 }
 // Routinen, deren Zeitraum gestern zu Ende ging und die nicht oder nur teilweise eingetragen sind
 function missedY(){
@@ -479,6 +486,9 @@ function doVeto(w){
   save([...(s?[[s.id,{who:w,wb:me}]]:give(t,w)),[k,{e:{[i]:{t:Date.now(),k:t.id,l:'',w:me,m:0,p:0,art:'v',r:t.r,x:s?s.x:t.x,s:''}}}]]);
   offer(`Veto eingelegt: jetzt ${w==='ab'?'gemeinsam':'bei '+names()[w]}`,[...old,[k,{e:{[i]:null}}]]);
 }
+// Teile des anderen mitmachen oder das wieder zurücknehmen
+const theirs=t=>t.leaf.filter(l=>l.shared&&l.who!==me);
+function helpDo(t,ls){if(!me)return whoAreYou();const q=ls.map(l=>({t,l})),ids=check(q,me,true);if(ids.length)offer(`Miterledigt, +${num(q.reduce((a,p)=>a+worth(t,p.l),0))} Punkte für dich`,()=>uncheck(pairs(ids)))}
 function toggle(ps,on){
   if(on&&!me)return whoAreYou();
   if(!on){const q=ps.filter(p=>p.l.done),i=q.map(p=>p.l.id);uncheck(q);const o=pairs(i).filter(p=>p.l.done);if(o.length)offer(`Letzter Eintrag entfernt. Schon am ${dt(o[0].l.at)} erledigt, daher noch abgehakt.`,()=>check(pairs(i)));return}
@@ -593,16 +603,20 @@ function dRoom(){
   opts($('qw'),$('qw').value||'0');$('qd').min=day(0);$('ql').textContent=mode==='o'?'Kategorie':'Wie oft?';ptO($('qp'),mode==='o'?'o':'r');
   $('more').hidden=!l.length||ro;$('more').disabled=!ready;
 }
+// „von Nicole miterledigt“, wenn nicht der Zuständige den Teil gemacht hat
+const hby=q=>q.by&&q.by!=='ab'&&q.by!==q.who?`von ${esc(names()[q.by])} miterledigt`:'';
 function dTask(){
   const t=curT();if(!t)return;
   const goal=t.f==='g';$('zt').hidden=goal;
   const p=pc(t.d,t.n),[a,b,late]=info(t,t.leaf),n=names(),dn=t.d===t.n,k=t.f==='o'?'k'+t.g:'k'+t.f;
   $('tn').textContent=t.x;$('ti').textContent=[RN[t.r],FQ[t.f],G[t.g],t.m+' Min.',num(t.p)+' Punkte'].join(' · ');
   $('ring').style.setProperty('--v',p);$('ring').textContent=p+' %';$('tb').style.width=p+'%';
-  const S1=t.f!=='g'&&t.log.length===1&&t.log[0].parts;set($('tp'),`${S1?S1.map(q=>`${esc(n[q.who])}: ${q.done?'erledigt':'offen'}`).join(' · '):`${t.d} von ${t.n} erledigt`}${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
+  const S1=t.f!=='g'&&t.log.length===1&&t.log[0].parts;set($('tp'),`${S1?S1.map(q=>`${esc(n[q.who])}: ${q.done?hby(q)||'erledigt':'offen'}`).join(' · '):`${t.d} von ${t.n} erledigt`}${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
   const L=$('tl');L.className='list '+k;L.hidden=!t.subs.length;
+  const ot=me?theirs(t):[],oo=ot.filter(l=>!l.done),om=ot.filter(l=>l.done&&l.by===me),mo=t.leaf.some(l=>can(l)&&(l.who===me||l.who==='0')&&!l.done);
+  $('thp').hidden=goal||ro||!oo.length&&!om.length;$('thp').disabled=!ready;$('thp').textContent=oo.length?mo?'Ich habe alles allein gemacht':`Auch ${gen(n[other(me)])} Teil habe ich gemacht`:`${gen(n[other(me)])} Teil wieder öffnen`;
   const mine=s=>s.parts?!!s.parts.find(q=>q.who===me)?.done:s.done;
-  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${mine(s)}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.parts?'Gemeinsam · '+s.parts.map(q=>`${esc(n[q.who])} ${q.done?'✓':'offen'}`).join(', '):s.who==='0'?'':esc(wn(s.who))}${!s.done&&B.some(b=>!b.done&&b.s===s.id)?`${s.who==='0'?'':' · '}<span class="late">wartet auf Einkauf</span>`:''}</small></span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
+  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${mine(s)}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.parts?'Gemeinsam · '+s.parts.map(q=>`${esc(n[q.who])} ${q.done?hby(q)||'✓':'offen'}`).join(', '):s.who==='0'?'':esc(wn(s.who))}${!s.done&&B.some(b=>!b.done&&b.s===s.id)?`${s.who==='0'?'':' · '}<span class="late">wartet auf Einkauf</span>`:''}</small>${s.parts&&me&&!ro&&mine(s)&&!s.done?`<button class="hlp" ${ready?'':'disabled'}>Auch ${esc(gen(n[other(me)]))} Teil gemacht</button>`:''}</span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
   $('sa').hidden=ro;opts($('sw'),$('sw').value||'','<option value="">Wie Aufgabe</option>');$('sb').disabled=!ready;
   $('tall').disabled=!ready||ro;const my=t.leaf.filter(can),md=my.length>0&&my.every(l=>l.done),sh=t.leaf.some(l=>l.shared);$('tall').textContent=!my.length||!md?(sh?'Mein Teil ist erledigt':my.some(l=>l.done)?'Rest erledigt':'Erledigt'):t.f==='o'?(sh?'Meinen Teil wieder öffnen':'Wieder öffnen'):'Nochmal gemacht';
   if(goal){
@@ -621,7 +635,7 @@ function dTask(){
   const ev=EV.filter(e=>e.k===t.id),o=often(ev)[0];
   $('na').hidden=ro||(t.f==='o'&&dn);$('na').disabled=!ready;
   const rh=isR(t)?history5(t):'';
-  set($('th'),rh+(o?`<p>${esc(n.a)}: <strong>${o.a.size}</strong> ${o.a.size===1?'Tag':'Tage'}, ${esc(n.b)}: <strong>${o.b.size}</strong> ${o.b.size===1?'Tag':'Tage'}</p>`+[...new Map(ev.map(e=>[dayK(e.t)+e.w,e])).values()].slice(0,5).map(e=>`<div class="h">${av(e.w)}<div>${esc(wn(e.w))}</div><span class="soft">${dt(e.t)}</span></div>`).join(''):'<p class="soft">Noch nicht erledigt.</p>'));
+  set($('th'),rh+(o?`<p>${esc(n.a)}: <strong>${o.a.size}</strong> ${o.a.size===1?'Tag':'Tage'}, ${esc(n.b)}: <strong>${o.b.size}</strong> ${o.b.size===1?'Tag':'Tage'}</p>`+[...new Map(ev.map(e=>[dayK(e.t)+e.w,e])).values()].slice(0,5).map(e=>`<div class="h">${av(e.w)}<div>${esc(wn(e.w))}${ev.some(x=>x.w===e.w&&dayK(x.t)===dayK(e.t)&&forW(x))?`<small>auch für ${esc(n[other(e.w)])} miterledigt</small>`:''}</div><span class="soft">${dt(e.t)}</span></div>`).join(''):'<p class="soft">Noch nicht erledigt.</p>'));
 }
 // Ziele der Woche
 const span=([a,b])=>`${dt(a)} bis ${dt(b-1)}`;
@@ -738,7 +752,7 @@ const dayK=t=>+sod(t);
 function often(ev){
   const m=new Map();for(const e of ev){const o=m.get(e.k)||m.set(e.k,{k:e.k,x:every().find(t=>t.id===e.k)?.x??e.x,r:e.r,last:e,a:new Set(),b:new Set(),s:new Map()}).get(e.k);
     for(const w of['a','b'])if(e.w===w||e.w==='ab')o[w].add(dayK(e.t));
-    if(e.s){const lk=String(e.l).split('~')[0],q=o.s.get(lk)||o.s.set(lk,{x:e.s,last:e,a:0,b:0}).get(lk);for(const w of['a','b'])if(e.w===w||e.w==='ab')q[w]++}}
+    if(e.s){const lk=String(e.l).split('~')[0],q=o.s.get(lk)||o.s.set(lk,{x:e.s,last:e,a:0,b:0,t:new Set()}).get(lk);for(const w of['a','b'])if(e.w===w||e.w==='ab')if(!q.t.has(e.t+w)){q.t.add(e.t+w);q[w]++}}}
   return[...m.values()].sort((x,y)=>y.a.size+y.b.size-x.a.size-x.b.size||y.last.t-x.last.t);
 }
 // Wie zuverlässig läuft eine Routine? Zählt abgeschlossene Zeiträume, der laufende nur, wenn er schon geschafft ist.
@@ -772,7 +786,7 @@ function evalu(n,all,N){
   const zs=per==='w'?Z.filter(z=>z.c<end):[],zc=z=>ev.filter(e=>e.k===z.id).length;
   $('zr').innerHTML=zs.length?`<strong>Persönliche Ziele</strong>`+zs.map(z=>{const c=zc(z),o=c>=z.n;return`<div class="h">${av(z.w)}<div>${esc(z.x)}<small>${c} von ${z.n}</small></div><strong>${o?'Geschafft':fin?'Nicht geschafft':'Offen'}</strong></div>`}).join(''):'';
   $('lead').textContent=!pv.length?'Noch keine Punkte in diesem Zeitraum.':fin?(df?`${df>0?n.a:n.b} hat mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung gewonnen und bekommt ein Veto.`:'Unentschieden!'):df?`${df>0?n.a:n.b} führt mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung.`:'Gleichstand!';
-  $('bigs').innerHTML=['a','b'].map(w=>{const l=ev.filter(e=>e.w===w||e.w==='ab'),mi=share(pv.filter(e=>e.art==='s'),w),pl=share(ev,w);return`<div class="big w${w}"><div class="row">${av(w)}${esc(n[w])}</div><b>${num(pl+mi)}</b>${num(pl)} verdient${mi?`<br>${num(mi)} fürs Verschieben`:''}<br>${l.length} Mal erledigt</div>`}).join('');
+  $('bigs').innerHTML=['a','b'].map(w=>{const l=ev.filter(e=>e.w===w||e.w==='ab'),mi=share(pv.filter(e=>e.art==='s'),w),pl=share(ev,w),hc=new Set(l.filter(forW).map(e=>e.k+e.t)).size;return`<div class="big w${w}"><div class="row">${av(w)}${esc(n[w])}</div><b>${num(pl+mi)}</b>${num(pl)} verdient${mi?`<br>${num(mi)} fürs Verschieben`:''}<br>${l.length} Mal erledigt${hc?`<br>${hc} Mal für ${esc(n[other(w)])} miterledigt`:''}</div>`}).join('');
   const wi=wins();$('wk').hidden=!wi.length;
   if(wi.length){$('wt').textContent=`Gewonnene Wochen: ${n.a} ${wi.filter(x=>x.w==='a').length}, ${n.b} ${wi.filter(x=>x.w==='b').length}`;$('wl2').innerHTML=wi.slice(0,8).map(x=>{return`<div class="h">${x.w?av(x.w):'<span class="av n">=</span>'}<div>${span(x.r)}<small>${esc(n.a)} ${num(x.a)}, ${esc(n.b)} ${num(x.b)}</small></div></div>`}).join('')}
   const dd=[...Array(14)].map((_,i)=>{const d=sod(Date.now());d.setDate(d.getDate()-13+i);const l=EV.filter(e=>dayK(e.t)===+d);return{d,a:l.filter(e=>e.w==='a').length,b:l.filter(e=>e.w==='b').length,ab:l.filter(e=>e.w==='ab').length}}),mx=Math.max(1,...dd.map(x=>x.a+x.b+x.ab));
@@ -785,7 +799,7 @@ function evalu(n,all,N){
   $('often').innerHTML=of.length?`<div class="g"><strong>An wie vielen Tagen</strong>${av('a')}${av('b')}</div>`+(oall?of:of.slice(0,10)).map(o=>{const h=`<span><span class="${o.s.size?'nm':''}">${esc(o.x)}</span><small>${esc(RN[o.r]||'')}</small></span><b>${o.a.size}</b><b>${o.b.size}</b>${last(o.last)}`;return o.s.size?`<details data-k="${esc(o.k)}" ${op.has(o.k)?'open':''}><summary class="g">${h}</summary>${[...o.s.values()].map(q=>`<div class="g"><span>${esc(q.x)}</span><b>${q.a}</b><b>${q.b}</b>${last(q.last)}</div>`).join('')}</details>`:`<div class="g">${h}</div>`}).join(''):'<p>In diesem Zeitraum ist noch nichts abgehakt. Sobald ihr etwas erledigt, steht hier, wer es wie oft gemacht hat.</p>';
   $('omore').hidden=of.length<=10&&rs.length<=10;$('omore').textContent=oall?'Weniger anzeigen':'Alle anzeigen';
   const hg=hgroups();
-  $('hist').innerHTML=hg.slice(0,hn).map((g,i)=>{const e=g[0];return`<div class="h" data-h="${i}"><button class="who" ${ro?'disabled':''} aria-label="Zählt für ${esc(wn(e.w))}. Tippen zum Ändern">${av(e.w)}</button><div class="${e.art?'':'edt'}">${esc(e.x)}${g.length>1?` (${g.length} Unterpunkte)`:e.s?' – '+esc(e.s):''}${e.art==='s'?' geschoben':e.art==='v'?': Veto eingelegt':''} <strong>${e.art==='v'?'':e.fr?'gratis':e.ps?'Pause':num(g.reduce((a,x)=>a+(+x.p||0),0)).replace(/^(?!−|0$)/,'+')}</strong><small>${esc(RN[e.r]||'')}, ${dt(e.t)} um ${new Date(e.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="x" ${ro?'disabled':''} aria-label="Eintrag löschen">×</button></div>`}).join('')||'<p>Noch keine Einträge.</p>';
+  $('hist').innerHTML=hg.slice(0,hn).map((g,i)=>{const e=g[0];return`<div class="h" data-h="${i}"><button class="who" ${ro?'disabled':''} aria-label="Zählt für ${esc(wn(e.w))}. Tippen zum Ändern">${av(e.w)}</button><div class="${e.art?'':'edt'}">${esc(e.x)}${steps(g)>1?` (${steps(g)} Unterpunkte)`:e.s?' – '+esc(e.s):''}${e.art==='s'?' geschoben':e.art==='v'?': Veto eingelegt':''} <strong>${e.art==='v'?'':e.fr?'gratis':e.ps?'Pause':num(g.reduce((a,x)=>a+(+x.p||0),0)).replace(/^(?!−|0$)/,'+')}</strong><small>${g.some(forW)?`Für ${esc(n[other(e.w)])} miterledigt · `:''}${esc(RN[e.r]||'')}, ${dt(e.t)} um ${new Date(e.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="x" ${ro?'disabled':''} aria-label="Eintrag löschen">×</button></div>`}).join('')||'<p>Noch keine Einträge.</p>';
   $('hmore').hidden=hg.length<=hn;
   const pr=['a','b','0'].map(w=>{const l=all.filter(x=>x.who===w);return{w,l,d:l.filter(x=>x.done).length}});
   $('sum').textContent=N?`${N-pr[2].l.length} von ${N} Schritten sind zugeteilt.`:'Noch keine Aufgaben angelegt.';
@@ -799,7 +813,7 @@ function delG(g){const keep=g.map(({i,k2,...v})=>[k2,{e:{[i]:v}}]),lv=pairs(g.ma
 $('hist').onclick=e=>{
   const b=e.target.closest('button'),i=e.target.closest('.h')?.dataset.h;if(i==null||!ready||ro)return;const g=hgroups()[i];if(!b){if(e.target.closest('.edt'))openLate(null,g);return}
   if(b.matches('.x'))return delG(g);
-  if(g[0].art==='v')return;if(!g[0].z&&g.some(x=>String(x.l).includes('~')))return say('Bei gemeinsamen Aufgaben hat jeder seinen eigenen Eintrag.');const w=nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
+  if(g[0].art==='v')return;const w=g.some(x=>String(x.l).includes('~'))&&g[0].w!=='ab'?other(g[0].w):nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
 };
 
 
@@ -813,7 +827,8 @@ $('qk').onchange=e=>{qk[mode]=e.target.value};
 $('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();save(newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:{5:5,10:15,20:30,40:60}[$('qp').value],p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]}))};
 $('sa').onsubmit=e=>{e.preventDefault();const x=$('sx').value.trim(),t=curT();if(!x||!t||!ready||ro)return;$('sx').value='';$('sx').focus();const w=$('sw').value;save([[uid(),{p:t.id,text:x,done:false,at:0,who:w===''?null:w,wb:me}]])};
 const curT=()=>every().find(t=>t.id===V.id);
-$('tl').onclick=e=>{const b=e.target.closest('.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.who'))assign(t,s,nextW(s.who));else{if(!me)return whoAreYou();const l=s.parts?s.parts.find(q=>q.who===me):s;toggle([{t,l}],!l.done)}};
+$('thp').onclick=()=>{const t=curT(),o=theirs(t),q=o.filter(l=>!l.done);if(q.length)helpDo(t,t.leaf.filter(l=>!l.done&&(l.shared||l.who===me||l.who==='0')));else uncheck(o.filter(l=>l.by===me).map(l=>({t,l})))};
+$('tl').onclick=e=>{const b=e.target.closest('.hlp,.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.hlp'))helpDo(t,s.parts.filter(q=>!q.done));else if(b.matches('.who'))assign(t,s,nextW(s.who));else{if(!me)return whoAreYou();const l=s.parts?s.parts.find(q=>q.who===me):s;toggle([{t,l}],!l.done)}};
 $('tall').onclick=()=>{const t=curT();if(t.f==='g')return hitGoal(t);if(!me)return whoAreYou();const a=t.leaf.filter(can).map(l=>({t,l}));if(!a.every(p=>p.l.done))toggle(a,true);else if(t.f==='o')toggle(a,false);else{const ids=check(a);offer(`+${num(a.reduce((q,p)=>q+worth(t,p.l),0))} Punkte`,()=>uncheck(pairs(ids)))}};
 $('tw').onclick=e=>{const w=e.target.closest('button')?.dataset.w,t=curT();if(w&&ready&&w!==t.w)assign(t,null,w)};
 $('nf').onsubmit=e=>{e.preventDefault();saveLate()};$('nc').onclick=()=>$('ndg').close();
