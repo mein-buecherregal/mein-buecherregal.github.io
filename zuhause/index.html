@@ -219,8 +219,8 @@ dialog::backdrop{background:#10061099}
 <div><strong>Unterpunkte</strong><div id="es" style="margin-top:6px"></div><button type="button" class="alt" id="eadd">Unterpunkt hinzufügen</button></div>
 <p id="en" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="ecan">Abbrechen</button><button type="button" class="alt" id="edel">Löschen</button></div></form></dialog>
 <dialog id="pld" aria-labelledby="plh"><form id="plg" class="f"><h2 id="plh">Wann ist es wieder dran?</h2><p id="plx"></p><label>Wiederholen<select id="plf"></select></label><div class="two" id="plm"><label>Nächstes Mal im<select id="pla"></select></label><label>In welcher Woche?<select id="plw"></select></label></div><p class="soft" id="pli" role="status"></p><button class="btn" id="plb">Speichern</button><button type="button" class="alt" id="plc">So lassen</button></form></dialog>
-<dialog id="alm" aria-labelledby="almc"><div class="siren" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500 22 20.500H2zM12 10v5M12 17.600v.4"/></svg></div><div id="almc"></div><button id="almz">Ich mache es gleich</button></dialog>
-<dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label>Was liegt da noch?<input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Müll</button><button type="button" class="alt">Schuhe</button><button type="button" class="alt">Essensreste</button></div><label>Wo?<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><p class="soft" id="sgp" role="status"></p><button type="button" class="alt" id="sgs" hidden>Auch als Nachricht schicken</button><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
+<dialog id="alm" aria-labelledby="almc"><div class="siren" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500 22 20.500H2zM12 10v5M12 17.600v.4"/></svg></div><div id="almc"></div><button id="almz">Mache ich gleich</button></dialog>
+<dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label><span id="sgxl"></span><input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Müllabfuhr</button><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Wäsche</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Einkaufen</button></div><label>Raum (optional)<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><p class="soft" id="sgp" role="status"></p><button type="button" class="alt" id="sgs" hidden>Auch als Nachricht schicken</button><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
 <div id="undo" role="status" hidden><span id="ut"></span><button id="ux" hidden>Wiederholen</button><button id="ub">Rückgängig</button></div>
 <script>
 /* Eigenständige Verbindung: Firebase (Firestore). Zugriff nur mit dem geheimen Schlüssel im Link (#haus=…).
@@ -281,7 +281,10 @@ const PUSH=(()=>{
   async function send(relay,v,sub,msg){
     const r=await fetch(relay,{method:'POST',headers:{'X-Ziel':sub.e,'X-Ausweis':await pass(v,sub.e),'Content-Type':'application/octet-stream'},body:await seal(sub,JSON.stringify(msg))});return r.status;
   }
-  return{keys,seal,pass,send,b64,un};
+  // Wiederholungen hinterlegen oder stoppen
+  const post=(relay,weg,o)=>fetch(relay+weg,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(r=>r.status);
+  async function plan(relay,v,id,l){const liste=[];for(const{sub,um,msg}of l)liste.push({um,ziel:sub.e,ausweis:await pass(v,sub.e),inhalt:btoa(String.fromCharCode(...await seal(sub,JSON.stringify(msg))))});return post(relay,'plan',{id,liste})}
+  return{keys,seal,pass,send,plan,stop:(relay,id)=>post(relay,'stopp',{id}),b64,un};
 })();
 </script>
 <script>
@@ -392,7 +395,7 @@ function model(){
   };
   M=[];for(const[id,d]of base){const t=mk(id,d);if(t)M.push(t)}
   for(const o of own)if(o.room&&!o.p&&!o.goal&&!o.buy&&!o.sig&&!base.has(o.id)){const t=mk(o.id,{r:o.room,g:3,m:5,x:'',f:'o'});if(t)M.push(t)}
-  SG=own.filter(o=>o.sig&&(o.who==='a'||o.who==='b')).map(o=>({id:o.id,x:String(o.text),r:RN[o.room]?o.room:'ku',who:o.who,by:o.by,c:+o.c||0,seen:+o.seen||0,ok:+o.ok||0})).sort((a,b)=>b.c-a.c);
+  SG=own.filter(o=>o.sig&&(o.who==='a'||o.who==='b')).map(o=>({id:o.id,x:String(o.text),r:RN[o.room]?o.room:'',who:o.who,by:o.by,c:+o.c||0,seen:+o.seen||0,gl:+o.gl||0,ok:+o.ok||0,pl:o.pl||'',cx:!!o.cx})).sort((a,b)=>b.c-a.c);
   // Einkäufe: gehören zu einem Raum und wahlweise zu einer Aufgabe (t) oder einem Unterpunkt (s) davon
   B=own.filter(o=>o.buy).map(o=>{const t=M.find(t=>t.id===o.t);return{id:o.id,x:String(o.text),r:t?t.r:RN[o.room]&&o.room!=='ich'?o.room:'ku',t:t?t.id:null,tx:t?t.x:'',s:t?.subs.some(s=>s.id===o.s)?o.s:null,u:link(o.url),pr:+o.pr>0?+o.pr:0,q:Math.max(1,Math.round(+o.q)||1),who:okW(o.who),done:!!o.done,at:+o.at||0}});
   PV=[];for(const k of new Set([...[...logs.keys()].map(k=>'log/'+k),...[...pend.keys()].filter(isL)])){const e=st(k).e||{};for(const i in e)if(e[i]?.t)PV.push({...e[i],i,k2:k})}
@@ -677,36 +680,39 @@ function draw(){
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
   B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
   A.hidden=V.v==='shuffle'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
-  dSig();psKeep();
+  dSig();psKeep();psClean();
   ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
 }
-// Signal: etwas blieb liegen. Beim anderen erscheint es über den ganzen Bildschirm, bis es weggeräumt ist.
+// Signal: Erinnerung an den anderen, über den ganzen Bildschirm, bis sie erledigt ist.
+const sWo=s=>s.r?` (${RN[s.r]})`:'';
 const snooze=new Set();let snT;const told=new Set((()=>{try{return JSON.parse(ls.get('sigok')||'[]')}catch{return[]}})());
 function dSig(){
   const n=names(),mine=me?SG.filter(s=>s.who===me&&!s.ok):[],d=$('alm');
-  $('abar').hidden=!mine.length;if(mine.length)$('abar').firstElementChild.textContent=`Liegen geblieben: ${mine.map(s=>`${s.x} (${RN[s.r]})`).join(', ')}`;
+  $('abar').hidden=!mine.length;if(mine.length)$('abar').firstElementChild.textContent=`Denk dran: ${mine.map(s=>s.x+sWo(s)).join(', ')}`;
   if(!mine.length){if(d.open)d.close()}
   else{
-    set($('almc'),`<h2>${esc(n[me])}, da liegt noch was!</h2>${mine.map(s=>`<div class="ai"><b>${esc(s.x)}</b><p>${esc(RN[s.r])} · von ${esc(n[s.by]||'')}, ${dayK(s.c)===dayK(Date.now())?'':dt(s.c)+', '}${clock(s.c)} Uhr</p><button data-ok="${esc(s.id)}" ${!ready||ro?'disabled':''}>Ist weggeräumt</button></div>`).join('')}`);
+    set($('almc'),`<h2>${esc(n[me])}, denk dran!</h2>${mine.map(s=>`<div class="ai"><b>${esc(s.x)}</b><p>${s.r?esc(RN[s.r])+' · ':''}von ${esc(n[s.by]||'')}, ${dayK(s.c)===dayK(Date.now())?'':dt(s.c)+', '}${clock(s.c)} Uhr</p><button data-ok="${esc(s.id)}" ${!ready||ro?'disabled':''}>Erledigt</button></div>`).join('')}`);
     if(ready&&!d.open&&mine.some(s=>!snooze.has(s.id))&&!document.querySelector('dialog[open]'))d.showModal();
     if(ready&&!ro&&d.open&&document.visibilityState==='visible'){const u=mine.filter(s=>!s.seen);if(u.length)setTimeout(()=>{const v=u.filter(s=>!SG.find(x=>x.id===s.id)?.seen);if(v.length)save(v.map(s=>[s.id,{seen:Date.now()}]))},0)}
   }
   const o=other(me||'a');$('hsig').hidden=!me||ro;$('hsig').setAttribute('aria-label',`Signal an ${n[o]}`);
-  const ok=SG.filter(s=>s.by===me&&s.ok&&!told.has(s.id));if(ok.length&&ready){ok.forEach(s=>told.add(s.id));ls.set('sigok',JSON.stringify([...told].slice(-60)));if(Date.now()-ok[0].ok<864e5)say(`${n[ok[0].who]} hat „${ok[0].x}“ weggeräumt.`)}
+  const ok=SG.filter(s=>s.by===me&&s.ok&&!told.has(s.id));if(ok.length&&ready){ok.forEach(s=>told.add(s.id));ls.set('sigok',JSON.stringify([...told].slice(-60)));if(Date.now()-ok[0].ok<864e5)say(`${n[ok[0].who]} hat „${ok[0].x}“ erledigt.`)}
   const l=SG.filter(s=>s.by===me&&(!s.ok||Date.now()-s.ok<2*864e5));
-  if($('sgd').open)set($('sgl'),l.length?`<strong>Deine Signale</strong>${l.map(s=>`<div class="h"><div>${esc(s.x)}<small>${esc(RN[s.r])} · ${s.ok?`weggeräumt um ${clock(s.ok)}`:s.seen?`gesehen um ${clock(s.seen)}`:'noch nicht gesehen'}</small></div>${s.ok?'':`<button type="button" class="x" data-x="${esc(s.id)}" aria-label="Signal zurücknehmen">×</button>`}</div>`).join('')}`:'');
+  if($('sgd').open)set($('sgl'),l.length?`<strong>Deine Signale</strong>${l.map(s=>`<div class="h"><div>${esc(s.x)}<small>${s.r?esc(RN[s.r])+' · ':''}${s.ok?`erledigt um ${clock(s.ok)}`:s.gl?`macht ${esc(n[s.who])} gleich (${clock(s.gl)})`:s.seen?`gesehen um ${clock(s.seen)}`:'noch nicht gesehen'}</small></div>${s.ok?'':`<button type="button" class="x" data-x="${esc(s.id)}" aria-label="Signal zurücknehmen">×</button>`}</div>`).join('')}`:'');
 }
 $('alm').addEventListener('cancel',e=>e.preventDefault());
-$('almc').onclick=e=>{const i=e.target.closest('[data-ok]')?.dataset.ok;if(!i)return;const x=SG.find(s=>s.id===i);save([[i,{ok:Date.now()}]]);if(x?.by&&x.by!==me)psSend(x.by,`${names()[me]} hat aufgeräumt`,`${x.x} (${RN[x.r]}) ist weg.`)};
-$('almz').onclick=()=>{SG.forEach(s=>snooze.add(s.id));$('alm').close();clearTimeout(snT);snT=setTimeout(()=>{snooze.clear();draw()},6e5)};
+$('almc').onclick=e=>{const i=e.target.closest('[data-ok]')?.dataset.ok;if(!i)return;const x=SG.find(s=>s.id===i);save([[i,{ok:Date.now()}]]);if(x?.by&&x.by!==me)psSend(x.by,`${names()[me]} hat es erledigt`,x.x+sWo(x))};
+$('almz').onclick=()=>{const q=SG.filter(s=>s.who===me&&!s.ok);SG.forEach(s=>snooze.add(s.id));$('alm').close();if(q.length&&!ro)save(q.map(s=>[s.id,{gl:Date.now()}]));clearTimeout(snT);snT=setTimeout(()=>{snooze.clear();draw()},6e5)};
 $('abar').onclick=()=>{snooze.clear();draw()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){snooze.clear();if(ready)draw()}});
-$('hsig').onclick=()=>{const n=names(),o=other(me);$('sgh').textContent=`Signal an ${n[o]}`;$('sgi').textContent=`Erscheint bei ${n[o]} in Rot über den ganzen Bildschirm, bis es weggeräumt ist.`;$('sgr').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('sgr').value=V.r||'ku';$('sgx').value='';$('sgs').hidden=true;$('sgp').textContent='';$('sgd').showModal();draw()};
+$('hsig').onclick=()=>{const n=names(),o=other(me);$('sgh').textContent=`Signal an ${n[o]}`;$('sgi').textContent=`Erscheint bei ${n[o]} in Rot über den ganzen Bildschirm, bis es erledigt ist.`;$('sgxl').textContent=`Woran soll ${n[o]} denken?`;$('sgr').innerHTML='<option value="">Kein bestimmter Raum</option>'+R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('sgr').value=V.v==='room'?V.r:'';$('sgx').value='';$('sgs').hidden=true;$('sgp').textContent='';$('sgd').showModal();draw()};
 $('sgq').onclick=e=>{const b=e.target.closest('button');if(b){$('sgx').value=b.textContent}};
 let sgt='';$('sgf').onsubmit=e=>{e.preventDefault();const x=$('sgx').value.trim(),r=$('sgr').value;if(!x||!ready||ro)return;
-  save([[uid(),{sig:true,text:x,room:r,who:other(me),by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Liegen geblieben: ${x} (${RN[r]}). Bitte gleich wegräumen!`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false;const o=other(me),nm=names()[o];$('sgp').textContent='';if(relay()&&psOf(o).length)psSend(o,'Da liegt noch was!',`${x} (${RN[r]}). Bitte gleich wegräumen.`).then(ok=>$('sgp').textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung an ${nm} kam nicht durch. In der App steht das Signal trotzdem.`)};
+  const o=other(me),nm=names()[o],id=uid(),S={x,r},an=relay()&&psOf(o).length>0;
+  save([[id,{sig:true,text:x,room:r||null,who:o,by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Denk bitte dran: ${x}${sWo(S)}`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false;$('sgp').textContent='';
+  if(an)psSend(o,`Erinnerung von ${names()[me]}`,x+sWo(S),null,id).then(async ok=>{const w=ok&&await psPlan(o,id,x+sWo(S));$('sgp').textContent=!ok?`Die Mitteilung an ${nm} kam nicht durch. In der App steht die Erinnerung trotzdem.`:w?`Mitteilung an ${nm} ist raus. Sie kommt jede Stunde wieder, bis es erledigt ist, höchstens 4-mal.`:`Mitteilung an ${nm} ist raus. Die stündliche Wiederholung ließ sich nicht einrichten.`})};
 $('sgs').onclick=async()=>{if(navigator.share)try{await navigator.share({text:sgt});return}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(sgt);$('sgs').textContent='Text kopiert'}catch{}};
-$('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(i)save([[i,{hidden:true}]])};
+$('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(!i)return;const x=SG.find(s=>s.id===i);if(x?.pl)PUSH.stop(relay(),x.pl).catch(()=>{});save([[i,{hidden:true}]])};
 $('sgc').onclick=()=>$('sgd').close();
 function dHaus(){
   $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
@@ -881,14 +887,26 @@ async function psOn(){
 }
 async function psOff(){try{await psSub?.unsubscribe()}catch{}psSub=null;save([['push_'+me,{d:{[psDev]:null}}]]);draw()}
 // Gibt zurück, ob mindestens ein Gerät erreicht wurde
-async function psSend(w,t,b,only){
+// Stündliche Wiederholung, höchstens viermal; läuft bei Cloudflare weiter, auch wenn alle Apps zu sind
+async function psPlan(w,id,b){
+  const v=st('push_key'),pl=uid()+uid(),n=names()[me],now=Date.now(),l=[];
+  for(const[,sub]of psOf(w))for(let i=1;i<=4;i++)l.push({sub,um:now+i*36e5,msg:{t:i===4?`Letzte Erinnerung von ${n}`:`Noch offen, von ${n}`,b,g:id,i}});
+  if(!l.length||l.length>12)return false;
+  try{if(await PUSH.plan(relay(),v,pl,l)!==200)return false}catch{return false}
+  const s=SG.find(s=>s.id===id);if(!s||s.ok)PUSH.stop(relay(),pl).catch(()=>{});else save([[id,{pl}]]);return true;
+}
+// Erledigtes stoppt die Wiederholung; klappt das offline nicht, holt es das nächste Gerät nach
+const stopping=new Set();
+function psClean(){if(!relay()||!ready||ro)return;for(const s of SG)if(s.pl&&s.ok&&!s.cx&&!stopping.has(s.id)){stopping.add(s.id);if(Date.now()-s.c>5*36e5){setTimeout(()=>save([[s.id,{cx:true}]]),0);continue}
+  PUSH.stop(relay(),s.pl).then(c=>{if(c===200)save([[s.id,{cx:true}]]);else stopping.delete(s.id)}).catch(()=>setTimeout(()=>stopping.delete(s.id),3e4))}}
+async function psSend(w,t,b,only,g){
   const v=st('push_key');if(!relay()||!v.pub)return false;let ok=false;
-  for(const[d,s]of psOf(w)){if(only&&d!==only)continue;try{const c=await PUSH.send(relay(),v,s,{t,b});if(c>=200&&c<300)ok=true;else if(c===404||c===410)save([['push_'+w,{d:{[d]:null}}]])}catch{}}
+  for(const[d,s]of psOf(w)){if(only&&d!==only)continue;try{const c=await PUSH.send(relay(),v,s,{t,b,g});if(c>=200&&c<300)ok=true;else if(c===404||c===410)save([['push_'+w,{d:{[d]:null}}]])}catch{}}
   return ok;
 }
 function dPush(){
   $('pc').hidden=!relay();if(!relay())return;const on=!!psSub,n=names(),o=me?other(me):'b',den=psOk()&&Notification.permission==='denied',B=$('pcb');
-  $('pct2').textContent=!psOk()?psApp()?'Dieses iPhone kann hier keine Mitteilungen anzeigen. Dafür braucht es iOS 16.4 oder neuer.':'Mitteilungen gehen nur, wenn du die App über ihr Symbol auf dem Home-Bildschirm öffnest.':den?'Du hast Mitteilungen abgelehnt. Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen, Zuhause.':on?'Mitteilungen sind auf diesem Gerät an.':'Bekomm eine Mitteilung, sobald dir ein Signal geschickt wird, auch wenn die App zu ist.';
+  $('pct2').textContent=!psOk()?psApp()?'Dieses iPhone kann hier keine Mitteilungen anzeigen. Dafür braucht es iOS 16.4 oder neuer.':'Mitteilungen gehen nur, wenn du die App über ihr Symbol auf dem Home-Bildschirm öffnest.':den?'Du hast Mitteilungen abgelehnt. Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen, Zuhause.':on?'Mitteilungen sind auf diesem Gerät an.':'Bekomm eine Mitteilung, sobald du an etwas erinnert wirst, auch wenn die App zu ist.';
   $('pco').textContent=me?`${n[o]}: ${psOf(o).length?'bekommt Mitteilungen':'hat sie noch nicht eingeschaltet'}.`:'';
   B.hidden=!psOk()||den||ro;B.disabled=!ready;B.className=on?'alt wide':'btn wide';B.textContent=on?'Ausschalten':'Mitteilungen einschalten';
 }
