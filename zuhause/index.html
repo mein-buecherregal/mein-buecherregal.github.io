@@ -711,7 +711,7 @@ $('sgf').onsubmit=e=>{e.preventDefault();const x=$('sgx').value.trim(),r=$('sgr'
   const o=other(me),nm=names()[o],id=uid(),S={x,r},an=relay()&&psOf(o).length>0;
   save([[id,{sig:true,text:x,room:r||null,who:o,by:me,c:Date.now(),seen:0,ok:0}]]);$('sgx').value='';$('sgx').blur();$('sgp').textContent='';
   if(!an)$('sgp').textContent=`Signal ist raus. ${nm} hat Mitteilungen noch nicht eingeschaltet und sieht es beim nächsten Öffnen der App.`;
-  if(an)psSend(o,`Erinnerung von ${names()[me]}`,x+sWo(S),null,id).then(async ok=>{const w=ok&&await psPlan(o,id,x+sWo(S));$('sgp').textContent=!ok?`Die Mitteilung an ${nm} kam nicht durch. In der App steht die Erinnerung trotzdem.`:w?`Mitteilung an ${nm} ist raus. Sie kommt jede Stunde wieder, bis es erledigt ist, höchstens 4-mal.`:`Mitteilung an ${nm} ist raus. Die stündliche Wiederholung ließ sich nicht einrichten.`})};
+  if(an)psSend(o,'Erinnerung',x+sWo(S),null,id).then(async ok=>{const w=ok&&await psPlan(o,id,x+sWo(S));$('sgp').textContent=!ok?`Die Mitteilung an ${nm} kam nicht durch. In der App steht die Erinnerung trotzdem.`:w?`Mitteilung an ${nm} ist raus. Sie kommt jede Stunde wieder, bis es erledigt ist, höchstens 4-mal.`:`Mitteilung an ${nm} ist raus. Die stündliche Wiederholung ließ sich nicht einrichten.`})};
 $('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(!i)return;const x=SG.find(s=>s.id===i);if(x?.pl)PUSH.stop(relay(),x.pl).catch(()=>{});save([[i,{hidden:true}]])};
 $('sgc').onclick=()=>$('sgd').close();
 function dHaus(){
@@ -889,8 +889,8 @@ async function psOff(){try{await psSub?.unsubscribe()}catch{}psSub=null;save([['
 // Gibt zurück, ob mindestens ein Gerät erreicht wurde
 // Stündliche Wiederholung, höchstens viermal; läuft bei Cloudflare weiter, auch wenn alle Apps zu sind
 async function psPlan(w,id,b){
-  const v=st('push_key'),pl=uid()+uid(),n=names()[me],now=Date.now(),l=[];
-  for(const[,sub]of psOf(w))for(let i=1;i<=4;i++)l.push({sub,um:now+i*36e5,msg:{t:i===4?`Letzte Erinnerung von ${n}`:`Noch offen, von ${n}`,b,g:id,i}});
+  const v=st('push_key'),pl=uid()+uid(),now=Date.now(),l=[];
+  for(const[,sub]of psOf(w))for(let i=1;i<=4;i++)l.push({sub,um:now+i*36e5,msg:{t:i===4?'Letzte Erinnerung':'Noch offen',b,g:id,i}});
   if(!l.length||l.length>12)return false;
   try{if(await PUSH.plan(relay(),v,pl,l)!==200)return false}catch{return false}
   const s=SG.find(s=>s.id===id);if(!s||s.ok)PUSH.stop(relay(),pl).catch(()=>{});else save([[id,{pl}]]);return true;
