@@ -122,7 +122,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 </style>
 <section class="v" id="v-room" hidden><h1 id="rn"></h1>
 <div class="seg three" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button><button data-mode="e">Einkauf<small></small></button></div>
-<div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label id="qnl">Danach wiederholen<select id="qn"></select></label><label>Aufwand<select id="qp"></select></label><label>Dauer in Minuten<input id="qz" type="number" min="1" max="480" inputmode="numeric"></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="more">Ganzen Raum zuteilen</button><div class="eo"><div id="re"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div></section>
+<div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label id="qnl">Danach wiederholen<select id="qn"></select></label><label id="qwl" class="full" hidden>In welcher Woche?<select id="qwk"></select></label><label>Aufwand<select id="qp"></select></label><label>Dauer in Minuten<input id="qz" type="number" min="1" max="480" inputmode="numeric"></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="rk" hidden>Im Kalender ansehen</button><button class="alt wide" id="more">Ganzen Raum zuteilen</button><div class="eo"><div id="re"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div></section>
 <section class="v" id="v-shuffle" hidden><h1>Shuffle</h1><div class="card qa" style="margin-top:0"><label>Zeit<select id="sz2"><option value="0">Egal</option><option value="5">Bis 5 Min.</option><option value="15">Bis 15 Min.</option><option value="30">Bis 30 Min.</option><option value="60">Bis 1 Stunde</option></select></label><label>Punkte<select id="sp2"><option value="0">Egal</option><option value="5">Wenige</option><option value="10">Mittel</option><option value="20">Viele</option><option value="40">Sehr viele</option></select></label><label>Raum<select id="sr2"></select></label><label>Art<select id="sf2"><option value="">Alles</option><option value="o">Grundordnung</option><option value="r">Routine</option></select></label></div><div id="sc"></div></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div style="margin:16px 0"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
@@ -131,7 +131,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 <div class="card" id="tpl" style="margin-top:16px"><h2 id="pt"></h2><p class="soft" id="ptx" style="margin:6px 0 12px"></p><div class="row" id="pbs"></div><label class="soft" style="margin-top:12px;font-weight:400">Anderer Tag<input type="date" id="pdt" style="margin-top:4px"></label></div>
 <div class="card" id="zt" style="margin-top:16px"><h2>Zugeteilt an</h2><div class="four" id="tw"></div></div>
 <div class="card"><h2>Bisher gemacht</h2><div id="th" style="margin-top:8px"></div><button class="alt wide" id="na">Für einen früheren Tag nachtragen</button></div></section>
-<section class="v" id="v-heute" hidden><h1>Heute</h1><div class="seg three" id="hm"><button data-hz="d">Heute</button><button data-hz="w">Diese Woche</button><button data-hz="e">Einkauf</button></div><div class="card" id="hw" hidden><h2>Wochenauswertung</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><p class="soft" style="margin-bottom:6px">Punkte diese Woche</p><div class="score" id="hs"></div>
+<section class="v" id="v-heute" hidden><h1>Heute</h1><div class="seg four4" id="hm"><button data-hz="d">Heute</button><button data-hz="w">Woche</button><button data-hz="k">Kalender</button><button data-hz="e">Einkauf</button></div><div id="hk" hidden><div class="card"><div class="wnav"><button id="kp" aria-label="Ein Jahr zurück">‹</button><span id="kt"></span><button id="kx" aria-label="Ein Jahr vor">›</button></div><div class="fg"><label>Raum<select id="kr"></select></label><label>Wer<select id="kw"></select></label></div><div class="kf" id="kf"></div><div id="kg"></div><p class="soft" style="font-size:14px;margin-top:12px">Jede Zeile ist eine Woche, die oberste gilt für den ganzen Monat. Tippe auf einen Monat für die Liste.</p><p class="lg"><span><i class="wz flex" style="padding:0"><i class="km"></i></i>irgendwann im Monat</span><span><i class="wz" style="padding:0"><i class="km ok"></i></i>erledigt</span></p></div><div class="card" id="kd"></div></div><div class="card" id="hw" hidden><h2>Wochenauswertung</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><p class="soft" style="margin-bottom:6px">Punkte diese Woche</p><div class="score" id="hs"></div>
 <div class="chips" id="hf"></div><div id="hp"></div><div id="hl"></div><div id="hy"></div><div class="eo"><div id="he"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><label class="full">Raum<select name="r"></select></label><button class="btn">Auf die Liste</button></form></div></section>
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -147,6 +147,11 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .co{flex:0 1 18px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}.co i{display:block;background:var(--c)}.co i:first-of-type{border-radius:4px 4px 0 0}.co em{font:600 12px/1 var(--body);text-align:center;margin-bottom:2px;white-space:nowrap;display:flex;justify-content:center}
 .xl{margin-left:44px;display:flex;font-size:13px;color:var(--soft)}.xl span{flex:1;text-align:center;padding-top:6px;white-space:nowrap;display:flex;justify-content:center}
 .hb{display:block;width:100%;text-align:left;padding:8px 6px;border-radius:8px}.hb>strong{display:block;font-weight:600;overflow-wrap:anywhere}.hr{display:flex;align-items:center;gap:8px;height:20px}.hr div{flex:1;display:flex;gap:2px;height:12px}.hr i{display:block;height:100%;background:var(--c)}.hr i:last-of-type{border-radius:0 4px 4px 0}.hr em{flex:none;font:600 14px/1 var(--body);width:62px;text-align:right}
+.seg.four4{grid-template-columns:repeat(4,auto)}.seg.four4 button{font-size:clamp(12.5px,3.8vw,16px);padding:6px 4px}#v-heute.kal>*:not(h1):not(#hm):not(#hk){display:none!important}
+.kf{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.kf .alt{display:flex;align-items:center;gap:6px;font-size:14px;padding:0 10px;min-height:40px}.kf .alt[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--c)}.kf .alt[aria-pressed=false]{color:var(--soft);opacity:.65}.kf .alt[aria-pressed=false] .sq{background:none;border:2px solid var(--c)}
+#kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mo{display:block;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 7px}.mo[aria-pressed=true]{border-color:var(--act);box-shadow:0 0 0 1px var(--act)}.mo strong{display:block;font-size:15px;line-height:1.2;margin-bottom:3px}.mo strong small{font-weight:400;color:var(--soft)}
+.wz{display:flex;align-items:center;gap:3px;height:15px;padding:0 3px;border-radius:4px}.mo .wz:nth-of-type(odd){background:color-mix(in srgb,var(--line) 32%,transparent)}.mo .wz.jetzt{outline:1.5px solid var(--act)}.wz i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.wz.flex i{background:none;border:2.5px solid var(--c)}.wz i.ok{opacity:.35}.wz i.mi{display:none}.wz em{font:600 11px/1 var(--body);color:var(--soft)}
+.kh2{font-weight:600;margin:14px 0 2px}.ki{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}.ki span{flex:1}.ki small{display:block;color:var(--soft);font-size:14px}.ki .av{flex:none}
 #days{display:flex;gap:4px;align-items:flex-end;height:110px;margin-top:18px}#days div{flex:1;text-align:center;font-size:13px;color:var(--soft)}#days i{display:block;background:var(--c)}
 .g{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.g>b{text-align:center;font:700 20px/1 var(--head)}.g small{color:var(--soft);font-size:14px;display:block}.g .last{grid-column:1/-1}.g .av{margin:auto}
 summary{cursor:pointer}summary.g::marker{content:""}summary::-webkit-details-marker{display:none}details>div.g{padding-left:16px;font-size:15px}summary .nm::after{content:" ▾";color:var(--soft)}
@@ -200,11 +205,12 @@ dialog::backdrop{background:#10061099}
 <dialog id="dlg" aria-labelledby="dh"><form id="ef" class="f"><h2 id="dh"></h2>
 <label>Aufgabe<input id="ex" maxlength="140" required autocomplete="off"></label>
 <div class="two"><label>Wie oft?<select id="efq"></select></label><label>Zuordnen<select id="ew"></select></label>
-<label>Raum<select id="er"></select></label><label>Dauer in Minuten<input id="em" type="number" min="1" max="480" inputmode="numeric" required></label></div><div class="two"><label>Aufwand<select id="ep"></select></label><label>Kategorie<select id="eg2"></select></label></div><label id="enl">Nach dem ersten Mal wiederholen<select id="enx"></select></label>
+<label>Raum<select id="er"></select></label><label>Dauer in Minuten<input id="em" type="number" min="1" max="480" inputmode="numeric" required></label></div><div class="two"><label>Aufwand<select id="ep"></select></label><label>Kategorie<select id="eg2"></select></label></div><label id="enl">Nach dem ersten Mal wiederholen<select id="enx"></select></label><div id="epl" hidden><div class="two"><label>In welcher Woche?<select id="ewk"></select></label><label id="eabl">Nächstes Mal im<select id="eab"></select></label></div><p class="soft" id="epi" style="margin-top:6px"></p></div>
 <label>Fällig am (optional)<input type="date" id="ed"></label><p class="soft" id="edi" style="margin-top:-8px"></p>
 <div><strong>Unterpunkte</strong><div id="es" style="margin-top:6px"></div><button type="button" class="alt" id="eadd">Unterpunkt hinzufügen</button></div>
 <p id="en" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="ecan">Abbrechen</button><button type="button" class="alt" id="edel">Löschen</button></div></form></dialog>
-<div id="undo" role="status" hidden><span id="ut"></span><button id="ub">Rückgängig</button></div>
+<dialog id="pld" aria-labelledby="plh"><form id="plg" class="f"><h2 id="plh">Wann ist es wieder dran?</h2><p id="plx"></p><label>Wiederholen<select id="plf"></select></label><div class="two" id="plm"><label>Nächstes Mal im<select id="pla"></select></label><label>In welcher Woche?<select id="plw"></select></label></div><p class="soft" id="pli" role="status"></p><button class="btn" id="plb">Speichern</button><button type="button" class="alt" id="plc">So lassen</button></form></dialog>
+<div id="undo" role="status" hidden><span id="ut"></span><button id="ux" hidden>Wiederholen</button><button id="ub">Rückgängig</button></div>
 <script>
 /* Eigenständige Verbindung: Firebase (Firestore). Zugriff nur mit dem geheimen Schlüssel im Link (#haus=…).
    Die Firestore-Regeln des Bücherregals (s/{key}/{sub}/{doc}) gelten unverändert. */
@@ -309,6 +315,16 @@ function period(f,t=Date.now()){
   if(f==='w2'){const w=weekAt(t),k=Math.floor(Math.round((w[0]-new Date(2026,11,21))/864e5)/7);return k%2?[plus(w[0],-7),w[1]]:[w[0],plus(w[1],7)]}
   const d=sod(t),n=MON[f],a=new Date(d.getFullYear(),d.getMonth()-d.getMonth()%n,1);return[+a,+new Date(a.getFullYear(),a.getMonth()+n,1)];
 }
+// Feste Lage im Jahr: ab = Monat des ersten Termins (JJJJ-MM), wk = Woche im Monat (0 egal, 1 bis 4, 5 = letzte)
+const ymN=()=>day(0).slice(0,7),addM=(ym,n)=>{const[y,m]=ym.split('-').map(Number);return ymd(new Date(y,m-1+n,1)).slice(0,7)};
+const slot=(ym,wk)=>{const[y,m]=ym.split('-').map(Number);if(!wk)return[+new Date(y,m-1,1),+new Date(y,m,1)];const s=wk===5?new Date(y,m,0).getDate()-6:(wk-1)*7+1;return[+new Date(y,m-1,s),+new Date(y,m-1,s+7)]};
+// Zeitraum einer Routine: [Beginn, nächster Beginn, Ende des Termins, ab wann sie als ausgefallen gilt]. Vor dem ersten Termin: [0, erster Beginn, 0, 0]
+function per4(t,x=Date.now(),grid){
+  const n=MON[t.f];if(!n||!t.ab&&!t.wk){const p=period(t.f,x);return[...p,p[1],p[1]]}
+  const ab=t.ab||'2026-01',[y,m]=ab.split('-').map(Number),d=new Date(x);let i=Math.floor(((d.getFullYear()-y)*12+d.getMonth()+1-m)/n),s=slot(addM(ab,i*n),t.wk);
+  if(x<s[0])s=slot(addM(ab,--i*n),t.wk);const nx=slot(addM(ab,(i+1)*n),t.wk)[0];
+  return i<0&&!grid?[0,slot(ab,t.wk)[0],0,0]:[s[0],nx,s[1],n===1?s[1]:nx];
+}
 const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',...(new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
 
 // Nur echte Webadressen; aus geteiltem Text wird der Link herausgelöst
@@ -319,8 +335,8 @@ function model(){
   const mk=(id,d)=>{
     const s=st(id);if(s.hidden)return;
     const f0=FQ[s.f??d.f]?(s.f??d.f):'o',nx=f0==='o'&&s.nx!=='o'&&FQ[s.nx]?s.nx:'',fd=nx?+s.fd||0:0,f=fd?nx:f0,w=okW(s.who),t={id,f,nx:fd?'':nx,fd,r:RN[s.room??d.r]?(s.room??d.r):'gb',g:G[s.g??d.g]?(s.g??d.g):3,m:Math.max(1,+(s.m??d.m)||5),x:String(s.text??d.x),who:w,pts:PT.some(q=>q[0]===s.pts)?s.pts:10,p:plusO(PT.some(q=>q[0]===s.pts)?s.pts:10,f),date:/^\d{4}-\d\d-\d\d$/.test(s.date||'')?s.date:null,sh:+s.sh||0,pb:s.pb==='a'||s.pb==='b'?s.pb:null,acc:s.acc||null,subs:[]};
-    const pr=f==='o'?[0,0]:period(f);t.c=+s.c||parseInt(id.slice(1,9),36)||now;t.fc=fd||Math.max(t.c,+s.fc||0);const now1=at=>f==='o'||at>=pr[0]||fd>=pr[0]&&at>0&&at<=fd;
-    const lf=(i,x,c,p)=>{const u=c.done==null&&p?p:c,at=+u.at||0,has=!!u.done,dn=has&&now1(at);return{id:i,x,done:dn,at:has?at:0,by:u.by??null,ev:u.ev??null,due:f!=='o'?pr[1]:0,who:c.who!=null?okW(c.who):w,wb:(c.who!=null?c.wb:s.wb)||null,ow:p?c.who??null:null}};
+    t.wk=MON[f]||MON[t.nx]?Math.min(5,Math.max(0,+s.wk||0)):0;t.ab=MON[f]?/^\d{4}-\d\d$/.test(s.ab||'')?s.ab:fd?addM(ymd(new Date(fd)).slice(0,7),MON[f]):'':'';const pr=f==='o'?[0,0,0,0]:per4(t);t.pr=pr;t.c=+s.c||parseInt(id.slice(1,9),36)||now;t.fc=fd||Math.max(t.c,+s.fc||0);const now1=at=>f==='o'||at>=pr[0]||fd>=pr[0]&&at>0&&at<=fd;
+    const lf=(i,x,c,p)=>{const u=c.done==null&&p?p:c,at=+u.at||0,has=!!u.done,dn=has&&now1(at);return{id:i,x,done:dn,at:has?at:0,by:u.by??null,ev:u.ev??null,who:c.who!=null?okW(c.who):w,wb:(c.who!=null?c.wb:s.wb)||null,ow:p?c.who??null:null}};
     const add=(i,x)=>{const c=st(i);if(!c.hidden)t.subs.push(lf(i,String(c.text??x),c,s))};
     (d.s||[]).forEach((x,i)=>add(id+'_'+i,x));
     own.filter(o=>o.p===id).forEach(o=>add(o.id,o.text));
@@ -331,6 +347,8 @@ function model(){
     t.log=t.subs.length?t.subs:[lf(id,'',s,null)];
     for(const l of t.log){l.wt=1/t.log.length;l.parts=two(l);if(l.parts){l.parts.forEach(q=>{q.wt=l.wt/2});l.done=l.parts.every(q=>q.done)}}
     t.leaf=t.log.flatMap(l=>l.parts||[l]);
+    // Ruht: noch nicht dran oder für diesen Zeitraum ausgefallen
+    t.rest=f!=='o'&&!t.leaf.every(l=>l.done)&&now>=pr[3];
     t.n=t.leaf.length;t.d=t.leaf.filter(l=>l.done).length;
     t.w=t.log.every(l=>l.who===t.log[0].who)?t.log[0].who:'mix';
     return t;
@@ -360,7 +378,8 @@ function save(list){
   }
   draw();
 }
-function offer(text,u){undo=u;$('ut').textContent=text;$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('undo').hidden=true,9000)}
+function offer(text,u,plan){undo=u;uplan=plan||null;$('ux').hidden=!plan;$('ut').textContent=text;$('undo').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('undo').hidden=true,9000)}
+let uplan=null;$('ux').onclick=()=>{const i=uplan;$('undo').hidden=true;openPlan(i)};
 $('ub').onclick=()=>{const u=undo;undo=null;$('undo').hidden=true;if(typeof u==='function')u();else if(u)save(u)};
 
 // Abhaken mit Protokoll. Jede Erledigung ist ein Eintrag; Zurücknehmen löscht ihn und stellt den vorherigen Stand her.
@@ -381,14 +400,14 @@ function check(ps,who=me,help){
   if(!ps.length)return[];const at=Date.now(),d=new Date(at),k=`log/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}_${me||'a'}`,e={},out=[];
   for(const{t,l}of ps){const i=uid(),w=l.shared&&!help?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(worth(t,l)*100)/100,r:t.r,x:t.x,s:l.x,...(t.f==='o'?{o:1}:{}),...hfor(l,w)};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
   for(const t of new Set(ps.map(p=>p.t)))if(t.date&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){plans[t.id]={date:t.date,sh:t.sh};out.push([t.id,{date:null,sh:0}])}
-  for(const t of new Set(ps.map(p=>p.t)))if(t.nx&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id)))out.push([t.id,{fd:at}]);
+  for(const t of new Set(ps.map(p=>p.t)))if(t.nx&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id)))out.push([t.id,{fd:at,ab:null}]);
   save([...out,[k,{e}]]);return ps.map(p=>p.l.id);
 }
 function uncheck(ps){
   const lg={},out=[];
   for(const{t,l}of ps){if(l.ev)(lg[l.ev[0]]??={e:{}}).e[l.ev[1]]=null;const o=t.f!=='o'&&EV.find(e=>covers(e,l)&&e.i!==l.ev?.[1]);out.push([l.id,o?{done:true,at:o.t,by:o.w,ev:[o.k2,o.i]}:{done:false,at:0,by:null,ev:null}])}
   // Wird das erste Mal zurückgenommen, ist es wieder eine Aufgabe der Grundordnung
-  for(const t of new Set(ps.map(p=>p.t)))if(t.fd&&ps.some(p=>p.t===t&&p.l.at<=t.fd&&out.some(o=>o[0]===p.l.id&&o[1].done===false)))out.push([t.id,{fd:0}]);
+  for(const t of new Set(ps.map(p=>p.t)))if(t.fd&&ps.some(p=>p.t===t&&p.l.at<=t.fd&&out.some(o=>o[0]===p.l.id&&o[1].done===false)))out.push([t.id,{fd:0,ab:null}]);
   for(const t of new Set(ps.map(p=>p.t)))if(plans[t.id]){out.push([t.id,plans[t.id]]);delete plans[t.id]}
   save([...out,...Object.entries(lg)]);
 }
@@ -452,7 +471,7 @@ function late(t,ls,d,who,help){
     const m={},n={};for(const x of PV)if(x.art==='s'&&x.k===t.id&&x.t>=d0){const{i,k2,...v}=x;(m[k2]??={})[i]=null;(n[k2]??={})[i]=v}
     for(const q in m){ops.push([q,{e:m[q]}]);old.push([q,{e:n[q]}])}
   }
-  if(t.nx&&t.leaf.every(l=>l.done||ls.includes(l))){ops.push([t.id,{fd:Math.max(at,...t.leaf.map(l=>l.at))}]);old.push([t.id,{fd:0}])}
+  if(t.nx&&t.leaf.every(l=>l.done||ls.includes(l))){ops.push([t.id,{fd:Math.max(at,...t.leaf.map(l=>l.at)),ab:null}]);old.push([t.id,{fd:0}])}
   save([...ops,[k,{e}]]);offer(`Für ${today?'heute':dt(at)} eingetragen, +${num(Object.values(e).reduce((a,x)=>a+x.p,0))} Punkte`,[...old,[k,{e:undoE}]]);return'';
 }
 let nt=null;
@@ -480,7 +499,7 @@ function saveLate(){
 }
 // Routinen, deren Zeitraum gestern zu Ende ging und die nicht oder nur teilweise eingetragen sind
 function missedY(){
-  const now=+sod(Date.now()),y=now-1;return M.filter(t=>isR(t)&&t.c<now).map(t=>{const p=period(t.f,y);if(t.fd>=p[0]||p[1]!==now||restful(t,p)||(t.date&&+pd(t.date)>=p[1]))return{ls:[]};
+  const now=+sod(Date.now()),y=now-1;return M.filter(t=>isR(t)&&t.c<now).map(t=>{const p=per4(t,y);if(t.fd>=p[0]||p[3]!==now||restful(t,p)||(t.date&&+pd(t.date)>=p[1]))return{ls:[]};
     return{t,ls:t.leaf.filter(l=>hit(l)&&can(l)&&!EV.some(e=>covers(e,l)&&e.t>=p[0]&&e.t<p[1]))}}).filter(x=>x.ls.length);
 }
 // Was für noch offene Teile einer Aufgabe fehlt
@@ -507,12 +526,31 @@ function doVeto(w){
 }
 // Teile des anderen mitmachen oder das wieder zurücknehmen
 const moved=q=>{const t=q[0].t,x=t.nx&&M.find(m=>m.id===t.id);return x&&x.fd?`. Ab jetzt Routine: ${FQ[x.f].toLowerCase()}`:''};
+// Erstes Mal geschafft: Termin fürs nächste Mal festlegen
+const once=q=>{const t=q[0].t;return t.f==='o'&&!t.nx&&M.find(m=>m.id===t.id)?.leaf.every(l=>l.done)?t.id:null};
+const after=q=>{const t=q[0].t,x=t.nx&&M.find(m=>m.id===t.id);if(x&&x.fd&&MON[x.f])openPlan(t.id)};
+const wkO=[[0,'Egal, im Lauf des Monats'],[1,'1. Woche (1. bis 7.)'],[2,'2. Woche (8. bis 14.)'],[3,'3. Woche (15. bis 21.)'],[4,'4. Woche (22. bis 28.)'],[5,'Letzte Woche']].map(([v,x])=>`<option value="${v}">${x}</option>`).join('');
+const mName=ym=>pd(ym+'-01').toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+const abO=(e,v)=>{const l=[...Array(25)].map((_,i)=>addM(ymN(),i));if(v&&!l.includes(v))l.unshift(v);e.innerHTML=l.map(m=>`<option value="${m}">${mName(m)}</option>`).join('');e.value=v||l[0]};
+// Vorschlag: nach dem Erledigen ein Rhythmus später, sonst der nächste Termin, der noch nicht vorbei ist
+const abDef=(f,wk,done)=>{let m=ymN();if(done)return addM(m,MON[f]);while(slot(m,wk)[1]<=Date.now())m=addM(m,1);return m};
+const planTx=(f,wk,ab)=>{const[a,b]=slot(ab,wk);return`Dran ${wk?`vom ${new Date(a).getDate()}. bis ${new Date(b-1).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}`:'im '+mName(ab)}, danach ${{m:'jeden Monat',q:'alle drei Monate',h:'alle sechs Monate',y:'jedes Jahr'}[f]}.`};
+let pl=null;
+function openPlan(id){
+  const t=M.find(t=>t.id===id);if(!t||ro)return;const f=t.fd?t.f:'m';pl={id,wk:t.wk,ab:t.fd&&t.ab||abDef(MON[f]?f:'m',t.wk,true),own:false};
+  $('plx').textContent=t.x;$('plf').innerHTML=nxO;$('plf').value=f;$('plw').innerHTML=wkO;$('plw').value=pl.wk;abO($('pla'),pl.ab);planO();$('pld').showModal();
+}
+function planO(){const f=$('plf').value,m=!!MON[f];$('plm').hidden=!m;const bad=m&&slot($('pla').value,+$('plw').value)[1]<=Date.now();$('pli').textContent=!f?'Die Aufgabe bleibt erledigt und kommt nicht wieder.':!m?`Kommt ab jetzt ${FQ[f].toLowerCase()} wieder.`:bad?'Dieser Termin ist schon vorbei. Wähle einen späteren.':planTx(f,+$('plw').value,$('pla').value);$('plb').disabled=bad}
+$('plg').onchange=e=>{if(e.target.id==='pla')pl.own=true;else if(e.target.id==='plf'&&!pl.own&&MON[$('plf').value])$('pla').value=abDef($('plf').value,+$('plw').value,true);planO()};
+$('plg').onsubmit=e=>{e.preventDefault();const t=M.find(t=>t.id===pl.id),f=$('plf').value,m=!!MON[f];$('pld').close();if(!t)return;const at=t.fd||Math.max(...t.leaf.map(l=>l.at));
+  save([[t.id,{f:'o',nx:f||null,fd:f?at:0,wk:m?+$('plw').value:0,ab:m?$('pla').value:null}]]);say(!f?'Bleibt erledigt.':m?planTx(f,+$('plw').value,$('pla').value):`Kommt ab jetzt ${FQ[f].toLowerCase()} wieder.`)};
+$('plc').onclick=()=>$('pld').close();
 const theirs=t=>t.leaf.filter(l=>l.shared&&l.who!==me);
-function helpDo(t,ls){if(!me)return whoAreYou();const q=ls.map(l=>({t,l})),ids=check(q,me,true);if(ids.length)offer(`Miterledigt, +${num(q.reduce((a,p)=>a+worth(t,p.l),0))} Punkte für dich${moved(q)}`,()=>uncheck(pairs(ids)))}
+function helpDo(t,ls){if(!me)return whoAreYou();const q=ls.map(l=>({t,l})),ids=check(q,me,true);if(ids.length)offer(`Miterledigt, +${num(q.reduce((a,p)=>a+worth(t,p.l),0))} Punkte für dich${moved(q)}`,()=>uncheck(pairs(ids)),once(q));if(ids.length)after(q)}
 function toggle(ps,on){
   if(on&&!me)return whoAreYou();
   if(!on){const q=ps.filter(p=>p.l.done),i=q.map(p=>p.l.id);uncheck(q);const o=pairs(i).filter(p=>p.l.done);if(o.length)offer(`Letzter Eintrag entfernt. Schon am ${dt(o[0].l.at)} erledigt, daher noch abgehakt.`,()=>check(pairs(i)));return}
-  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+worth(p.t,p.l),0))} Punkte${moved(q)}`,()=>uncheck(pairs(ids)));
+  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+worth(p.t,p.l),0))} Punkte${moved(q)}`,()=>uncheck(pairs(ids)),once(q));if(ids.length)after(q);
 }
 const hit=l=>!F||l.who===F||(l.who==='ab'&&F!=='0');
 const zwho=()=>zw||me||'a';
@@ -531,9 +569,10 @@ const wn=w=>w==='mix'?'Aufgeteilt':names()[w]||'Unbekannt';
 const opts=(sel,v,first='')=>{const n=names(),h=first+['0',...W].map(w=>`<option value="${w}">${esc(n[w])}</option>`).join('');if(sel._h!==h){sel._h=h;sel.innerHTML=h}sel.value=v};
 const dur=m=>m>=90?`${(m/60).toFixed(1).replace('.',',')} Std.`:`${Math.round(m)} Min.`;
 function info(t,v){ // Fälligkeit und letzte Erledigung
+  if(t.f==='g')return['',''];
   const last=v.reduce((a,l)=>l.at>(a?.at||0)?l:a,null),lt=last?`zuletzt ${dt(last.at)}${last.by?' von '+wn(last.by):''}`:'noch nie gemacht';
   if(t.f==='o')return last?.by&&last.done?[`von ${wn(last.by)}, ${dt(last.at)}`,'']:['',''];
-  const e=t.leaf[0].due;return v.every(l=>l.done)?[`${lt}, wieder ab ${dt(e)}`,'']:[lt,t.f==='d'?'heute':`bis ${dt(e-1)}`,false];
+  const[,e,we,en]=t.pr;return v.every(l=>l.done)?[`${lt}, wieder ab ${dt(e)}`,'']:t.rest?[lt,en?`ausgefallen, wieder ab ${dt(e)}`:`dran ab ${dt(e)}`,false]:Date.now()>=we?[lt,`noch offen seit ${dt(we-1)}`,true]:[lt,t.f==='d'?'heute':`bis ${dt(we-1)}`,false];
 }
 
 
@@ -559,7 +598,7 @@ const topGap=()=>{const app=navigator.standalone||matchMedia('(display-mode:stan
 topGap();addEventListener('resize',topGap);addEventListener('pageshow',()=>setTimeout(topGap,300));
 // Nach dem Schließen der Tastatur bleibt die Seite in iOS manchmal nach oben verschoben
 addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches('input,select,textarea'))scrollTo(0,V.v==='haus'?0:scrollY)},120));
-addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg','byg'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
+addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg','byg','pld'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
 $('back').onclick=goBack;
 $('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.tab;if(t&&(V.v!==t))nav({v:t},'')};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>nav({v:'room',r:b.dataset.r}));
@@ -567,7 +606,7 @@ function whoAreYou(){nav({v:'profil'},'');say('Wähle zuerst, wer du bist.')}
 
 const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 const leafs=l=>l.flatMap(t=>t.leaf);
-const pct=l=>{const a=leafs(l);return pc(a.filter(x=>x.done).length,a.length)};
+const pct=l=>{const a=leafs(l.filter(t=>!t.rest));return pc(a.filter(x=>x.done).length,a.length)};
 const chipsF=()=>{const n=names();return['','a','b','0'].map(k=>`<button class="alt" data-f="${k}" aria-pressed="${F===k}">${k?esc(n[k]):'Alle'}</button>`).join('')};
 // Eine Aufgabe als Zeile: Kreis hakt ab, Rest öffnet die Aufgabe
 const pill=t=>t.date?`<span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
@@ -579,10 +618,10 @@ function rowT(t,withRoom,push){
   const m=[withRoom?RN[t.r]:'',t.subs.length?`${d} von ${v.length} · ${pc(d,v.length)} %`:`${t.m} Min.`,`${num(t.p*v.reduce((a,l)=>a+l.wt,0))} P.`].filter(Boolean).join(' · ');
   const nd=dn?[]:needs(t),w8=nd.length?` · <span class="late">erst kaufen: ${esc(nd[0].x)}${nd.length>1?` +${nd.length-1}`:''}</span>`:'';
   const pl=t.date&&!dn?` · <span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
-  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${md?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(Math.min(...v.map(l=>l.due)))}`:''}${pl}${ow.length?` · offen bei ${ow.map(w=>esc(names()[w])).join(' und ')}`:!md&&t.leaf.some(l=>l.shared&&l.who!==me&&l.done)?` · ${esc(names()[other(me)])} ist fertig`:''}${w8}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}${t.nx?` · danach ${FQ[t.nx].toLowerCase()}`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
+  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${md?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(t.pr[1])}`:''}${pl}${ow.length?` · offen bei ${ow.map(w=>esc(names()[w])).join(' und ')}`:!md&&t.leaf.some(l=>l.shared&&l.who!==me&&l.done)?` · ${esc(names()[other(me)])} ist fertig`:''}${w8}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}${t.nx?` · danach ${FQ[t.nx].toLowerCase()}`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
 }
 const groupsO=()=>G.map((g,i)=>[g,'k'+i,t=>t.g===i]),groupsR=()=>FO.slice(1).map(f=>[FQ[f],'k'+f,t=>t.f===f]);
-const lists=(gs,l,wr,empty,full=l)=>gs.map(([g,k,is])=>{const q=l.filter(is),p=full.filter(is).flatMap(seen);return q.length?`<div class="cat ${k}"><h2><span>${g}</span><span>${pc(p.filter(x=>x.done).length,p.length)} %</span></h2><div class="list">${q.map(t=>rowT(t,wr)).join('')}</div></div>`:''}).join('')||`<p class="soft" style="padding:20px 4px">${empty}</p>`;
+const lists=(gs,l,wr,empty,full=l)=>gs.map(([g,k,is])=>{const q=l.filter(is),p=full.filter(t=>is(t)&&!t.rest).flatMap(seen);return q.length?`<div class="cat ${k}"><h2><span>${g}</span><span>${pc(p.filter(x=>x.done).length,p.length)} %</span></h2><div class="list">${q.map(t=>rowT(t,wr)).join('')}</div></div>`:''}).join('')||`<p class="soft" style="padding:20px 4px">${empty}</p>`;
 
 function draw(){
   model();
@@ -598,7 +637,7 @@ function draw(){
 }
 function dHaus(){
   $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
-  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=l.length?pct(l)+' %':'';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(l.length?`${d} von ${a.length} Schritten erledigt`:'noch keine Aufgaben'))});
+  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l.filter(t=>!t.rest)),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=l.length?pct(l)+' %':'';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(l.length?`${d} von ${a.length} Schritten erledigt`:'noch keine Aufgaben'))});
 }
 const eur=x=>x.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const shop=u=>{const h=new URL(u).hostname.replace(/^www\./,'');return/^(amazon\.|amzn\.|a\.co$)/.test(h)||/\.amazon\./.test(h)?'Amazon':h.length>16?'Link':h};
@@ -620,7 +659,7 @@ function dRoom(){
   set($('rf'),chipsF());set($('rl'),lists(mode==='o'?groupsO():groupsR(),v,false,F?'Für diese Auswahl gibt es hier keine Aufgaben.':'Noch leer. Trage unten deine erste Aufgabe ein.'));
   $('rf').hidden=!l.length;$('qa').hidden=ro;$('qb').disabled=!ready;
   const q=$('qk');if(q._m!==mode){q._m=mode;q.innerHTML=mode==='o'?G.map((g,i)=>`<option value="${i}">${g}</option>`).join(''):FO.slice(1).map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');q.value=qk[mode]}
-  opts($('qw'),$('qw').value||'0');$('qd').min=day(0);$('ql').textContent=mode==='o'?'Kategorie':'Wie oft?';ptO($('qp'),mode==='o'?'o':'r');$('qnl').hidden=mode!=='o';if(!$('qn')._h){$('qn')._h=1;$('qn').innerHTML=nxO}if(!$('qz').value&&document.activeElement!==$('qz'))$('qz').value=MIN[$('qp').value];
+  opts($('qw'),$('qw').value||'0');$('qd').min=day(0);$('ql').textContent=mode==='o'?'Kategorie':'Wie oft?';ptO($('qp'),mode==='o'?'o':'r');$('qnl').hidden=mode!=='o';if(!$('qn')._h){$('qn')._h=1;$('qn').innerHTML=nxO;$('qwk').innerHTML=wkO}$('qwl').hidden=!MON[mode==='o'?$('qn').value:$('qk').value];$('rk').hidden=mode!=='r'||!l.length;if(!$('qz').value&&document.activeElement!==$('qz'))$('qz').value=MIN[$('qp').value];
   $('more').hidden=!l.length||ro;$('more').disabled=!ready;
 }
 // „von Nicole miterledigt“, wenn nicht der Zuständige den Teil gemacht hat
@@ -629,7 +668,7 @@ function dTask(){
   const t=curT();if(!t)return;
   const goal=t.f==='g';$('zt').hidden=goal;
   const p=pc(t.d,t.n),[a,b,late]=info(t,t.leaf),n=names(),dn=t.d===t.n,k=t.f==='o'?'k'+t.g:'k'+t.f;
-  $('tn').textContent=t.x;$('ti').textContent=[RN[t.r],FQ[t.f]+(t.nx?', danach '+FQ[t.nx].toLowerCase():''),G[t.g],t.m+' Min.',num(t.p)+' Punkte'].join(' · ');
+  $('tn').textContent=t.x;$('ti').textContent=[RN[t.r],FQ[t.f]+(t.nx?', danach '+FQ[t.nx].toLowerCase():'')+(t.wk?t.wk===5?' in der letzten Woche':` in der ${t.wk}. Woche`:''),G[t.g],t.m+' Min.',num(t.p)+' Punkte'].join(' · ');
   $('ring').style.setProperty('--v',p);$('ring').textContent=p+' %';$('tb').style.width=p+'%';
   const S1=t.f!=='g'&&t.log.length===1&&t.log[0].parts;set($('tp'),`${S1?S1.map(q=>`${esc(n[q.who])}: ${q.done?hby(q)||'erledigt':'offen'}`).join(' · '):`${t.d} von ${t.n} erledigt`}${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
   const L=$('tl');L.className='list '+k;L.hidden=!t.subs.length;
@@ -685,9 +724,9 @@ $('gc').onclick=()=>$('gd').close();
 $('gl').onclick=()=>{const id=eg;$('gd').close();if(V.v==='task')goBack();save([[id,{hidden:true}]]);setTimeout(()=>offer('Ziel gelöscht',[[id,{hidden:false}]]),60)};
 const four=w=>{const n=names();return['a','b','ab','0'].map(k=>`<button data-w="${k}" aria-pressed="${k===w}">${av(k)}<span>${k==='0'?'Niemand':esc(n[k])}</span></button>`).join('')};
 function dHeute(){
-  const rt=M.filter(t=>t.f!=='o'),due=rt.filter(t=>seen(t).some(l=>!l.done));
+  const rt=M.filter(t=>t.f!=='o'&&!t.rest),due=rt.filter(t=>seen(t).some(l=>!l.done));
   const op=every().filter(t=>t.date&&t.d<t.n&&seen(t).some(l=>!l.done)).sort((a,b)=>a.date<b.date?-1:1),now=op.filter(t=>t.date<=day(0));
-  const E=hz==='e';$('v-heute').classList.toggle('shop',E);
+  const E=hz==='e';$('v-heute').classList.toggle('shop',E);$('v-heute').classList.toggle('kal',hz==='k');$('hk').hidden=hz!=='k';if(hz==='k'){document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));return dKal()}
   if(E){document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
     const o=B.filter(b=>!b.done),rs=R.filter(r=>o.some(b=>b.r===r.id));
     set($('he'),costC(B,'Voraussichtliche Kosten insgesamt')+(o.length?rs.map(r=>buyG(r.n,o.filter(b=>b.r===r.id))).join(''):'<p class="soft" style="padding:20px 4px">Eure Einkaufsliste ist leer.</p>')+gotB(B.filter(b=>b.done)));return}
@@ -707,18 +746,49 @@ function dHeute(){
     const end=week(0)[1],at=new Map(),put=(d,t)=>at.set(d,[...(at.get(d)||[]),t]);
     for(const t of[...now,...rest.filter(t=>t.f==='d')])put(day(0),t);
     for(const t of op)if(t.date>day(0)&&+pd(t.date)<end)put(t.date,t);
-    const wr=rest.filter(t=>t.f!=='d').sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f)),wk1=wr.filter(t=>t.leaf[0].due<=end),wk2=wr.filter(t=>t.leaf[0].due>end);
+    const wr=rest.filter(t=>t.f!=='d').sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f)),wk1=wr.filter(t=>t.pr[2]<=end),wk2=wr.filter(t=>t.pr[2]>end);
     const ds=[...at.keys()].sort(),goals=Z.filter(t=>seen(t).length&&t.d<t.n&&!op.includes(t)),late=op.filter(t=>+pd(t.date)>=end);
     set($('hp'),`<p class="soft" style="margin:4px 4px 0">${span(week(0))}</p>`+ds.map(d=>sec(d===day(0)?'Heute':d===day(1)?'Morgen':pd(d).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}),at.get(d),d===day(0))).join('')+sec('Routine bis Wochenende',wk1)+sec('Routine mit mehr Zeit',wk2)+sec('Ziele dieser Woche',goals,true)+sec('Später',late,true));
     set($('hl'),ds.length||goals.length||late.length||wr.length?'':'<p class="soft" style="padding:20px 4px">Diese Woche ist noch nichts geplant. Gib einer Aufgabe ein Datum oder lege eine Routine an.</p>');
   }
 }
+// Kalender: alle Termine der Routine übers Jahr
+let ko=0,ks='',kr='',kw='',koff=new Set(['d','w']);
+function occs(t,A,B){ // Termine im Zeitraum mit Stand
+  const now=Date.now(),out=[],c0=+sod(t.fc),ev=EV.filter(e=>e.k===t.id);let x=Math.max(A,c0);
+  for(let i=0;i<900&&x<B;i++){const p=per4(t,x);
+    if(p[2]&&p[2]>A&&p[2]>c0){const cur=p[0]<=now&&now<p[1],ok=cur?t.leaf.every(l=>l.done):p[1]<=now&&t.leaf.every(l=>ev.some(e=>e.t>=p[0]&&e.t<p[1]&&covers(e,l)));out.push({t,a:p[0],b:p[2],ok,mi:!ok&&p[3]<=now})}
+    x=p[1]}
+  return out;
+}
+const flexO=o=>MON[o.t.f]&&!o.t.wk; // nur auf den Monat festgelegt
+function dKal(){
+  const all=M.filter(isR),fs=FO.slice(1).filter(f=>all.some(t=>t.f===f)),n=names(),m0=addM(ymN(),ko),ms=[...Array(12)].map((_,i)=>addM(m0,i));
+  if(!ms.includes(ks))ks=m0;sel($('kr'),[['','Alle Räume'],...R.filter(r=>all.some(t=>t.r===r.id)||r.id===kr).map(r=>[r.id,r.n])],kr);sel($('kw'),[['','Alle'],['a',n.a],['b',n.b],['0','Nicht zugeteilt']],kw);
+  $('kt').textContent=`${pd(m0+'-01').toLocaleDateString('de-DE',{month:'short',year:'numeric'})} bis ${pd(ms[11]+'-01').toLocaleDateString('de-DE',{month:'short',year:'numeric'})}`;$('kp').disabled=ko<=-36;$('kx').disabled=ko>=36;
+  const off=f=>koff.has(f)&&fs.some(x=>!koff.has(x));
+  set($('kf'),fs.map(f=>`<button class="alt k${f}" data-f="${f}" aria-pressed="${!off(f)}"><i class="sq"></i>${FQ[f]}</button>`).join(''));
+  const A=+pd(m0+'-01'),B=+pd(addM(m0,12)+'-01'),T=all.filter(t=>!off(t.f)&&(!kr||t.r===kr)&&(!kw||t.leaf.some(l=>l.who===kw))),by=new Map(ms.map(m=>[m,[]]));
+  for(const t of T)for(const o of occs(t,A,B)){if(flexO(o)){for(let m=ymd(new Date(Math.max(o.a,A))).slice(0,7);+pd(m+'-01')<Math.min(o.b,B);m=addM(m,1))by.get(m)?.push(o)}else by.get(ymd(new Date(o.a)).slice(0,7))?.push(o)}
+  const row=o=>flexO(o)?0:Math.min(5,Math.floor((new Date(o.a).getDate()-1)/7)+1),cr=Math.min(5,Math.floor((new Date().getDate()-1)/7)+1);
+  set($('kg'),!all.length?'<p class="soft" style="grid-column:1/-1;padding:16px 4px">Noch keine Routine. Sobald eine Aufgabe regelmäßig wiederkommt, siehst du sie hier übers ganze Jahr.</p>':ms.map((m,i)=>{const l=by.get(m),d=pd(m+'-01');
+    return`<button class="mo" data-m="${m}" aria-pressed="${m===ks}" aria-label="${mName(m)}: ${new Set(l.map(o=>o.t.id)).size} Aufgaben"><strong>${d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')}${i===0||d.getMonth()===0?` <small>${d.getFullYear()}</small>`:''}</strong>${[0,1,2,3,4,5].map(w=>{const q=[...new Map(l.filter(o=>row(o)===w).map(o=>[o.t.id,o])).values()];return`<span class="wz${m===ymN()&&w===cr?' jetzt':''}${w?'':' flex'}">${q.slice(0,q.length>6?5:6).map(o=>`<i class="k${o.t.f}${o.ok?' ok':o.mi?' mi':''}"></i>`).join('')}${q.length>6?`<em>+${q.length-5}</em>`:''}</span>`}).join('')}</button>`}).join(''));
+  const l=by.get(ks)||[],gr=new Map(),put=(k,h,o)=>{(gr.get(k)||gr.set(k,{h,l:new Map()}).get(k)).l.set(o.t.id,o)};
+  for(const o of l){if(o.t.f==='d')put(1,'Jeden Tag',o);else if(o.t.f==='w')put(2,'Jede Woche',o);else if(flexO(o))put(3,'Im Lauf des Monats',o);else put(o.a,`${new Date(o.a).getMonth()===new Date(o.b-1).getMonth()?new Date(o.a).getDate()+'.':new Date(o.a).toLocaleDateString('de-DE',{day:'numeric',month:'long'})} bis ${new Date(o.b-1).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}`,o)}
+  $('kd').hidden=!all.length;set($('kd'),`<h2>${mName(ks)}</h2>${[...gr].sort((a,b)=>a[0]-b[0]).map(([k,g])=>`<p class="kh2">${g.h}</p>${[...g.l.values()].map(o=>`<button class="ki k${o.t.f}" data-t="${esc(o.t.id)}"><i class="sq"></i><span>${esc(o.t.x)}<small>${[RN[o.t.r],FQ[o.t.f],k>2&&o.ok?'erledigt':k>2&&o.mi?'ausgefallen':''].filter(Boolean).join(' · ')}</small></span>${av(o.t.w==='mix'?'ab':o.t.w)}</button>`).join('')}`).join('')||'<p class="soft" style="margin-top:8px">In diesem Monat steht nichts an.</p>'}`);
+}
+$('kg').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m){ks=m;draw();$('kd').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'})}};
+$('kf').onclick=e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(f){koff.has(f)?koff.delete(f):koff.add(f);draw()}};
+$('kd').onclick=e=>{const t=M.find(t=>t.id===e.target.closest('[data-t]')?.dataset.t);if(t)nav({v:'task',id:t.id,r:t.r,from:'heute'})};
+$('kr').onchange=e=>{kr=e.target.value;draw()};$('kw').onchange=e=>{kw=e.target.value;draw()};
+$('kp').onclick=()=>{ko-=12;ks='';draw()};$('kx').onclick=()=>{ko+=12;ks='';draw()};
+$('rk').onclick=()=>{kr=V.r;kw='';ko=0;ks='';hz='k';nav({v:'heute'})};
 // Shuffle: zufällige Aufgabe ziehen
 let sf={z:'0',p:'0',r:'',f:''},sid=null,seenS=new Set(),smore=false;
 try{sf={...sf,...JSON.parse(ls.get('shuffle')||'{}')}}catch{}
 // Was ich hier selbst tun kann: mein Teil oder Unverteiltes, sofern kein Einkauf fehlt
 const blocked=(t,l)=>B.some(b=>!b.done&&b.t===t.id&&(!b.s||b.s===(l.base||l.id)));
-const doable=t=>t.leaf.filter(l=>!l.done&&(l.who===me||l.who==='0')&&!blocked(t,l));
+const doable=t=>t.rest&&!t.pr[3]?[]:t.leaf.filter(l=>!l.done&&(l.who===me||l.who==='0')&&!blocked(t,l));
 const sMin=t=>doable(t).reduce((a,l)=>a+t.m*l.wt,0),sPts=t=>doable(t).reduce((a,l)=>a+worth(t,l),0);
 const pool=()=>M.filter(t=>!accepted(t,me)&&doable(t).length&&(!sf.r||t.r===sf.r)&&(!sf.f||(sf.f==='o')===(t.f==='o'))&&(sf.z==='0'||sMin(t)<=+sf.z+.01)&&(sf.p==='0'||t.pts===+sf.p));
 function pick(){let l=pool();if(!l.length)return sid=null;let q=l.filter(t=>!seenS.has(t.id));if(!q.length){seenS=new Set(sid&&l.length>1?[sid]:[]);q=l.filter(t=>!seenS.has(t.id));if(l.length>1)say('Einmal durch, jetzt geht es von vorn los.')}return sid=q[Math.floor(Math.random()*q.length)].id}
@@ -779,12 +849,12 @@ function often(ev){
 const pauseIn=(w,a,b)=>Object.values(st('names')['p'+w]||{}).some(x=>x?.v&&+pd(x.v)<b&&(!x.b||+pd(x.b)>=a));
 const restful=(t,p)=>{const l=[...new Set(t.leaf.map(l=>l.who))];return l.every(w=>w==='a'||w==='b'?pauseIn(w,...p):w==='ab'?pauseIn('a',...p)&&pauseIn('b',...p):false)};
 function periods(t){ // [{p:[von,bis], n: Anteil 0..1, run: läuft noch}]
-  const ev=EV.filter(e=>e.k===t.id),now=Date.now(),out=[];const f0=period(t.f,t.fc)[0];let p=period(t.f,Math.min(t.fc,ev.length?ev[ev.length-1].t:t.fc)),first=true;
+  const ev=EV.filter(e=>e.k===t.id),now=Date.now(),out=[];const f0=per4(t,t.fc,1)[0],s0=t.ab?slot(t.ab,t.wk)[0]:0;let p=per4(t,Math.min(t.fc,ev.length?ev[ev.length-1].t:t.fc),1),first=true;
   for(let i=0;i<1500&&p[0]<=now;i++){
-    const pe=ev.filter(e=>e.t>=p[0]&&e.t<p[1]),got=t.leaf.filter(l=>pe.some(e=>covers(e,l))).length,run=p[1]>now,n=t.fd>=p[0]&&t.fd<p[1]?1:Math.min(1,got/t.n);
+    const pe=ev.filter(e=>e.t>=p[0]&&e.t<p[1]),got=t.leaf.filter(l=>pe.some(e=>covers(e,l))).length,run=p[3]>now,n=t.fd>=p[0]&&t.fd<p[1]?1:Math.min(1,got/t.n);
     // der angebrochene erste Zeitraum zählt nur, wenn etwas geschafft wurde; Pausen und spätere Startdaten zählen nicht
-    if(n>0||(!run&&!first&&p[0]>f0&&!restful(t,p)&&!(t.date&&p[1]<=+pd(t.date))))out.push({p,n,run});
-    first=false;p=period(t.f,p[1]);
+    if(n>0||(!run&&!first&&p[0]>f0&&p[0]>=s0&&!restful(t,[p[0],p[2]])&&!(t.date&&p[1]<=+pd(t.date))))out.push({p:[p[0],p[2]],n,run});
+    first=false;p=per4(t,p[1],1);
   }
   return out;
 }
@@ -907,8 +977,8 @@ for(const i of['rl','hl','hp','zl','zd','zt2'])$(i).onclick=e=>{const b=e.target
 const MIN={5:5,10:15,20:30,40:60},mins=v=>Math.min(480,Math.max(1,Math.round(+v)||5)),nxO='<option value="">Bleibt erledigt</option>'+FO.slice(1).map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');let qzOwn=false;
 $('qz').oninput=()=>{qzOwn=$('qz').value!==''};$('qp').onchange=()=>{if(!qzOwn)$('qz').value=MIN[$('qp').value]};
 const qk={o:'0',r:'w'},ptO=(e,f,v)=>{const h=PT.map(([v,x])=>`<option value="${v}">${x}, ${num(plusO(v,f))} P.</option>`).join('');if(e._h!==h){e._h=h;const k=v??e.value;e.innerHTML=h;e.value=k||10}else if(v!=null)e.value=v};
-$('qk').onchange=e=>{qk[mode]=e.target.value};
-$('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();const ops=newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:mins($('qz').value||MIN[$('qp').value]),nx:mode==='o'?$('qn').value:'',p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]});qzOwn=false;$('qz').value=MIN[$('qp').value];save(ops)};
+$('qk').onchange=e=>{qk[mode]=e.target.value;draw()};$('qn').onchange=()=>draw();
+$('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();const ops=newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:mins($('qz').value||MIN[$('qp').value]),nx:mode==='o'?$('qn').value:'',wk:$('qwl').hidden?0:+$('qwk').value,p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]});qzOwn=false;$('qz').value=MIN[$('qp').value];save(ops)};
 $('sa').onsubmit=e=>{e.preventDefault();const x=$('sx').value.trim(),t=curT();if(!x||!t||!ready||ro)return;$('sx').value='';$('sx').focus();const w=$('sw').value;save([[uid(),{p:t.id,text:x,done:false,at:0,who:w===''?null:w,wb:me}]])};
 const curT=()=>every().find(t=>t.id===V.id);
 $('thp').onclick=()=>{const t=curT(),o=theirs(t),q=o.filter(l=>!l.done);if(q.length)helpDo(t,t.leaf.filter(l=>!l.done&&(l.shared||l.who===me||l.who==='0')));else uncheck(o.filter(l=>l.by===me).map(l=>({t,l})))};
@@ -998,34 +1068,37 @@ for(const w of['a','b'])$('pb'+w).onclick=()=>{
 // Bearbeiten
 function edit(t){
   const m=V.v==='heute'?'r':mode==='e'?'o':mode;
-  ed=t?{id:t.id,nx:t.nx,x:t.x,g:t.g,f:t.f,m:t.m,p:t.pts,r:t.r,who:t.w,subs:t.subs.map(s=>({id:s.id,x:s.x,who:s.who}))}:{id:null,nx:'',x:'',g:m==='o'?0:2,f:m==='o'?'o':'w',m:15,p:10,r:V.r||'ku',who:F||'0',subs:[]};
+  ed=t?{id:t.id,nx:t.nx,wk:t.wk,ab:MON[t.f]?ymd(new Date(t.leaf.every(l=>l.done)||t.rest?t.pr[1]:t.pr[0])).slice(0,7):'',x:t.x,g:t.g,f:t.f,m:t.m,p:t.pts,r:t.r,who:t.w,subs:t.subs.map(s=>({id:s.id,x:s.x,who:s.who}))}:{id:null,nx:'',wk:0,ab:'',x:'',g:m==='o'?0:2,f:m==='o'?'o':'w',m:15,p:10,r:V.r||'ku',who:F||'0',subs:[]};
   $('dh').textContent=t?'Aufgabe bearbeiten':'Neue Aufgabe';$('en').textContent='';
   $('eg2').innerHTML=G.map((g,i)=>`<option value="${i}">${g}</option>`).join('');$('er').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('efq').innerHTML=FO.map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');
   opts($('ew'),ed.who,ed.who==='mix'?'<option value="mix">Aufgeteilt</option>':'');
-  ptO($('ep'),ed.f,ed.p);$('ex').value=ed.x;$('eg2').value=ed.g;$('em').value=ed.m;$('er').value=ed.r;$('efq').value=ed.f;$('enx').innerHTML=nxO;$('enx').value=ed.nx;$('enl').hidden=ed.f!=='o';ed.own=!!t;$('edel').hidden=!t;
+  ptO($('ep'),ed.f,ed.p);$('ex').value=ed.x;$('eg2').value=ed.g;$('em').value=ed.m;$('er').value=ed.r;$('efq').value=ed.f;$('enx').innerHTML=nxO;$('enx').value=ed.nx;$('enl').hidden=ed.f!=='o';ed.own=!!t;ed.dn=!!t&&t.leaf.every(l=>l.done);$('ewk').innerHTML=wkO;$('ewk').value=ed.wk;abO($('eab'),ed.ab);ed.pc=!t;ed.abT=!!t&&!!ed.ab;edP();$('edel').hidden=!t;
   // Ist eine Aufgabe schon dran, geht Ändern nur über Schieben in der Aufgabe
   const du=t?.date&&t.date<=day(0);ed.date=t?.date||'';$('ed').value=ed.date;$('ed').min=day(0);$('ed').disabled=!!du;$('edi').textContent=du?'Heute dran. Verschieben kannst du sie in der Aufgabe.':'';rows();$('dlg').showModal();
 }
+function edP(){const f=ed.f==='o'?ed.nx:ed.f,m=!!MON[f],now=ed.f!=='o'||ed.dn;$('epl').hidden=!m;$('eabl').hidden=!now;if(m&&!ed.abT)$('eab').value=ed.ab=abDef(f,ed.wk,ed.dn);
+  $('epi').textContent=!m?'':now?slot(ed.ab,ed.wk)[1]<=Date.now()&&ed.pc?'Dieser Termin ist schon vorbei. Wähle einen späteren.':planTx(f,ed.wk,ed.ab):'Den Monat fürs nächste Mal wählst du, wenn du sie das erste Mal abhakst.'}
 function rows(){
   $('es').innerHTML=ed.subs.map((s,i)=>s.del?'':`<div class="sr" data-i="${i}"><input id="es${i}" maxlength="140" aria-label="Unterpunkt" value="${esc(s.x)}"><button type="button" class="who" aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button><button type="button" class="x" aria-label="Unterpunkt entfernen">×</button></div>`).join('');
 }
-$('ef').oninput=e=>{const i=e.target.closest('.sr')?.dataset.i;if(i!=null)ed.subs[i].x=e.target.value;else{ed.x=$('ex').value;ed.g=+$('eg2').value;ed.f=$('efq').value;ptO($('ep'),ed.f);ed.nx=$('enx').value;$('enl').hidden=ed.f!=='o';if(e.target.id==='em')ed.own=true;else if(e.target.id==='ep'&&!ed.own)$('em').value=MIN[$('ep').value];ed.m=$('em').value;ed.p=+$('ep').value;ed.date=$('ed').value;ed.r=$('er').value;if(e.target.id==='ew'){ed.who=$('ew').value;if(ed.who!=='mix'){ed.subs.forEach(s=>s.who=ed.who);rows()}}}};
+$('ef').oninput=e=>{const i=e.target.closest('.sr')?.dataset.i;if(i!=null)ed.subs[i].x=e.target.value;else{ed.x=$('ex').value;ed.g=+$('eg2').value;ed.f=$('efq').value;ptO($('ep'),ed.f);ed.nx=$('enx').value;{const i=e.target.id;ed.wk=+$('ewk').value;if(i==='eab'){ed.ab=$('eab').value;ed.abT=ed.pc=true}else if(i==='efq'||i==='enx'||i==='ewk'){ed.pc=true;if(!ed.abT||i!=='ewk'||slot(ed.ab,ed.wk)[1]<=Date.now())ed.abT=false}edP()}$('enl').hidden=ed.f!=='o';if(e.target.id==='em')ed.own=true;else if(e.target.id==='ep'&&!ed.own)$('em').value=MIN[$('ep').value];ed.m=$('em').value;ed.p=+$('ep').value;ed.date=$('ed').value;ed.r=$('er').value;if(e.target.id==='ew'){ed.who=$('ew').value;if(ed.who!=='mix'){ed.subs.forEach(s=>s.who=ed.who);rows()}}}};
 $('ef').onkeydown=e=>{if(e.key==='Enter'&&e.target.closest('.sr')){e.preventDefault();$('eadd').click()}};
 $('es').onclick=e=>{const b=e.target.closest('button'),i=b?.closest('.sr').dataset.i;if(!b)return;if(b.matches('.x'))ed.subs[i].del=true;else ed.subs[i].who=nextW(ed.subs[i].who);rows()};
 const addSub=x=>ed.subs.push({id:null,x,who:ed.who==='mix'?'0':ed.who});
 $('eadd').onclick=()=>{addSub('');rows();$('es'+(ed.subs.length-1)).focus()};
 $('ecan').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{ed=null};
 $('edel').onclick=()=>{const id=ed.id;$('dlg').close();if(V.v==='task')goBack();save([[id,{hidden:true}]]);offer('Aufgabe gelöscht',[[id,{hidden:false}]])};
-const newOps=(o,id=uid())=>[[id,{text:o.x,g:o.g,f:o.f,m:o.m,...(o.f==='o'&&o.nx?{nx:o.nx}:{}),pts:o.p??10,room:o.r,done:false,at:0,c:Date.now(),who:o.who==='0'?null:o.who,wb:me,...(o.date?{date:o.date,sh:0,pb:me}:{})}],...o.subs.map((s,k)=>[uid()+String(k).padStart(3,'0'),{p:id,text:s.x,done:false,at:0,who:s.who??null,wb:me}])];
+const newOps=(o,id=uid())=>[[id,{text:o.x,g:o.g,f:o.f,m:o.m,...(o.f==='o'&&o.nx?{nx:o.nx,wk:o.wk||0}:MON[o.f]?{wk:o.wk||0,ab:o.ab||abDef(o.f,o.wk||0)}:{}),pts:o.p??10,room:o.r,done:false,at:0,c:Date.now(),who:o.who==='0'?null:o.who,wb:me,...(o.date?{date:o.date,sh:0,pb:me}:{})}],...o.subs.map((s,k)=>[uid()+String(k).padStart(3,'0'),{p:id,text:s.x,done:false,at:0,who:s.who??null,wb:me}])];
 $('ef').onsubmit=e=>{
   e.preventDefault();const x=ed.x.trim();if(!x)return;
   const old=M.find(t=>t.id===ed.id),tw=ed.who==='mix'?old?.who??'0':ed.who,bad=old?.leaf.some(l=>locked(l)&&(ed.subs.find(q=>q.id===l.id)?.who??tw)!==me);if(bad){$('en').textContent=`${names()[other(me)]} hat dir davon etwas zugeteilt. Abgeben geht nur mit einem Veto über den Kreis in der Aufgabe.`;return}
   const m=mins(ed.m),id=ed.id||uid();let out=[];
-  const own=w=>w===tw?null:w;
+  const own=w=>w===tw?null:w,rf=ed.f==='o'?ed.nx:ed.f,pn=ed.f!=='o'||ed.dn;
+  if(MON[rf]&&pn&&ed.pc&&slot(ed.ab,ed.wk)[1]<=Date.now()){$('en').textContent='Dieser Termin ist schon vorbei. Wähle einen späteren Monat.';return}
   if(ed.date&&ed.date<day(0)){$('en').textContent='Die Fälligkeit liegt in der Vergangenheit.';return}
-  if(!old)out=newOps({x,date:ed.date||null,g:ed.g,f:ed.f,nx:ed.nx,m,p:ed.p,r:ed.r,who:tw,subs:ed.subs.filter(s=>!s.del&&s.x.trim()).map(s=>({x:s.x.trim(),who:own(s.who)}))},id);
+  if(!old)out=newOps({x,date:ed.date||null,g:ed.g,f:ed.f,nx:ed.nx,wk:ed.wk,ab:ed.ab,m,p:ed.p,r:ed.r,who:tw,subs:ed.subs.filter(s=>!s.del&&s.x.trim()).map(s=>({x:s.x.trim(),who:own(s.who)}))},id);
   else{
-    const v={};if(x!==old.x)v.text=x;if(ed.g!==old.g)v.g=ed.g;if(ed.f!==old.f){v.f=ed.f;v.fc=Date.now();v.nx=null;v.fd=0}if(ed.f==='o'&&(ed.nx!==old.nx||ed.f!==old.f)){v.nx=ed.nx||null;v.fd=ed.nx&&old.f==='o'&&old.leaf.every(l=>l.done)?Math.max(...old.leaf.map(l=>l.at)):0}if(m!==old.m)v.m=m;if(ed.p!==old.pts)v.pts=ed.p;if((ed.date||null)!==old.date&&!(old.date&&old.date<=day(0)))Object.assign(v,{date:ed.date||null,sh:0,pb:me});if(ed.r!==old.r)v.room=ed.r;if(tw!==old.who){v.who=tw==='0'?null:tw;v.wb=me}
+    const v={};if(x!==old.x)v.text=x;if(ed.g!==old.g)v.g=ed.g;if(ed.f!==old.f){v.f=ed.f;v.fc=Date.now();v.nx=null;v.fd=0}if(ed.f==='o'&&(ed.nx!==old.nx||ed.f!==old.f)){v.nx=ed.nx||null;v.fd=ed.nx&&old.f==='o'&&old.leaf.every(l=>l.done)?Math.max(...old.leaf.map(l=>l.at)):0}if(ed.pc){v.wk=MON[rf]?ed.wk:0;v.ab=MON[rf]&&pn?ed.ab:null}if(m!==old.m)v.m=m;if(ed.p!==old.pts)v.pts=ed.p;if((ed.date||null)!==old.date&&!(old.date&&old.date<=day(0)))Object.assign(v,{date:ed.date||null,sh:0,pb:me});if(ed.r!==old.r)v.room=ed.r;if(tw!==old.who){v.who=tw==='0'?null:tw;v.wb=me}
     if(Object.keys(v).length)out.push([id,v]);
     ed.subs.forEach((s,k)=>{const o=old.subs.find(q=>q.id===s.id),sx=s.x.trim(),w=own(s.who);
       if(!s.id){if(sx&&!s.del)out.push([uid()+String(k).padStart(3,'0'),{p:id,text:sx,done:false,at:0,who:w,wb:me}])}
