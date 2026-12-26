@@ -53,18 +53,20 @@ section.v.t{animation:tiefer .22s ease-out}section.v.z{animation:zurueck .22s ea
 <style>
 /* Startseite: das Haus füllt genau einen Bildschirm */
 body[data-v=haus] #top{display:none}
-#v-haus{display:flex;flex-direction:column;height:calc(100svh - var(--st) - var(--tab) - var(--sb) - 12px);min-height:560px;padding-top:var(--st)}
+#v-haus{display:flex;flex-direction:column;height:calc(100svh - var(--tab) - var(--sb) - 12px);min-height:560px;padding-top:var(--st)}
 body[data-v=haus] main{padding-bottom:calc(var(--tab) + var(--sb) + 12px)}
 #v-haus h1{margin:10px 0 0;text-align:center}
 .roof{background:var(--wall);color:#fff;clip-path:var(--roof);height:16%;min-height:88px;display:grid;align-content:end;justify-items:center;padding-bottom:4px;font-size:14px;line-height:1.2}
 .roof b{font:700 40px/1 var(--head)}
 .walls{background:var(--wall);margin:0 3%;padding:6px;display:grid;gap:6px;flex:1;grid-template-rows:auto 2fr auto 2fr}[data-style=modern] .walls{margin:0}
 .floor{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}.eg,.out{grid-template-columns:repeat(3,minmax(0,1fr))}
+.og{grid-template-columns:repeat(6,minmax(0,1fr))}.og>*{grid-column:span 2}.og>:nth-child(-n+2){grid-column:span 3}
 .room{position:relative;overflow:hidden;background:var(--up);color:var(--rk);border-radius:var(--rr);display:grid;align-content:center;justify-items:center;gap:3px;padding:4px 2px;font-size:14px;line-height:1.2;text-align:center;min-height:58px;width:100%}
 .room>i{position:absolute;inset:auto 0 0;height:0;background:var(--fill);transition:height .6s}.room>*:not(i){position:relative}
 .room strong{font-weight:600}.room span{display:flex;gap:6px;align-items:center}
 .room svg{width:34px;height:27px;fill:none;stroke:var(--rk);stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
 .room b{font:700 17px/1 var(--head)}[data-style=elegant] .room b{font-size:21px}
+@media(max-width:350px){.room{font-size:12.5px}}
 .room:active{filter:brightness(.92)}
 .eg .room{background:var(--down)}.out .room{background:var(--outb)}
 .thin{min-height:34px!important;display:flex!important;justify-content:space-between;align-items:center;padding:2px 14px!important;border-radius:4px}[data-style=elegant] .thin{border-radius:20px}
@@ -98,14 +100,15 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .next{background:var(--fill);color:var(--rk)}.next p{margin:6px 0 12px;font-size:18px}.next .btn{background:var(--rk);color:#fff}.next .alt{border-color:var(--rk)}.next .alt[aria-pressed=true]{background:var(--rk);color:#fff}
 #ring{width:112px;height:112px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 88%,#0000 89%),conic-gradient(var(--act) calc(var(--v)*1%),var(--line) 0);font:700 32px/1 var(--head)}
 #big{margin-bottom:8px}[data-style=elegant] #big,[data-style=modern] #ring{display:none}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0;padding:12px}.qa>input:first-child{grid-column:1/-1}.qa.qs>input:first-child{grid-column:auto}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.four button{display:grid;justify-items:center;gap:4px;padding:10px 2px;border:1.5px solid var(--line);border-radius:var(--r);font-size:13px;line-height:1.15;align-content:start}.four [aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 </style>
 <section class="v" id="v-room" hidden><h1 id="rn"></h1>
 <div class="seg" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button></div>
-<div class="chips" id="rf"></div><div id="rl"></div><button class="alt wide" id="more">Ganzen Raum zuteilen</button></section>
+<div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><select id="qk" aria-label="Kategorie oder Häufigkeit"></select><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="more">Ganzen Raum zuteilen</button></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div style="margin:16px 0"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
-<div class="list" id="tl"></div><button class="btn wide" id="tall"></button>
+<div class="list" id="tl"></div><form class="card qa qs" id="sa"><input id="sx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neuer Unterpunkt" placeholder="Neuer Unterpunkt"><button class="btn" id="sb">Hinzufügen</button></form><button class="btn wide" id="tall"></button>
 <div class="card" style="margin-top:16px"><h2>Zugeteilt an</h2><div class="four" id="tw"></div></div>
 <div class="card"><h2>Bisher gemacht</h2><div id="th" style="margin-top:8px"></div></div></section>
 <section class="v" id="v-heute" hidden><h1>Heute</h1>
@@ -191,243 +194,22 @@ dialog::backdrop{background:#10061099}
 </script>
 <script>
 {
-// Aufgaben: [feste ID, Kategorie, Minuten, Text, Unterpunkte, Häufigkeit]. Unterpunkt-ID = Aufgaben-ID + _ + Position.
-// IDs und Reihenfolge der Unterpunkte nie ändern, daran hängt der gespeicherte Stand.
+// Räume: IDs nie ändern, daran hängen die gespeicherten Aufgaben.
 const R=[
-{id:"gb",n:"Gäste-Bad",f:"eg",d:"<path d=\"M18 4v18h22c0 9-6 12-12 12v6H18V22M12 4h12v12H12z\"/>",t:[
-["gb1",0,5,"Startklar machen",["Vorher-Foto machen","Mülleimer leeren"]],
-["gb2",0,5,"Leere und alte Produkte wegwerfen",["am Waschbecken","im Schrank","auf der Fensterbank"]],
-["gb3",0,5,"Alles herausnehmen, was nicht ins Gäste-Bad gehört",[]],
-["gb4",1,5,"Vorräte griffbereit einräumen",["Toilettenpapier","Seife"]],
-["gb5",1,5,"Gästehandtücher an einen festen Platz legen",[]],
-["gb6",2,10,"Waschplatz putzen",["Spiegel","Waschbecken","Wasserhahn","Ablage"]],
-["gb7",2,10,"Toilette putzen",["Becken innen","Sitz und Deckel","außen und Spültaste"]],
-["gb8",2,10,"Boden reinigen",["saugen","wischen"]],
-["gb10",2,5,"Griffe und Schalter abwischen",["Türgriff","Lichtschalter"]],
-["gb9",2,5,"Nachher-Foto machen",[]],
-["rgb1",2,10,"Gäste-Bad putzen",["Toilette","Waschbecken","Spiegel","Boden"],"w"],
-["rgb2",2,5,"Auffüllen und wechseln",["Handtuch","Seife","Toilettenpapier"],"w"],
-["rgb3",2,10,"Gründlich reinigen",["Fliesen","Abfluss","Fensterbank","Türgriff und Schalter"],"m"]]},
-{id:"ab",n:"Abstellraum",f:"eg",d:"<path d=\"M8 4v36M48 4v36M8 16h40M8 30h40M14 8h10v8M32 6h10v10M14 22h14v8M34 20h8v10\"/>",t:[
-["ab1",0,5,"Startklar machen",["Vorher-Foto machen","offensichtlichen Müll wegwerfen"]],
-["ab2",0,10,"Verpackungen entsorgen",["leere Kartons","Tüten und Folien"]],
-["ab3",0,15,"Oberstes Regalbrett ausmisten",["leer räumen","aussortieren"]],
-["ab4",0,15,"Mittlere Regalbretter ausmisten",["leer räumen","aussortieren"]],
-["ab5",0,15,"Unterstes Regalbrett ausmisten",["leer räumen","aussortieren"]],
-["ab6",0,15,"Boden freiräumen",["linke Seite","rechte Seite","hinter der Tür"]],
-["ab7",0,10,"Kaputtes und Doppeltes aussortieren",["Werkzeug","Batterien und Lampen","Elektrogeräte","Haushaltsgeräte"]],
-["ab8",0,10,"Kiste für Sachen bereitstellen, über die der andere entscheidet",[]],
-["ab14",0,15,"Aussortiertes wegbringen",["Müll in die Tonne","Spenden ins Auto"]],
-["ab9",1,10,"Gleiches zu Gleichem gruppieren",["Vorräte","Werkzeug","Putzgeräte","Saisonsachen"]],
-["ab10",1,15,"Nach Häufigkeit einräumen",["Häufiges auf Griffhöhe","Schweres nach unten","Seltenes nach oben"]],
-["ab11",1,10,"Kisten beschriften",[]],
-["ab12",2,10,"Regalbretter auswischen",["oben","Mitte","unten"]],
-["ab13",2,10,"Boden reinigen",["saugen","wischen"]],
-["ab15",2,5,"Nachher-Foto machen",[]],
-["rab1",2,10,"Abstellraum aufräumen",["Herumstehendes einsortieren","Boden saugen"],"m"],
-["rab2",2,15,"Vorräte und Regale prüfen",["Vorräte auffüllen","Staub wischen auf den Regalen"],"q"]]},
-{id:"wr",n:"Waschraum",f:"eg",d:"<path d=\"M12 3h32v38H12zM12 12h32M18 8h4\"/><circle cx=\"28\" cy=\"26\" r=\"9\"/>",t:[
-["wr1",0,5,"Startklar machen",["Vorher-Foto machen","leere Flaschen und Müll wegwerfen"]],
-["wr2",0,10,"Mittel durchsehen",["Waschmittel","Putzmittel","Fleckenmittel"]],
-["wr3",0,5,"Einzelne Socken klären",["zusammensuchen","alte aussortieren"]],
-["wr4",0,10,"Alte Lappen und Putztücher aussortieren",[]],
-["wr5",1,10,"Mittel getrennt einräumen",["Waschmittel","Putzmittel"]],
-["wr6",1,5,"Wäschekörbe festlegen",["helle Wäsche","dunkle Wäsche","Handtücher und Bettwäsche"]],
-["wr7",1,5,"Festen Platz für saubere Wäsche bestimmen",[]],
-["wr8",2,15,"Waschmaschine reinigen",["Waschmittelfach","Türdichtung","Flusensieb","außen abwischen"]],
-["wr9",2,5,"Trockner reinigen, falls vorhanden",["Flusensieb","außen abwischen"]],
-["wr10",2,5,"Staub und Schmutz abwischen",["Arbeitsfläche","Regale","Waschbecken"]],
-["wr11",2,10,"Boden reinigen",["saugen","wischen","Nachher-Foto machen"]],
-["rwr1",2,10,"Wäsche waschen",["helle Wäsche","dunkle Wäsche","Handtücher"],"w"],
-["rwr2",2,15,"Wäsche versorgen",["aufhängen oder trocknen","zusammenlegen","wegräumen"],"w"],
-["rwr3",2,15,"Waschmaschine pflegen",["Waschmittelfach","Türdichtung","Reinigungsprogramm"],"m"],
-["rwr4",2,10,"Filter reinigen",["Flusensieb Waschmaschine","Flusensieb Trockner, falls vorhanden"],"q"]]},
-{id:"ku",n:"Küche",f:"eg",d:"<path d=\"M10 20h36v14a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM4 24h6M46 24h6M8 20h40M28 20v-5M20 9q-3-3 0-6M36 9q-3-3 0-6\"/>",t:[
-["ku1",0,5,"Startklar machen",["Vorher-Foto machen","Müll rausbringen"]],
-["ku2",0,10,"Arbeitsfläche leer räumen",["neben der Spüle","neben dem Herd","restliche Fläche"]],
-["ku3",0,10,"Besteckschublade ausmisten",["Besteck","Kochbesteck"]],
-["ku4",0,10,"Krimskrams-Schublade ausmisten",[]],
-["ku5",0,10,"Trinkgefäße aussortieren",["Tassen","Gläser","Trinkflaschen"]],
-["ku6",0,10,"Geschirr aussortieren",["Teller","Schüsseln"]],
-["ku7",0,15,"Kochgeschirr aussortieren",["Töpfe","Pfannen","Backformen"]],
-["ku8",0,10,"Vorratsdosen ausmisten",["Dosen und Deckel zusammenfinden","Einzelteile weg"]],
-["ku9",0,15,"Vorräte auf Haltbarkeit prüfen",["Nudeln, Reis und Mehl","Konserven","Backzutaten","Snacks","Tee und Kaffee"]],
-["ku10",0,10,"Gewürze durchsehen",[]],
-["ku11",0,10,"Kühlschrank ausmisten",["Türfächer","obere Fächer","untere Fächer","Gemüsefach"]],
-["ku12",0,10,"Gefrierfach durchsehen",[]],
-["ku13",0,10,"Schrank unter der Spüle ausmisten",[]],
-["ku14",1,10,"Tägliches Geschirr nah an Spülmaschine oder Spüle räumen",[]],
-["ku15",1,10,"Kochsachen nah an den Herd räumen",["Töpfe und Pfannen","Kochbesteck","Öl und Gewürze"]],
-["ku16",1,10,"Vorräte nach Gruppen sortieren",[]],
-["ku17",1,5,"Nur tägliche Geräte auf der Arbeitsfläche lassen",[]],
-["ku18",2,15,"Kühlschrank auswischen",["Türfächer","Glasböden","Gemüsefach","Dichtung"]],
-["ku19",2,15,"Kochbereich reinigen",["Herdplatte","Backofen","Dunstabzug","Wand dahinter"]],
-["ku20",2,5,"Spüle reinigen",["Becken","Wasserhahn","Abfluss"]],
-["ku21",2,15,"Fronten und Oberflächen abwischen",["Oberschränke","Unterschränke","Griffe","Arbeitsfläche","Tisch"]],
-["ku23",2,10,"Kleingeräte reinigen",["Kaffeemaschine","Wasserkocher","Toaster","Mikrowelle"]],
-["ku22",2,10,"Boden reinigen",["saugen","wischen","Nachher-Foto machen"]],
-["rku1",2,10,"Küche abends klar machen",["Spülmaschine einräumen","Arbeitsfläche abwischen","Herd abwischen","Spüle leeren"],"d"],
-["rku2",2,5,"Spülmaschine ausräumen",[],"d"],
-["rku3",2,5,"Müll prüfen und rausbringen",["Restmüll","Biomüll"],"d"],
-["rku4",2,15,"Küche putzen",["Spüle und Wasserhahn","Fronten und Griffe","Esstisch","Boden saugen und wischen"],"w"],
-["rku5",2,5,"Kühlschrank prüfen",["Abgelaufenes entsorgen","Reste einplanen"],"w"],
-["rku6",2,5,"Papier, Glas und Verpackungen wegbringen",["Altpapier","Glas","Verpackungen"],"w"],
-["rku7",2,20,"Küchengeräte reinigen",["Kühlschrank auswischen","Mikrowelle","Kaffeemaschine entkalken","Wasserkocher entkalken","Spülmaschinensieb"],"m"],
-["rku8",2,30,"Backofen und Dunstabzug reinigen",["Backofen","Bleche und Roste","Fettfilter"],"q"],
-["rku9",2,30,"Gefrierfach und Vorräte durchgehen",["Gefrierfach abtauen","Vorräte auf Haltbarkeit prüfen"],"h"]]},
-{id:"fl",n:"Flur",f:"eg",d:"<path d=\"M14 41V3h28v38M8 41h40\"/><circle cx=\"36\" cy=\"23\" r=\"1.5\"/>",t:[
-["fl1",0,5,"Startklar machen",["Vorher-Foto machen","Müll und Altpapier wegwerfen"]],
-["fl2",0,10,"Schuhe aussortieren",["deine Schuhe","Schuhe deines Partners","Gemeinsames wie Gummistiefel"]],
-["fl3",0,10,"Jacken aussortieren",["Winterjacken","Übergangsjacken","Regenjacken"]],
-["fl4",0,10,"Kleinteile durchsehen",["Mützen","Schals und Handschuhe","Taschen","Schirme"]],
-["fl5",0,10,"Herumliegende Post sortieren",["wegwerfen","abheften","noch zu erledigen"]],
-["fl6",1,5,"Festen Platz für Schlüssel einrichten",[]],
-["fl7",1,5,"Eine Ablage für neue Post einrichten",[]],
-["fl8",1,10,"Nur Sachen der Saison im Flur lassen",["Jacken","Schuhe"]],
-["fl9",2,10,"Staub wischen",["auf der Garderobe","auf dem Schuhschrank","auf Bilderrahmen","auf den Fußleisten"]],
-["fl11",2,5,"Glatte Flächen putzen",["Spiegel","Haustür innen","Lichtschalter und Griffe"]],
-["fl10",2,10,"Boden reinigen",["Fußmatte ausklopfen","saugen","wischen","Nachher-Foto machen"]],
-["rfl1",2,5,"Flur frei räumen",["Schuhe einräumen","Jacken aufhängen","Post ablegen"],"d"],
-["rfl2",2,10,"Flur putzen",["Boden saugen und wischen","Fußmatte ausklopfen","Spiegel"],"w"],
-["rfl3",2,10,"Post und Papierkram erledigen",[],"w"],
-["rfl4",2,10,"Staub wischen",["auf der Garderobe","auf dem Schuhschrank","auf Bilderrahmen","auf den Fußleisten"],"m"],
-["rfl5",2,20,"Jacken und Schuhe der Saison tauschen",["Jacken","Schuhe"],"h"]]},
-{id:"tr",n:"Treppe",f:"tr",d:"<path d=\"M4 40h12V30h12V20h12V10h12\"/>",t:[
-["tr1",0,5,"Alle Stufen frei räumen",["untere Hälfte","obere Hälfte"]],
-["tr2",0,10,"Gesammeltes in die richtigen Räume bringen",[]],
-["tr3",1,5,"Korb für „muss nach oben“ neben die Treppe stellen",[]],
-["tr4",2,10,"Stufen reinigen",["saugen","Kanten und Ecken","wischen"]],
-["tr5",2,5,"Geländer abwischen",["Handlauf","Streben"]],
-["rtr1",2,5,"Treppenkorb mit nach oben nehmen",[],"d"],
-["rtr2",2,10,"Treppe reinigen",["saugen","Geländer abwischen"],"w"]]},
-{id:"wz",n:"Wohnzimmer",f:"eg",d:"<path d=\"M10 22v-8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v8M4 24a4 4 0 0 1 8 0v4h32v-4a4 4 0 0 1 8 0v12H4zM10 36v4M46 36v4\"/>",t:[
-["wz1",0,5,"Startklar machen",["Vorher-Foto machen","Müll wegwerfen","Geschirr in die Küche"]],
-["wz2",0,5,"Couchtisch leer räumen",[]],
-["wz3",0,10,"Papier aussortieren",["Zeitschriften","Post","Anleitungen"]],
-["wz4",0,15,"Bücher durchsehen",["obere Fächer","untere Fächer"]],
-["wz5",0,10,"Filme und Spiele durchsehen",["Filme","Konsolenspiele","Brettspiele"]],
-["wz6",0,10,"Schubladen ausmisten",["erste Schublade","übrige Schubladen"]],
-["wz7",0,10,"Schrankfächer ausmisten",["obere Fächer","untere Fächer"]],
-["wz8",0,10,"Deko auf Lieblingsstücke reduzieren",["Regale","Fensterbank","Tische","Kerzen"]],
-["wz9",1,10,"Kabel ordnen",["am Fernseher","Ladekabel","Mehrfachstecker"]],
-["wz10",1,5,"Feste Plätze festlegen",["Fernbedienungen","Ladegeräte"]],
-["wz11",1,5,"Textilien ordnen",["Decken","Kissen"]],
-["wz12",2,20,"Staub wischen",["auf den Regalen","auf dem Klavier","auf den Schränken","auf dem TV-Möbel und Fernseher","auf den Tischen","auf der Fensterbank","auf Bilderrahmen","auf Lampen","auf Heizkörpern","auf den Fußleisten"]],
-["wz13",2,10,"Sofa absaugen",["Sitzflächen","unter den Kissen","unter dem Sofa"]],
-["wz15",2,15,"Fenster putzen",["Scheiben","Rahmen"]],
-["wz14",2,15,"Boden reinigen",["saugen","unter den Möbeln","wischen","Teppich","Nachher-Foto machen"]],
-["rwz1",2,5,"Wohnzimmer aufräumen",["Geschirr wegbringen","Decken und Kissen ordnen","Tische frei räumen"],"d"],
-["rwz2",2,15,"Staub wischen",["auf den Regalen","auf dem Klavier","auf den Schränken","auf dem TV-Möbel","auf den Tischen","auf der Fensterbank"],"w"],
-["rwz3",2,15,"Boden reinigen",["saugen","unter den Möbeln","wischen"],"w"],
-["rwz4",2,5,"Zimmerpflanzen gießen",[],"w"],
-["rwz5",2,15,"Polster und schwer Erreichbares",["Sofa absaugen","Lampen","Bilderrahmen","Heizkörper","Fußleisten"],"m"],
-["rwz6",2,30,"Fenster putzen",["Scheiben","Rahmen","Fensterbank"],"q"],
-["rwz7",2,20,"Vorhänge und Kissenbezüge waschen",["Vorhänge","Kissenbezüge","Decken"],"h"]]},
-{id:"an",n:"Ankleidezimmer",f:"og",d:"<path d=\"M28 14v-3a4 4 0 1 0-4-4M28 14 6 30q-2 4 2 4h40q4 0 2-4z\"/>",t:[
-["an1",0,5,"Startklar machen",["Vorher-Foto machen","Tüte „weg“ bereitstellen","Tüte „spenden“ bereitstellen"]],
-["an2",0,10,"Oberteile aussortieren",["T-Shirts","Tops","Langarmshirts"]],
-["an3",0,10,"Warmes aussortieren",["Pullover","Strickjacken","Hoodies"]],
-["an4",0,15,"Hosen und Röcke aussortieren",["Jeans","Stoffhosen","kurze Hosen","Röcke"]],
-["an5",0,10,"Schickes aussortieren",["Kleider","Blusen und Hemden","festliche Kleidung"]],
-["an6",0,10,"Wäsche aussortieren",["Unterwäsche","Socken","Strumpfhosen"]],
-["an7",0,5,"Schlafsachen aussortieren",[]],
-["an8",0,10,"Sport- und Badesachen aussortieren",["Sportkleidung","Badesachen"]],
-["an9",0,10,"Schuhe und Taschen aussortieren",["Schuhe","Handtaschen","Rucksäcke und Koffer"]],
-["an10",0,10,"Accessoires durchsehen",["Schmuck","Gürtel","Tücher"]],
-["an11",1,15,"Kleidung nach Art einräumen",["hängende Kleidung","gefaltete Kleidung","Schubladen"]],
-["an12",1,10,"Kleidung anderer Saison wegräumen",["auswählen","in Boxen packen","Boxen beschriften"]],
-["an13",1,5,"Platz für einmal Getragenes festlegen",[]],
-["an14",1,15,"Spendentüten ins Auto bringen",[]],
-["an15",2,15,"Staub wischen",["in den Schränken","auf den Schränken","auf Regalen","auf Kleiderstangen"]],
-["an17",2,5,"Spiegel putzen",[]],
-["an16",2,10,"Boden reinigen",["saugen","wischen","Nachher-Foto machen"]],
-["ran1",2,5,"Getragene Kleidung wegräumen",["Sauberes aufhängen","Schmutziges in die Wäsche"],"d"],
-["ran2",2,10,"Boden saugen",[],"w"],
-["ran3",2,10,"Staub wischen und Spiegel putzen",["auf den Schränken","auf Regalen","Spiegel"],"m"],
-["ran4",2,60,"Kleidung ausmisten und Saison tauschen",["deine Kleidung","Kleidung deines Partners","Spenden wegbringen"],"h"]]},
-{id:"ba",n:"Badezimmer",f:"og",d:"<path d=\"M4 22h48v4a12 12 0 0 1-12 12H16A12 12 0 0 1 4 26zM14 38v3M42 38v3M10 22V8a5 5 0 0 1 10 0\"/>",t:[
-["ba1",0,5,"Startklar machen",["Vorher-Foto machen","Müll und leere Flaschen wegwerfen"]],
-["ba2",0,15,"Kosmetik und Pflege aussortieren",["Make-up","Haarpflege","Hautpflege","Sonnencreme","Nagellack"]],
-["ba3",0,10,"Medikamente auf Haltbarkeit prüfen",[]],
-["ba4",0,5,"Kleines durchsehen",["Proben","Reisegrößen","Haargummis und Bürsten"]],
-["ba5",0,10,"Handtücher aussortieren",["große Handtücher","kleine Handtücher","Waschlappen"]],
-["ba6",1,10,"Schrank nach Gruppen einräumen",["Tägliches","Pflege","Vorräte"]],
-["ba7",1,5,"Nur Tägliches am Waschbecken lassen",[]],
-["ba8",2,10,"Waschplatz putzen",["Spiegel","Waschbecken","Wasserhahn","Ablagen"]],
-["ba9",2,20,"Dusche und Wanne putzen",["Wände","Glas oder Vorhang","Armatur","Abfluss","Wanne"]],
-["ba10",2,10,"Toilette putzen",["Becken innen","Sitz und Deckel","außen und Spültaste"]],
-["ba12",2,10,"Staub und Schmutz abwischen",["auf den Schränken","Heizkörper","Fensterbank","Griffe und Schalter"]],
-["ba11",2,10,"Boden reinigen",["saugen","wischen","Badematten waschen","Nachher-Foto machen"]],
-["rba1",2,5,"Waschbecken und Dusche abziehen",["Waschbecken","Dusche"],"d"],
-["rba2",2,20,"Bad putzen",["Toilette","Waschbecken","Dusche","Wanne","Spiegel","Boden"],"w"],
-["rba3",2,5,"Handtücher wechseln",[],"w"],
-["rba4",2,15,"Gründlich reinigen",["Fugen","Abflüsse","Armaturen entkalken","Badematten waschen","Mülleimer auswischen"],"m"],
-["rba5",2,15,"Medikamente und Kosmetik prüfen",["Medikamente","Sonnencreme","Kosmetik"],"h"]]},
-{id:"sz",n:"Schlafzimmer",f:"og",d:"<path d=\"M5 8v32M5 34h46M51 40V28a5 5 0 0 0-5-5H5M10 23v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4\"/>",t:[
-["sz1",0,5,"Startklar machen",["Vorher-Foto machen","Müll wegwerfen","Geschirr in die Küche"]],
-["sz2",0,5,"Herumliegende Kleidung wegräumen",["Sauberes in den Schrank","Schmutziges in die Wäsche"]],
-["sz3",0,10,"Nachttische ausmisten",["deine Seite","Seite deines Partners"]],
-["sz4",0,10,"Unter dem Bett freiräumen",[]],
-["sz5",0,10,"Bettwäsche aussortieren",["Bezüge","Laken","alte Kissen und Decken"]],
-["sz6",1,5,"Nur das Nötigste auf den Nachttischen lassen",["deine Seite","Seite deines Partners"]],
-["sz7",2,10,"Bett frisch machen",["abziehen","Matratze absaugen","neu beziehen"]],
-["sz8",2,15,"Staub wischen",["auf den Nachttischen","auf dem Kopfteil","auf Schränken und Kommode","auf Lampen","auf der Fensterbank","auf Heizkörpern","auf den Fußleisten"]],
-["sz10",2,10,"Fenster putzen",["Scheiben","Rahmen"]],
-["sz9",2,10,"Boden reinigen",["saugen","unter dem Bett","wischen","Nachher-Foto machen"]],
-["rsz1",2,5,"Bett machen und lüften",["Bett machen","lüften"],"d"],
-["rsz2",2,15,"Bettwäsche wechseln",["abziehen","waschen","neu beziehen"],"w2"],
-["rsz3",2,10,"Boden saugen",["sichtbare Fläche","unter dem Bett"],"w"],
-["rsz4",2,10,"Staub wischen",["auf den Nachttischen","auf dem Kopfteil","auf der Kommode","auf Lampen","auf der Fensterbank"],"w2"],
-["rsz5",2,20,"Matratze pflegen",["absaugen","drehen oder wenden","Matratzenschoner waschen"],"q"],
-["rsz6",2,20,"Kissen und Bettdecken waschen",["Kissen","Decken"],"h"]]},
-{id:"ga",n:"Garage",f:"out",d:"<path d=\"M4 18 28 5l24 13v23H4zM12 41V23h32v18M12 29h32M12 35h32\"/>",t:[
-["ga1",0,10,"Startklar machen",["Vorher-Foto machen","Müll wegwerfen","leere Kartons zerkleinern"]],
-["ga2",0,20,"Boden freiräumen",["linke Seite","rechte Seite","hintere Wand"]],
-["ga3",0,20,"Regale ausmisten",["oben","Mitte","unten"]],
-["ga4",0,15,"Werkzeug durchsehen",["Handwerkzeug","Elektrowerkzeug","Schrauben und Kleinteile"]],
-["ga5",0,15,"Alte Reste aussortieren",["Farben und Lacke","Autopflege","sonstige Chemikalien"]],
-["ga6",0,10,"Fahrräder und Sportsachen durchsehen",["Fahrräder","Helme und Zubehör","Sportgeräte"]],
-["ga7",0,30,"Aussortiertes wegbringen",["Sperrmüll oder Wertstoffhof","Schadstoffe zur Sammelstelle","Spenden oder Verkauf"]],
-["ga8",1,15,"Zonen einrichten",["Werkzeug","Garten","Auto","Fahrräder und Sport"]],
-["ga9",1,15,"Wände nutzen",["Haken für Gartengeräte","Platz für die Leiter","Fahrradhalter"]],
-["ga10",1,10,"Kisten beschriften",[]],
-["ga11",2,15,"Staub und Spinnweben entfernen",["Ecken und Decke","Regale","Fenster"]],
-["ga12",2,15,"Boden und Tor reinigen",["Boden fegen","Tor abwischen","Nachher-Foto machen"]],
-["rga1",2,15,"Garage aufräumen",["Herumstehendes einsortieren","Boden fegen"],"m"],
-["rga2",2,20,"Garage prüfen",["Tor und Schienen","Leuchten","Fahrräder aufpumpen"],"h"],
-["rga3",2,60,"Garage gründlich ausmisten",["Regale","Werkzeug","Farben und Reste","Sperrmüll"],"y"]]},
-{id:"te",n:"Terrasse",f:"out",d:"<path d=\"M6 16a22 13 0 0 1 44 0zM28 3v38M14 30h28M18 30v11M38 30v11\"/>",t:[
-["te1",0,5,"Startklar machen",["Vorher-Foto machen","Müll wegwerfen"]],
-["te2",0,10,"Kaputtes aussortieren",["leere Töpfe","alte Deko","kaputte Möbel","alte Auflagen"]],
-["te3",0,10,"Pflanzen durchsehen",["vertrocknete Pflanzen entsorgen","verblühte Teile abschneiden"]],
-["te4",1,10,"Feste Plätze festlegen",["Auflagen und Kissen","Grillzubehör","Gießkanne"]],
-["te5",1,15,"Winterschutz prüfen",["empfindliche Pflanzen","Möbel abdecken","Wasserhahn draußen abstellen"]],
-["te6",1,10,"Pflanzen und Deko neu anordnen",[]],
-["te7",2,15,"Boden reinigen",["Laub fegen","Fugen säubern","Platten schrubben"]],
-["te8",2,15,"Möbel abwischen",["Tisch","Stühle","Bank oder Lounge"]],
-["te9",2,20,"Grill reinigen",["Rost","innen","außen"]],
-["te10",2,15,"Terrassentür putzen",["Scheibe","Rahmen","Schiene","Nachher-Foto machen"]],
-["rte1",2,10,"Terrasse fegen",["Boden","Laub und Spinnweben"],"w2"],
-["rte2",2,15,"Möbel und Pflanzen pflegen",["Tisch und Stühle abwischen","Töpfe prüfen"],"m"],
-["rte3",2,30,"Terrasse winterfest machen",["Pflanzen schützen","Möbel abdecken","Wasserhahn abstellen"],"y"],
-["rte4",2,45,"Terrasse für den Frühling vorbereiten",["Boden schrubben","Möbel reinigen","Grill reinigen"],"y"]]},
-{id:"gr",n:"Garten",f:"out",d:"<path transform=\"translate(4 7) scale(.85)\" d=\"M28 41V24M28 32l8-6M16 28a9 9 0 0 1-3-17 12 12 0 0 1 24-3 10 10 0 0 1 4 20zM8 41h40\"/>",t:[
-["gr1",0,10,"Startklar machen",["Vorher-Foto machen","Müll einsammeln"]],
-["gr2",0,15,"Herumliegendes wegräumen",["Werkzeug","Töpfe","Spielzeug und Deko","Gartenschlauch"]],
-["gr3",0,15,"Gartengeräte durchsehen",["kaputte aussortieren","behaltene reinigen"]],
-["gr4",1,10,"Fester Platz für Gartensachen",["Geräte","Schlauch","Erde und Dünger","Samen"]],
-["gr5",1,10,"Kompost und Grünabfall organisieren",[]],
-["gr6",2,20,"Laub entfernen",["vom Rasen","von den Wegen","aus Lichtschächten und Abläufen"]],
-["gr7",2,30,"Beete pflegen",["Unkraut jäten","Verblühtes abschneiden","Erde lockern"]],
-["gr8",2,30,"Rasen pflegen",["mähen","Kanten schneiden","kahle Stellen nachsäen"]],
-["gr9",2,30,"Sträucher und Hecke schneiden",["vorher auf Vogelnester prüfen","Sträucher","Hecke"]],
-["gr10",2,15,"Wege säubern",["fegen","Unkraut aus den Fugen"]],
-["gr11",2,10,"Gartenmöbel oder Schuppen reinigen",["Möbel abwischen","Schuppen ausfegen","Nachher-Foto machen"]],
-["rgr1",2,15,"Garten durchgehen (in der Saison)",["gießen","Verblühtes entfernen","Herumliegendes wegräumen"],"w"],
-["rgr2",2,30,"Rasen mähen (in der Saison)",["mähen","Kanten schneiden"],"w2"],
-["rgr3",2,30,"Beete und Wege pflegen",["Unkraut jäten","Wege fegen"],"m"],
-["rgr4",2,60,"Hecke und Sträucher schneiden",["vorher auf Vogelnester prüfen","Hecke","Sträucher","Schnittgut wegbringen"],"y"],
-["rgr5",2,45,"Laub entfernen und Garten einwintern",["Laub","Abläufe","Gartengeräte reinigen"],"y"]]}
+{id:"gb",n:"Gäste-Bad",f:"eg",d:"<path d=\"M18 4v18h22c0 9-6 12-12 12v6H18V22M12 4h12v12H12z\"/>"},
+{id:"ab",n:"Abstellraum",f:"eg",d:"<path d=\"M8 4v36M48 4v36M8 16h40M8 30h40M14 8h10v8M32 6h10v10M14 22h14v8M34 20h8v10\"/>"},
+{id:"wr",n:"Waschraum",f:"eg",d:"<path d=\"M12 3h32v38H12zM12 12h32M18 8h4\"/><circle cx=\"28\" cy=\"26\" r=\"9\"/>"},
+{id:"ku",n:"Küche",f:"eg",d:"<path d=\"M10 20h36v14a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6zM4 24h6M46 24h6M8 20h40M28 20v-5M20 9q-3-3 0-6M36 9q-3-3 0-6\"/>"},
+{id:"fl",n:"Flur EG",f:"eg",d:"<path d=\"M14 41V3h28v38M8 41h40\"/><circle cx=\"36\" cy=\"23\" r=\"1.5\"/>"},
+{id:"wz",n:"Wohnzimmer",f:"eg",d:"<path d=\"M10 22v-8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v8M4 24a4 4 0 0 1 8 0v4h32v-4a4 4 0 0 1 8 0v12H4zM10 36v4M46 36v4\"/>"},
+{id:"tr",n:"Treppe",f:"tr",d:"<path d=\"M4 40h12V30h12V20h12V10h12\"/>"},
+{id:"an",n:"Ankleidezimmer",f:"og",d:"<path d=\"M28 14v-3a4 4 0 1 0-4-4M28 14 6 30q-2 4 2 4h40q4 0 2-4z\"/>"},
+{id:"ba",n:"Badezimmer",f:"og",d:"<path d=\"M4 22h48v4a12 12 0 0 1-12 12H16A12 12 0 0 1 4 26zM14 38v3M42 38v3M10 22V8a5 5 0 0 1 10 0\"/>"},
+{id:"sz",n:"Schlafzimmer",f:"og",d:"<path d=\"M5 8v32M5 34h46M51 40V28a5 5 0 0 0-5-5H5M10 23v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4\"/>"},
+{id:"fo",n:"Flur OG",f:"og",d:"<path d=\"M14 41V3h28v38M8 41h40\"/><circle cx=\"36\" cy=\"23\" r=\"1.5\"/>"},
+{id:"ga",n:"Garage",f:"out",d:"<path d=\"M4 18 28 5l24 13v23H4zM12 41V23h32v18M12 29h32M12 35h32\"/>"},
+{id:"te",n:"Terrasse",f:"out",d:"<path d=\"M6 16a22 13 0 0 1 44 0zM28 3v38M14 30h28M18 30v11M38 30v11\"/>"},
+{id:"gr",n:"Garten",f:"out",d:"<path transform=\"translate(4 7) scale(.85)\" d=\"M28 41V24M28 32l8-6M16 28a9 9 0 0 1-3-17 12 12 0 0 1 24-3 10 10 0 0 1 4 20zM8 41h40\"/>"}
 ];
 const G=['Ausmisten','Ordnen','Sauber machen','Sonstiges'];
 const FQ={o:'Einmalig',d:'Täglich',w:'Wöchentlich',w2:'Alle 2 Wochen',m:'Monatlich',q:'Vierteljährlich',h:'Halbjährlich',y:'Jährlich'},FO=Object.keys(FQ);
@@ -437,7 +219,7 @@ let uc=0;const uid=()=>'x'+Date.now().toString(36)+(uc++%46656).toString(36).pad
 const ls={get:k=>{try{return localStorage.getItem('zuhause-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('zuhause-'+k,v)}catch{}}};
 let server=new Map(),logs=new Map(),pend=new Map(),queue=Promise.resolve(),db=null,ready=false,ro=false,uidv=null;
 let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},max=10,skip=0,F='',esig='',undo=null,ut,ed=null,M=[],EV=[],cur=null,per=30,oall=false,hn=12,asked=false,mt;
-const base=new Map(R.flatMap(r=>r.t.map(t=>[t[0],{r:r.id,g:t[1],m:t[2],x:t[3],s:t[4],f:t[5]||'o'}])));
+const base=new Map(); // Vorlagen: bewusst leer, alle Aufgaben werden selbst angelegt
 const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));
 // Daten: tasks/<id> hält Änderungen je Aufgabe und Unterpunkt, log/<Monat>_<Profil> alle Erledigungen.
 const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -577,14 +359,16 @@ function draw(){
   ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,stats:()=>evalu(n,M.flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M).length),profil:()=>prof(false)})[V.v]();
 }
 function dHaus(){
-  $('pct').textContent=pct(M)+' %';
-  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=pct(l)+' %';b.setAttribute('aria-label',`${RN[b.dataset.r]}, ${d} von ${a.length} Schritten erledigt`)});
+  $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
+  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=l.length?pct(l)+' %':'';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(l.length?`${d} von ${a.length} Schritten erledigt`:'noch keine Aufgaben'))});
 }
 function dRoom(){
   const all=M.filter(t=>t.r===V.r),is=m=>t=>(t.f==='o')===(m==='o'),l=all.filter(is(mode)),v=l.filter(t=>seen(t).length);
   $('rn').textContent=RN[V.r];
-  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);b.querySelector('small').textContent=pct(all.filter(is(b.dataset.mode)))+' %'});
-  set($('rf'),chipsF());set($('rl'),lists(mode==='o'?groupsO():groupsR(),v,false,F?'Für diese Auswahl gibt es hier keine Aufgaben.':'Hier gibt es noch keine Aufgaben.'));
+  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);const c=all.filter(is(b.dataset.mode));b.querySelector('small').textContent=c.length?pct(c)+' %':'leer'});
+  set($('rf'),chipsF());set($('rl'),lists(mode==='o'?groupsO():groupsR(),v,false,F?'Für diese Auswahl gibt es hier keine Aufgaben.':'Noch leer. Trage unten deine erste Aufgabe ein.'));
+  $('rf').hidden=!l.length;$('qa').hidden=ro;$('qb').disabled=!ready;
+  const q=$('qk');if(q._m!==mode){q._m=mode;q.innerHTML=mode==='o'?G.map((g,i)=>`<option value="${i}">${g}</option>`).join(''):FO.slice(1).map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');q.value=qk[mode]}
   $('more').hidden=!l.length||ro;$('more').disabled=!ready;
 }
 function dTask(){
@@ -595,6 +379,7 @@ function dTask(){
   set($('tp'),`${t.d} von ${t.n} erledigt${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
   const L=$('tl');L.className='list '+k;L.hidden=!t.subs.length;
   set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${s.done}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}</span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
+  $('sa').hidden=ro;$('sb').disabled=!ready;
   $('tall').disabled=!ready||ro;$('tall').textContent=dn?(t.f==='o'?'Wieder öffnen':'Nochmal gemacht'):t.d?'Rest erledigt':'Erledigt';
   set($('tw'),four(t.w));
   const ev=EV.filter(e=>e.k===t.id),o=often(ev)[0];
@@ -605,10 +390,10 @@ function dHeute(){
   const rt=M.filter(t=>t.f!=='o'),due=rt.filter(t=>seen(t).some(l=>!l.done));
   const p=[...due].sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f)).concat(M.filter(t=>t.f==='o')).map(t=>({t,o:seen(t).filter(l=>!l.done)})).filter(c=>c.o.length&&(max>99||c.t.m*c.o.length/c.t.n<=max));
   cur=p.length?p[skip%p.length]:null;
-  $('nt').textContent=cur?`${RN[cur.t.r]}: ${cur.t.x}${cur.o[0].x?' – '+cur.o[0].x:''}, etwa ${Math.max(1,Math.round(cur.t.m/cur.t.n))} Min.`:'Hier ist gerade nichts Passendes offen.';
-  $('nb').hidden=!cur;$('ndone').disabled=!ready||ro;$('nskip').hidden=p.length<2;
+  $('nt').textContent=cur?`${RN[cur.t.r]}: ${cur.t.x}${cur.o[0].x?' – '+cur.o[0].x:''}, etwa ${Math.max(1,Math.round(cur.t.m/cur.t.n))} Min.`:M.length?'Hier ist gerade nichts Passendes offen.':'Lege in den Räumen Aufgaben an, dann schlage ich dir hier den nächsten Schritt vor.';
+  $('hf').hidden=!rt.length;$('time').hidden=!M.length;$('nb').hidden=!cur;$('ndone').disabled=!ready||ro;$('nskip').hidden=p.length<2;
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===max));
-  set($('hf'),chipsF());set($('hl'),lists(groupsR(),due,true,'Gerade ist nichts fällig. Genießt es!',rt));
+  set($('hf'),chipsF());set($('hl'),lists(groupsR(),due,true,rt.length?'Gerade ist nichts fällig. Genießt es!':'Hier erscheinen deine Routineaufgaben, sobald sie fällig sind.',rt));
 }
 // Auswertung
 const dayK=t=>+sod(t);
@@ -635,7 +420,7 @@ function evalu(n,all,N){
   $('hist').innerHTML=hg.slice(0,hn).map((g,i)=>{const e=g[0];return`<div class="h" data-h="${i}"><button class="who" ${ro?'disabled':''} aria-label="Gemacht von ${esc(wn(e.w))}. Tippen zum Ändern">${av(e.w)}</button><div>${esc(e.x)}${g.length>1?` (${g.length} Unterpunkte)`:e.s?' – '+esc(e.s):''}<small>${esc(RN[e.r]||'')}, ${dt(e.t)} um ${new Date(e.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="x" ${ro?'disabled':''} aria-label="Eintrag löschen">×</button></div>`}).join('')||'<p>Noch keine Einträge.</p>';
   $('hmore').hidden=hg.length<=hn;
   const pr=['a','b','ab','0'].map(w=>{const l=all.filter(x=>x.who===w);return{w,l,d:l.filter(x=>x.done).length}});
-  $('sum').textContent=`${N-pr[3].l.length} von ${N} Schritten sind zugeteilt.`;
+  $('sum').textContent=N?`${N-pr[3].l.length} von ${N} Schritten sind zugeteilt.`:'Noch keine Aufgaben angelegt.';
   $('ppl').innerHTML=pr.map(p=>`<div class="p w${p.w}">${av(p.w)}<strong>${esc(n[p.w])}</strong><b>${pc(p.d,p.l.length)} %</b><div class="bar"><i style="width:${pc(p.d,p.l.length)}%"></i></div><small>${p.d} von ${p.l.length} Schritten erledigt, offen: ${dur(p.l.filter(x=>!x.done).reduce((a,x)=>a+x.t.m/x.t.n,0))}</small></div>`).join('');
 }
 $('per').onclick=e=>{const p=e.target.dataset.p;if(p!=null){per=+p;draw()}};
@@ -652,6 +437,11 @@ for(const i of['rf','hf'])$(i).onclick=e=>{const f=e.target.closest('button')?.d
 $('mode').onclick=e=>{const m=e.target.closest('button')?.dataset.mode;if(m){mode=m;draw()}};
 for(const i of['rl','hl'])$(i).onclick=e=>{const b=e.target.closest('button'),t=M.find(t=>t.id===e.target.closest('.task')?.dataset.t);if(!t)return;
   if(b?.matches('.ck')){const v=seen(t);toggle(v.map(l=>({t,l})),!v.every(l=>l.done))}else nav({v:'task',id:t.id,r:t.r,from:V.v==='heute'?'heute':undefined})};
+// Schnell erfassen: mehrere Aufgaben oder Unterpunkte nacheinander, das Feld bleibt aktiv
+const qk={o:'0',r:'w'};
+$('qk').onchange=e=>{qk[mode]=e.target.value};
+$('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim();if(!x||!ready||ro)return;$('qx').value='';$('qx').focus();save(newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:10,r:V.r,who:F||'0',subs:[]}))};
+$('sa').onsubmit=e=>{e.preventDefault();const x=$('sx').value.trim(),t=curT();if(!x||!t||!ready||ro)return;$('sx').value='';$('sx').focus();save([[uid(),{p:t.id,text:x,done:false,at:0,who:null}]])};
 const curT=()=>M.find(t=>t.id===V.id);
 $('tl').onclick=e=>{const b=e.target.closest('.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.who'))save([[s.id,{who:nextW(s.who)}]]);else toggle([{t,l:s}],!s.done)};
 $('tall').onclick=()=>{const t=curT(),a=t.leaf.map(l=>({t,l}));if(t.d<t.n)toggle(a,true);else if(t.f==='o')toggle(a,false);else if(!me)whoAreYou();else{const ids=check(a);offer('Noch einmal eingetragen',()=>uncheck(pairs(ids)))}};
