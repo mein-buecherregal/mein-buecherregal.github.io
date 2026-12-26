@@ -152,7 +152,7 @@ dialog::backdrop{background:#10061099}
 <section class="v" id="v-profil" hidden><h1>Profile</h1><p class="soft" style="margin-bottom:14px">Wähle, wer du auf diesem Handy bist. Deine Häkchen zählen dann für dich.</p><div id="pf"></div>
 <div class="card"><h2>Eure Woche</h2><label style="margin-top:10px">Zeitraum<select id="ws" style="margin-top:4px"></select></label><p class="soft" id="wsi" style="margin-top:8px"></p></div>
 <div class="card"><h2>Pause</h2><p class="soft" style="margin:6px 0 10px">Bei Urlaub oder Krankheit: In der Pause kostet Verschieben nichts.</p><div class="pz"><div><strong id="pna"></strong><p class="soft" id="psa"></p></div><button class="alt" id="pba"></button><label id="pea">Bis (freiwillig)<input type="date" id="pda" style="margin-top:4px"></label></div><div class="pz"><div><strong id="pnb"></strong><p class="soft" id="psb"></p></div><button class="alt" id="pbb"></button><label id="peb">Bis (freiwillig)<input type="date" id="pdb" style="margin-top:4px"></label></div></div>
-<div class="card"><h2>Weiteres Handy verbinden</h2><p class="soft" style="margin:6px 0 12px">Wer diesen Link hat, kann alles sehen und bearbeiten.</p><button class="btn" id="inv">Einladungslink teilen</button><p id="invt" role="status" class="soft" style="overflow-wrap:anywhere;margin-top:8px"></p></div></section>
+<div class="card"><h2>Verbindung</h2><p style="margin:8px 0 2px">Haus-Code <strong id="hc" style="font:700 24px/1 var(--head);margin-left:6px"></strong></p><p class="soft" id="hcs"></p><p class="soft" style="margin:4px 0 14px">Auf allen verbundenen Geräten steht derselbe Code. Steht dort ein anderer, öffne den Einladungslink auf diesem Gerät neu.</p><p class="soft" style="margin:6px 0 12px">Wer diesen Link hat, kann alles sehen und bearbeiten.</p><button class="btn" id="inv">Einladungslink teilen</button><p id="invt" role="status" class="soft" style="overflow-wrap:anywhere;margin-top:8px"></p></div></section>
 </main>
 <nav id="tabs"><div>
 <button data-tab="haus"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>Haus</button>
@@ -162,7 +162,7 @@ dialog::backdrop{background:#10061099}
 <button data-tab="profil"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 5.500a3.500 3.500 0 0 1 0 6.500M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg>Profile</button></div></nav>
 <dialog id="wd" aria-labelledby="wh"><div class="f"><h2 id="wh">Willkommen in eurem Zuhause</h2>
 <p>Hast du einen Einladungslink oder QR-Code bekommen? Dann öffne ihn, oder füge den Link hier ein.</p>
-<label>Einladungslink<input id="wl" autocomplete="off" inputmode="url"></label><p id="we" role="status"></p><button class="btn" id="wj">Verbinden</button><button class="alt" id="wn">Neues Zuhause anlegen</button></div></dialog>
+<label>Einladungslink<input id="wl" autocomplete="off" inputmode="url"></label><p id="we" role="status"></p><button class="btn" id="wj">Verbinden</button><button class="alt" id="wn">Neues, leeres Haus anfangen</button><p class="soft">Ein neues Haus ist nicht mit eurem bisherigen verbunden.</p></div></dialog>
 <dialog id="bd" aria-labelledby="bh"><div class="f"><h2 id="bh">Ganzen Raum zuteilen</h2><p class="soft" id="bi"></p><div class="four" id="bw"></div><button class="alt" id="bc">Abbrechen</button></div></dialog>
 <dialog id="vd" aria-labelledby="vh"><div class="f"><h2 id="vh"></h2><p id="vi"></p><button class="btn" id="v1"></button><button class="btn" id="v2">Gemeinsam machen</button><button class="alt" id="v3">Schließen</button></div></dialog>
 <dialog id="gd" aria-labelledby="gh"><form id="gf" class="f"><h2 id="gh"></h2><label>Ziel<input id="gx" maxlength="100" required autocomplete="off"></label><label>Für wen<select id="gw"></select></label>
@@ -203,7 +203,9 @@ dialog::backdrop{background:#10061099}
         const cached=s.metadata.fromCache&&s.empty;const live=!s.metadata.fromCache;if(!first&&!s.docChanges().length&&live===srv)return;srv=live;if(cached&&navigator.onLine)return;first=false;
         next({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),live})},e=>{fail(e);err?.(e)})}})};
   }
-  window.ZUHAUSE={connect,link:()=>location.origin+location.pathname+'#haus='+key,has:()=>!!key,
+  window.ZUHAUSE={connect,
+    // Kurzer Prüfcode zum Vergleichen zweier Geräte, verrät den Schlüssel nicht
+    code:()=>{if(!key)return'';let h=2166136261;for(const c of key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(4,'0').slice(-4)},link:()=>location.origin+location.pathname+'#haus='+key,has:()=>!!key,
     join:t=>{const k=fromLink(t);if(!k)return false;keep(k);location.reload();return true},
     create:()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);keep([...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join(''));location.reload()}};
   if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -655,6 +657,7 @@ function dSet(){
   const C=changes(),x=C[C.length-1],now=+sod(Date.now()),s=x?x.s:1;
   if(document.activeElement!==$('ws'))$('ws').value=s;$('ws').disabled=!ready||ro;
   $('wsi').textContent=x&&x.f>now?`Die laufende Woche endet am ${dt(x.f-1)} Ab ${WT[x.s]}, ${dt(x.f)}, gilt die neue Zählung.`:`Laufende Woche: ${span(week(0))} Eine Änderung gilt ab dem nächsten passenden Tag, frühere Wochen bleiben, wie sie waren.`;
+  $('hc').textContent=ZUHAUSE.code();$('hcs').textContent=live.t&&live.l&&navigator.onLine?`Verbunden. ${M.length} ${M.length===1?'Aufgabe':'Aufgaben'} und ${Z.length} ${Z.length===1?'Ziel':'Ziele'} im gemeinsamen Haus.`:'Gerade nicht verbunden. Änderungen werden später übertragen.';
   for(const w of['a','b']){
     const on=paused(w),q=Object.values(st('names')['p'+w]||{}).find(q=>q?.v&&q.v<=day(0)&&(!q.b||q.b>=day(0)));
     $('pn'+w).textContent=names()[w];$('ps'+w).textContent=on?(q.b?`Pause bis ${dt(pd(q.b))}`:'Pause, bis du sie beendest'):'Keine Pause';
