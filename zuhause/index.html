@@ -518,6 +518,15 @@ function show(dir){
 const up=()=>V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
 function nav(v,dir='t'){history.replaceState({...V,y:scrollY},'',location.href);V={...v,d:(V.d||0)+1};history.pushState(V,'',location.href);$('undo').hidden=true;show(dir);scrollTo(0,0)}
 function goBack(){if(V.d)history.back();else{V=V.v==='task'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
+// iPhone: oben nichts unter Uhrzeit und Kamera rutschen lassen
+history.scrollRestoration='manual';
+const topGap=()=>{const app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;if(!app)return;
+  const e=document.createElement('i');e.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)';document.body.append(e);const inset=e.offsetHeight;e.remove();
+  const h=Math.max(screen.width,screen.height),full=innerHeight>innerWidth&&h>=812&&innerHeight>=h-2,st=document.documentElement.style;
+  if(!inset&&full)st.setProperty('--st',(h>=852?62:50)+'px');else st.removeProperty('--st')};
+topGap();addEventListener('resize',topGap);addEventListener('pageshow',()=>setTimeout(topGap,300));
+// Nach dem Schließen der Tastatur bleibt die Seite in iOS manchmal nach oben verschoben
+addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches('input,select,textarea'))scrollTo(0,V.v==='haus'?0:scrollY)},120));
 addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg','byg'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
 $('back').onclick=goBack;
 $('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.tab;if(t&&(V.v!==t))nav({v:t},'')};
