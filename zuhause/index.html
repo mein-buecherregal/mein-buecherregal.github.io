@@ -704,7 +704,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('hsig').onclick=()=>{const n=names(),o=other(me);$('sgh').textContent=`Signal an ${n[o]}`;$('sgi').textContent=`Erscheint bei ${n[o]} in Rot über den ganzen Bildschirm, bis es weggeräumt ist.`;$('sgr').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('sgr').value=V.r||'ku';$('sgx').value='';$('sgs').hidden=true;$('sgp').textContent='';$('sgd').showModal();draw()};
 $('sgq').onclick=e=>{const b=e.target.closest('button');if(b){$('sgx').value=b.textContent}};
 let sgt='';$('sgf').onsubmit=e=>{e.preventDefault();const x=$('sgx').value.trim(),r=$('sgr').value;if(!x||!ready||ro)return;
-  save([[uid(),{sig:true,text:x,room:r,who:other(me),by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Liegen geblieben: ${x} (${RN[r]}). Bitte gleich wegräumen!`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false;const o=other(me),nm=names()[o];$('sgp').textContent='';if(RELAY&&psOf(o).length)psSend(o,'Da liegt noch was!',`${x} (${RN[r]}). Bitte gleich wegräumen.`).then(ok=>$('sgp').textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung an ${nm} kam nicht durch. In der App steht das Signal trotzdem.`)};
+  save([[uid(),{sig:true,text:x,room:r,who:other(me),by:me,c:Date.now(),seen:0,ok:0}]]);sgt=`Liegen geblieben: ${x} (${RN[r]}). Bitte gleich wegräumen!`;$('sgx').value='';$('sgx').blur();$('sgs').hidden=false;const o=other(me),nm=names()[o];$('sgp').textContent='';if(relay()&&psOf(o).length)psSend(o,'Da liegt noch was!',`${x} (${RN[r]}). Bitte gleich wegräumen.`).then(ok=>$('sgp').textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung an ${nm} kam nicht durch. In der App steht das Signal trotzdem.`)};
 $('sgs').onclick=async()=>{if(navigator.share)try{await navigator.share({text:sgt});return}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(sgt);$('sgs').textContent='Text kopiert'}catch{}};
 $('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(i)save([[i,{hidden:true}]])};
 $('sgc').onclick=()=>$('sgd').close();
@@ -860,16 +860,16 @@ $('kd').onclick=e=>{const t=M.find(t=>t.id===e.target.closest('[data-t]')?.datas
 $('kr').onchange=e=>{kr=e.target.value;draw()};$('kw').onchange=e=>{kw=e.target.value;draw()};
 $('kp').onclick=()=>{ko-=12;ks='';draw()};$('kx').onclick=()=>{ko+=12;ks='';draw()};
 $('rk').onclick=()=>{kr=V.r;kw='';ko=0;ks='';hz='k';nav({v:'heute'})};
-// Mitteilungen aufs Handy. RELAY = Adresse des Weiterleiters; leer = Funktion aus
-const RELAY='';
+// Mitteilungen aufs Handy. Die Adresse des Weiterleiters steht nur im privaten Haus (push_key.r), nie im öffentlichen Code
+const relay=()=>{const r=st('push_key').r;return typeof r==='string'&&/^https:\/\/[a-z0-9.-]+\/$/.test(r)?r:''};
 const psApp=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches,psOk=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const psDev=ls.get('geraet')||(ls.set('geraet',uid()),ls.get('geraet'));let psSub=null,psT;
 const psOf=w=>Object.entries(st('push_'+w).d||{}).filter(([,x])=>x?.e);
 // Dieses Gerät gehört immer zur gerade gewählten Person
-function psKeep(){if(!RELAY||!psSub||!me||!ready||ro)return;const j=psSub.toJSON(),mine=st('push_'+me).d?.[psDev],ops=[];
+function psKeep(){if(!relay()||!psSub||!me||!ready||ro)return;const j=psSub.toJSON(),mine=st('push_'+me).d?.[psDev],ops=[];
   if(mine?.e!==j.endpoint)ops.push(['push_'+me,{d:{[psDev]:{e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth}}}]);
   if(st('push_'+other(me)).d?.[psDev]?.e)ops.push(['push_'+other(me),{d:{[psDev]:null}}]);if(ops.length)save(ops)}
-const psLoad=async()=>{if(!RELAY||!psOk())return;try{const g=await navigator.serviceWorker.ready;psSub=Notification.permission==='granted'?await g.pushManager.getSubscription():null;if(ready)draw()}catch{}};psLoad();
+const psLoad=async()=>{if(!psOk())return;try{const g=await navigator.serviceWorker.ready;psSub=Notification.permission==='granted'?await g.pushManager.getSubscription():null;if(ready)draw()}catch{}};psLoad();
 async function psOn(){
   if(!me)return whoAreYou();if(!ready||ro||!live.t)return say('Dafür brauchst du kurz Internet.');
   if(await Notification.requestPermission()!=='granted'){dPush();return}
@@ -882,12 +882,12 @@ async function psOn(){
 async function psOff(){try{await psSub?.unsubscribe()}catch{}psSub=null;save([['push_'+me,{d:{[psDev]:null}}]]);draw()}
 // Gibt zurück, ob mindestens ein Gerät erreicht wurde
 async function psSend(w,t,b,only){
-  const v=st('push_key');if(!RELAY||!v.pub)return false;let ok=false;
-  for(const[d,s]of psOf(w)){if(only&&d!==only)continue;try{const c=await PUSH.send(RELAY,v,s,{t,b});if(c>=200&&c<300)ok=true;else if(c===404||c===410)save([['push_'+w,{d:{[d]:null}}]])}catch{}}
+  const v=st('push_key');if(!relay()||!v.pub)return false;let ok=false;
+  for(const[d,s]of psOf(w)){if(only&&d!==only)continue;try{const c=await PUSH.send(relay(),v,s,{t,b});if(c>=200&&c<300)ok=true;else if(c===404||c===410)save([['push_'+w,{d:{[d]:null}}]])}catch{}}
   return ok;
 }
 function dPush(){
-  $('pc').hidden=!RELAY;if(!RELAY)return;const on=!!psSub,n=names(),o=me?other(me):'b',den=psOk()&&Notification.permission==='denied',B=$('pcb');
+  $('pc').hidden=!relay();if(!relay())return;const on=!!psSub,n=names(),o=me?other(me):'b',den=psOk()&&Notification.permission==='denied',B=$('pcb');
   $('pct2').textContent=!psOk()?psApp()?'Dieses iPhone kann hier keine Mitteilungen anzeigen. Dafür braucht es iOS 16.4 oder neuer.':'Mitteilungen gehen nur, wenn du die App über ihr Symbol auf dem Home-Bildschirm öffnest.':den?'Du hast Mitteilungen abgelehnt. Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen, Zuhause.':on?'Mitteilungen sind auf diesem Gerät an.':'Bekomm eine Mitteilung, sobald dir ein Signal geschickt wird, auch wenn die App zu ist.';
   $('pco').textContent=me?`${n[o]}: ${psOf(o).length?'bekommt Mitteilungen':'hat sie noch nicht eingeschaltet'}.`:'';
   B.hidden=!psOk()||den||ro;B.disabled=!ready;B.className=on?'alt wide':'btn wide';B.textContent=on?'Ausschalten':'Mitteilungen einschalten';
