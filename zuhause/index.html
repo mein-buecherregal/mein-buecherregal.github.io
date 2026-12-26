@@ -99,10 +99,12 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .tx{flex:1;overflow-wrap:anywhere;padding:8px 0}.who{width:44px;display:grid;place-items:center;flex:none}
 #ring{width:112px;height:112px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:radial-gradient(closest-side,var(--bg) 88%,#0000 89%),conic-gradient(var(--act) calc(var(--v)*1%),var(--line) 0);font:700 32px/1 var(--head)}
 #big{margin-bottom:8px}[data-style=elegant] #big,[data-style=modern] #ring{display:none}
-.seg.three{grid-template-columns:repeat(3,1fr)}.guth b{font:700 28px/1 var(--head);display:block}.guth .two{font-size:15px}.tx small{display:block;color:var(--soft);font-size:14px}
+.seg.three{grid-template-columns:repeat(3,1fr)}.seg.three button{font-size:clamp(12.5px,3.8vw,16px);padding:6px 1px}.guth b{font:700 28px/1 var(--head);display:block}.guth .two{font-size:15px}.tx small{display:block;color:var(--soft);font-size:14px}
 .pz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.pz label{grid-column:1/-1;font-weight:400;font-size:15px;color:var(--soft)}
 .hits{display:flex;gap:6px}.hits i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}.hits .y{background:var(--act);border-color:var(--act)}.hits .h{background:linear-gradient(90deg,var(--act) 50%,#0000 50%);border-color:var(--act)}
-.ckl{display:flex!important;align-items:center;gap:12px;font-weight:400;min-height:44px}.ckl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}.edt{cursor:pointer}#hy summary{min-height:32px;display:flex;align-items:center}#hy summary::after{content:"▾";margin-left:auto}
+.ckl{display:flex!important;align-items:center;gap:12px;font-weight:400;min-height:44px}.ckl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--act)}.edt{cursor:pointer}#hy summary{min-height:32px;display:flex;align-items:center}
+.eo{display:none}.shop .eo{display:block}#v-room.shop>:not(h1,#mode,.eo),#v-heute.shop>:not(h1,#hm,.eo){display:none!important}
+.qa.buyf>input:first-child{grid-column:1/-1}.qa.buyf.qa{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}.kost b{font:700 38px/1.15 var(--head)}.qa .full{grid-column:1/-1}.lk{flex:none;display:grid;place-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r);color:var(--act);font-weight:600;font-size:15px;text-decoration:none;max-width:120px;overflow:hidden}.plain{background:none;border-radius:0}#bc2 .qa{padding:0;margin:12px 0 0}details.card>summary::after{content:"▾";margin-left:auto}details.card>summary{display:flex;min-height:32px;align-items:center}.seg button{overflow-wrap:anywhere}
 .dots{display:flex;gap:5px;margin-top:6px;text-decoration:none!important}.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.dots .on{background:var(--c,var(--act))}
 .wnav{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 8px;font-size:15px;color:var(--soft)}.wnav button{width:44px;font-size:28px;color:var(--act)}.wnav button:disabled{opacity:.25}
 .push{border:1.5px solid var(--line);border-radius:var(--r);padding:2px 10px;font-size:14px;line-height:1.2;font-weight:600;margin-right:6px;flex:none}.push small{display:block;color:light-dark(#b3261e,#ffb1a6)}
@@ -113,16 +115,17 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.four button{display:grid;justify-items:center;gap:4px;padding:10px 2px;border:1.5px solid var(--line);border-radius:var(--r);font-size:13px;line-height:1.15;align-content:start}.four [aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 </style>
 <section class="v" id="v-room" hidden><h1 id="rn"></h1>
-<div class="seg" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button></div>
-<div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label>Aufwand<select id="qp"></select></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="more">Ganzen Raum zuteilen</button></section>
+<div class="seg three" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button><button data-mode="e">Einkauf<small></small></button></div>
+<div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label>Aufwand<select id="qp"></select></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="more">Ganzen Raum zuteilen</button><div class="eo"><div id="re"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div style="margin:16px 0"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
 <div class="list" id="tl"></div><form class="card qa qs" id="sa"><input id="sx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neuer Unterpunkt" placeholder="Neuer Unterpunkt"><button class="btn" id="sb">Hinzufügen</button><select id="sw" aria-label="Unterpunkt zuteilen an" style="grid-column:1/-1"></select></form><button class="btn wide" id="tall"></button>
+<div class="card" id="bc2" style="margin-top:16px"><h2>Dafür noch kaufen</h2><div id="bt" style="margin-top:8px"></div><form class="qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div>
 <div class="card" id="tpl" style="margin-top:16px"><h2 id="pt"></h2><p class="soft" id="ptx" style="margin:6px 0 12px"></p><div class="row" id="pbs"></div><label class="soft" style="margin-top:12px;font-weight:400">Anderer Tag<input type="date" id="pdt" style="margin-top:4px"></label></div>
 <div class="card" id="zt" style="margin-top:16px"><h2>Zugeteilt an</h2><div class="four" id="tw"></div></div>
 <div class="card"><h2>Bisher gemacht</h2><div id="th" style="margin-top:8px"></div><button class="alt wide" id="na">Für einen früheren Tag nachtragen</button></div></section>
-<section class="v" id="v-heute" hidden><h1>Heute</h1><div class="seg" id="hm"><button data-hz="d">Heute</button><button data-hz="w">Diese Woche</button></div><div class="card" id="hw" hidden><h2>Wochenauswertung</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><p class="soft" style="margin-bottom:6px">Punkte diese Woche</p><div class="score" id="hs"></div>
-<div class="chips" id="hf"></div><div id="hp"></div><div id="hl"></div><div id="hy"></div></section>
+<section class="v" id="v-heute" hidden><h1>Heute</h1><div class="seg three" id="hm"><button data-hz="d">Heute</button><button data-hz="w">Diese Woche</button><button data-hz="e">Einkauf</button></div><div class="card" id="hw" hidden><h2>Wochenauswertung</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><p class="soft" style="margin-bottom:6px">Punkte diese Woche</p><div class="score" id="hs"></div>
+<div class="chips" id="hf"></div><div id="hp"></div><div id="hl"></div><div id="hy"></div><div class="eo"><div id="he"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><label class="full">Raum<select name="r"></select></label><button class="btn">Auf die Liste</button></form></div></section>
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .big{border-radius:var(--r);padding:14px;color:#fff;background:var(--c);font-size:15px}.big b{font:700 42px/1 var(--head);display:block;margin:8px 0 2px}.big .av{background:#fff3!important}.big .row{font-weight:600;flex-wrap:nowrap}
@@ -166,6 +169,9 @@ dialog::backdrop{background:#10061099}
 <label>Einladungslink<input id="wl" autocomplete="off" inputmode="url"></label><p id="we" role="status"></p><button class="btn" id="wj">Verbinden</button><button class="alt" id="wn">Neues, leeres Haus anfangen</button><p class="soft">Ein neues Haus ist nicht mit eurem bisherigen verbunden.</p></div></dialog>
 <dialog id="bd" aria-labelledby="bh"><div class="f"><h2 id="bh">Ganzen Raum zuteilen</h2><p class="soft" id="bi"></p><div class="four" id="bw"></div><button class="alt" id="bc">Abbrechen</button></div></dialog>
 <dialog id="ndg" aria-labelledby="nh"><form id="nf" class="f"><h2 id="nh"></h2><p id="nx"></p><div class="two"><label>Wann?<input type="date" id="nd" required></label><label id="nwl">Von wem?<select id="nw"></select></label></div><div id="nl"></div><p id="ne" role="status" class="late"></p><button class="btn" id="nb2"></button><div class="two"><button type="button" class="alt" id="nc">Abbrechen</button><button type="button" class="alt" id="ndel">Löschen</button></div></form></dialog>
+<dialog id="byg" aria-labelledby="byh"><form id="byf" class="f"><h2 id="byh"></h2><label>Was?<input id="bx" maxlength="140" required autocomplete="off"></label><label>Link (optional)<input id="bu" autocomplete="off" inputmode="url"></label>
+<div class="two"><label>Preis je Stück (optional)<input id="bp" inputmode="decimal" autocomplete="off"></label><label>Anzahl<input id="bqn" type="number" min="1" max="99" inputmode="numeric"></label><label>Raum<select id="br"></select></label><label>Wer kauft?<select id="bwh"></select></label></div>
+<label>Gebraucht für<select id="btk"></select></label><label id="bsl">Unterpunkt<select id="bs"></select></label><p id="bye" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="byc">Abbrechen</button><button type="button" class="alt" id="byd">Löschen</button></div></form></dialog>
 <dialog id="vd" aria-labelledby="vh"><div class="f"><h2 id="vh"></h2><p id="vi"></p><button class="btn" id="v1"></button><button class="btn" id="v2">Gemeinsam machen</button><button class="alt" id="v3">Schließen</button></div></dialog>
 <dialog id="gd" aria-labelledby="gh"><form id="gf" class="f"><h2 id="gh"></h2><label>Ziel<input id="gx" maxlength="100" required autocomplete="off"></label><label>Für wen<select id="gw"></select></label>
 <div class="two"><label>Wie oft<select id="gn"></select></label><label>Punkte<select id="gq"></select></label></div><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="gc">Abbrechen</button><button type="button" class="alt" id="gl">Löschen</button></div></form></dialog>
@@ -257,7 +263,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 let uc=0;const uid=()=>'x'+Date.now().toString(36)+(uc++%46656).toString(36).padStart(3,'0')+Math.random().toString(36).slice(2,6);
 const ls={get:k=>{try{return localStorage.getItem('zuhause-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('zuhause-'+k,v)}catch{}}};
 let server=new Map(),logs=new Map(),pend=new Map(),queue=Promise.resolve(),db=null,ready=false,ro=false,uidv=null;
-let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',plans={},live={},oall=false,hn=12,asked=false,mt;
+let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],B=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',plans={},live={},oall=false,hn=12,asked=false,mt;
 const base=new Map(); // Vorlagen: bewusst leer, alle Aufgaben werden selbst angelegt
 const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';const ZP=[10,20,40,60];
 // Daten: tasks/<id> hält Änderungen je Aufgabe und Unterpunkt, log/<Monat>_<Profil> alle Erledigungen.
@@ -282,6 +288,8 @@ function period(f,t=Date.now()){
 }
 const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',...(new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
 
+// Nur echte Webadressen; aus geteiltem Text wird der Link herausgelöst
+function link(v){const m=/https?:\/\/[^\s<>"]+/i.exec(String(v||''))||/(?:www\.|amzn\.|amazon\.)[^\s<>"]+/i.exec(String(v||''));if(!m)return'';try{const u=new URL(/^https?:/i.test(m[0])?m[0]:'https://'+m[0]);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch{return''}}
 function model(){
   WK=[];WN=null;
   const now=Date.now(),ids=[...new Set([...server.keys(),...pend.keys()])].filter(i=>!isL(i)).sort(),own=ids.map(id=>({id,...st(id)})).filter(d=>d.text&&!d.hidden);
@@ -299,7 +307,9 @@ function model(){
     return t;
   };
   M=[];for(const[id,d]of base){const t=mk(id,d);if(t)M.push(t)}
-  for(const o of own)if(o.room&&!o.p&&!o.goal&&!base.has(o.id)){const t=mk(o.id,{r:o.room,g:3,m:5,x:'',f:'o'});if(t)M.push(t)}
+  for(const o of own)if(o.room&&!o.p&&!o.goal&&!o.buy&&!base.has(o.id)){const t=mk(o.id,{r:o.room,g:3,m:5,x:'',f:'o'});if(t)M.push(t)}
+  // Einkäufe: gehören zu einem Raum und wahlweise zu einer Aufgabe (t) oder einem Unterpunkt (s) davon
+  B=own.filter(o=>o.buy).map(o=>{const t=M.find(t=>t.id===o.t);return{id:o.id,x:String(o.text),r:t?t.r:RN[o.room]&&o.room!=='ich'?o.room:'ku',t:t?t.id:null,tx:t?t.x:'',s:t?.subs.some(s=>s.id===o.s)?o.s:null,u:link(o.url),pr:+o.pr>0?+o.pr:0,q:Math.max(1,Math.round(+o.q)||1),who:okW(o.who),done:!!o.done,at:+o.at||0}});
   PV=[];for(const k of new Set([...[...logs.keys()].map(k=>'log/'+k),...[...pend.keys()].filter(isL)])){const e=st(k).e||{};for(const i in e)if(e[i]?.t)PV.push({...e[i],i,k2:k})}
   PV.sort((a,b)=>b.t-a.t);EV=PV.filter(e=>!e.art);
   // Persönliche Ziele: z-mal pro Woche, gezählt wird im Protokoll ab Montag
@@ -350,7 +360,7 @@ const cred=w=>Math.max(0,reached(w)-PV.filter(e=>e.fr&&e.w===w).length);
 const vetos=w=>Math.max(0,wins().filter(x=>x.w===w).length-PV.filter(e=>e.art==='v'&&e.w===w).length);
 const isR=t=>t.f!=='o'&&t.f!=='g';
 function pushE(t,d,at,cr){ // Einträge fürs Schieben, je Person einer
-  const o=owner(t);if(!o||isR(t))return[];
+  const o=owner(t);if(!o||isR(t)||needs(t).length)return[];
   return(o==='ab'?['a','b']:[o]).map(w=>{const e=mEntry(t,at,w);if(o==='ab')e.p/=2;if(paused(w,d)){e.p=0;e.ps=1}else if(cr[w]>0){cr[w]--;e.p=0;e.fr=1}return e});
 }
 const creds=()=>({a:cred('a'),b:cred('b')});
@@ -426,6 +436,8 @@ function missedY(){
   const now=+sod(Date.now()),y=now-1;return M.filter(t=>isR(t)&&t.c<now).map(t=>{const p=period(t.f,y);if(p[1]!==now||restful(t,p)||(t.date&&+pd(t.date)>=p[1]))return{ls:[]};
     return{t,ls:t.leaf.filter(l=>hit(l)&&!EV.some(e=>e.l===l.id&&e.t>=p[0]&&e.t<p[1]))}}).filter(x=>x.ls.length);
 }
+// Was für noch offene Teile einer Aufgabe fehlt
+const needs=t=>B.filter(b=>!b.done&&b.t===t.id&&(!b.s||t.leaf.some(l=>l.id===b.s&&!l.done)));
 const every=()=>[...M,...Z];
 // Was der andere dir zugeteilt hat, gibst du nur mit einem Veto wieder ab
 const locked=l=>l.who===me&&!l.done&&l.wb&&l.wb!==me;
@@ -487,7 +499,7 @@ function show(dir){
 const up=()=>V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
 function nav(v,dir='t'){history.replaceState({...V,y:scrollY},'',location.href);V={...v,d:(V.d||0)+1};history.pushState(V,'',location.href);$('undo').hidden=true;show(dir);scrollTo(0,0)}
 function goBack(){if(V.d)history.back();else{V=V.v==='task'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
-addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
+addEventListener('popstate',e=>{if($('dlg').open)$('dlg').close();if($('bd').open)$('bd').close();for(const i of['gd','vd','ndg','byg'])if($(i).open)$(i).close();V=e.state?.v?e.state:{v:'haus'};show('z');scrollTo(0,V.y||0)});
 $('back').onclick=goBack;
 $('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.tab;if(t&&(V.v!==t))nav({v:t},'')};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>nav({v:'room',r:b.dataset.r}));
@@ -505,8 +517,9 @@ function rowT(t,withRoom,push){
   if(t.f==='g')return rowG(t,push);
   const v=seen(t),d=v.filter(l=>l.done).length,[a,b,late]=info(t,v),dn=d===v.length;
   const m=[withRoom?RN[t.r]:'',t.subs.length?`${d} von ${v.length} · ${pc(d,v.length)} %`:`${t.m} Min.`,`${num(t.p*v.length/t.n)} P.`].filter(Boolean).join(' · ');
+  const nd=dn?[]:needs(t),w8=nd.length?` · <span class="late">erst kaufen: ${esc(nd[0].x)}${nd.length>1?` +${nd.length-1}`:''}</span>`:'';
   const pl=t.date&&!dn?` · <span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
-  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${dn?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(Math.min(...v.map(l=>l.due)))}`:''}${pl}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
+  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${dn?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(Math.min(...v.map(l=>l.due)))}`:''}${pl}${w8}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
 }
 const groupsO=()=>G.map((g,i)=>[g,'k'+i,t=>t.g===i]),groupsR=()=>FO.slice(1).map(f=>[FQ[f],'k'+f,t=>t.f===f]);
 const lists=(gs,l,wr,empty,full=l)=>gs.map(([g,k,is])=>{const q=l.filter(is),p=full.filter(is).flatMap(seen);return q.length?`<div class="cat ${k}"><h2><span>${g}</span><span>${pc(p.filter(x=>x.done).length,p.length)} %</span></h2><div class="list">${q.map(t=>rowT(t,wr)).join('')}</div></div>`:''}).join('')||`<p class="soft" style="padding:20px 4px">${empty}</p>`;
@@ -520,17 +533,30 @@ function draw(){
   const back=V.v==='room'||V.v==='task',B=$('back'),A=$('act');
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
   B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele'}[V.from]||RN[V.r]||'Haus'):'Haus';
-  A.hidden=!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':'Neue Aufgabe';
+  A.hidden=!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
   ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,stats:()=>evalu(n,M.flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M).length),profil:()=>{prof(false);dSet()}})[V.v]();
 }
 function dHaus(){
   $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
   document.querySelectorAll('#v-haus [data-r]').forEach(b=>{const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=l.length?pct(l)+' %':'';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(l.length?`${d} von ${a.length} Schritten erledigt`:'noch keine Aufgaben'))});
 }
+const eur=x=>x.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const shop=u=>{const h=new URL(u).hostname.replace(/^www\./,'');return/^(amazon\.|amzn\.|a\.co$)/.test(h)||/\.amazon\./.test(h)?'Amazon':h.length>16?'Link':h};
+const rowB=(b,inT)=>`<div class="task${b.done?' done':''}" data-b="${esc(b.id)}"><button class="ck" role="checkbox" aria-checked="${b.done}" aria-label="${esc(b.x)} gekauft" ${!ready||ro?'disabled':''}></button><button class="open"><span>${b.q>1?b.q+'× ':''}${esc(b.x)}</span><small>${[b.pr?eur(b.pr*b.q):b.done?'':'Preis fehlt',b.who==='0'?'':'kauft '+esc(wn(b.who)),b.t&&(!inT||b.s)?'für '+esc(b.s?M.find(t=>t.id===b.t)?.subs.find(s=>s.id===b.s)?.x||b.tx:b.tx):''].filter(Boolean).join(' · ')}</small></button>${b.done?'':`<a class="lk" href="${esc(b.u||'https://www.amazon.de/s?k='+encodeURIComponent(b.x))}" target="_blank" rel="noopener noreferrer">${b.u?esc(shop(b.u)):'Suchen'}</a>`}</div>`;
+// „1.024,50 €“ oder „24.99“ → Zahl, leer → 0, Unsinn → NaN
+const price=v=>{const p=String(v||'').replace(/[€\s]|EUR/gi,'');return p?+p.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'):0};
+const cost2=l=>l.reduce((a,b)=>a+b.pr*b.q,0);
+// Kostenübersicht: offen, ohne Preis, schon gekauft
+const costC=(l,h)=>{const o=l.filter(b=>!b.done),m=o.filter(b=>!b.pr).length,g=cost2(l.filter(b=>b.done));return o.length||g?`<div class="card kost"><p class="soft">${h}</p><b>${o.length&&!cost2(o)?'Noch offen':eur(cost2(o))}</b><p class="soft">${[`${o.length} ${o.length===1?'Sache':'Sachen'} offen`,m?`${m} noch ohne Preis`:'',g?`schon ausgegeben: ${eur(g)}`:''].filter(Boolean).join(' · ')}</p></div>`:''};
+const sumB=l=>{const s=l.reduce((a,b)=>a+b.pr*b.q,0),o=l.filter(b=>!b.pr).length;return s?eur(s):''};
+const gotB=l=>l.length?`<details class="card" style="margin-top:16px"><summary><strong>Gekauft (${l.length})</strong></summary><div class="list plain">${l.sort((a,b)=>b.at-a.at).map(b=>rowB(b)).join('')}</div></details>`:'';
+const buyG=(h,l)=>`<div class="cat kq"><h2><span>${h}</span><span style="font-size:15px;font-family:var(--body);font-weight:400">${sumB(l)}</span></h2><div class="list">${l.map(b=>rowB(b)).join('')}</div></div>`;
 function dRoom(){
   const all=M.filter(t=>t.r===V.r),is=m=>t=>(t.f==='o')===(m==='o'),l=all.filter(is(mode)),v=l.filter(t=>seen(t).length);
   $('rn').textContent=RN[V.r];
-  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);const c=all.filter(is(b.dataset.mode));b.querySelector('small').textContent=c.length?pct(c)+' %':'leer'});
+  const rb=B.filter(b=>b.r===V.r),bo=rb.filter(b=>!b.done),E=mode==='e';$('v-room').classList.toggle('shop',E);
+  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);if(b.dataset.mode==='e'){b.querySelector('small').textContent=bo.length?bo.length+' offen':'leer';return}const c=all.filter(is(b.dataset.mode));b.querySelector('small').textContent=c.length?pct(c)+' %':'leer'});
+  if(E){set($('re'),costC(rb,'Voraussichtliche Kosten für diesen Raum')+(bo.length?buyG('Noch kaufen',bo)+gotB(rb.filter(b=>b.done)):'<p class="soft" style="padding:20px 4px">Für diesen Raum fehlt gerade nichts.</p>'+gotB(rb.filter(b=>b.done))));return}
   set($('rf'),chipsF());set($('rl'),lists(mode==='o'?groupsO():groupsR(),v,false,F?'Für diese Auswahl gibt es hier keine Aufgaben.':'Noch leer. Trage unten deine erste Aufgabe ein.'));
   $('rf').hidden=!l.length;$('qa').hidden=ro;$('qb').disabled=!ready;
   const q=$('qk');if(q._m!==mode){q._m=mode;q.innerHTML=mode==='o'?G.map((g,i)=>`<option value="${i}">${g}</option>`).join(''):FO.slice(1).map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');q.value=qk[mode]}
@@ -545,7 +571,7 @@ function dTask(){
   $('ring').style.setProperty('--v',p);$('ring').textContent=p+' %';$('tb').style.width=p+'%';
   set($('tp'),`${t.d} von ${t.n} erledigt${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
   const L=$('tl');L.className='list '+k;L.hidden=!t.subs.length;
-  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${s.done}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.who==='0'?'':esc(wn(s.who))}</small></span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
+  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${s.done}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.who==='0'?'':esc(wn(s.who))}${!s.done&&B.some(b=>!b.done&&b.s===s.id)?`${s.who==='0'?'':' · '}<span class="late">wartet auf Einkauf</span>`:''}</small></span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
   $('sa').hidden=ro;opts($('sw'),$('sw').value||'','<option value="">Wie Aufgabe</option>');$('sb').disabled=!ready;
   $('tall').disabled=!ready||ro;$('tall').textContent=dn?(t.f==='o'?'Wieder öffnen':'Nochmal gemacht'):t.d?'Rest erledigt':'Erledigt';
   if(goal){
@@ -556,8 +582,9 @@ function dTask(){
   set($('tw'),four(t.w));
   const due=t.date&&t.date<=day(0),c=cost(t);
   $('tpl').hidden=dn||ro;$('pt').textContent=!t.date?'Vornehmen':due?'Heute dran':'Vorgenommen';
-  const rr=isR(t);
-  $('ptx').textContent=rr?(!t.date?'Wenn du magst, such dir einen Tag dafür aus. Bei Routine gibt es nie Minuspunkte.':due?'Für heute geplant. Verschieben kostet bei Routine nichts.':`Geplant für ${dl(t.date)}. Umplanen kostet nichts.`):!t.date?`Such dir einen Tag aus. Schaffst du es dann nicht, rutscht es von selbst auf den nächsten Tag und kostet jedes Mal ${minus(t)} ${minus(t)===1?'Punkt':'Punkte'}.`:due?`${wn(owner(t)||'0')}${t.sh?`, schon ${t.sh}-mal geschoben`:''}`+`. ${c?`Schieben kostet ${num(-c)} ${c===-1?'Punkt':'Punkte'}.`:['a','b'].some(w=>paused(w)&&owner(t)===w)?'Schieben ist in der Pause gratis.':'Das nächste Schieben ist gratis.'}`:`Für ${dl(t.date)} (${wn(owner(t)||'0')}). Bis dahin kannst du frei umplanen.`;
+  const rr=isR(t),bt=B.filter(b=>b.t===t.id),nd=needs(t);
+  $('bc2').hidden=goal;if(!goal)set($('bt'),bt.length?`<div class="list plain">${bt.map(b=>rowB(b,true)).join('')}</div>`:'<p class="soft">Fehlt dir noch etwas? Trag es hier ein, dann steht es auf eurer Einkaufsliste.</p>');
+  $('ptx').textContent=rr?(!t.date?'Wenn du magst, such dir einen Tag dafür aus. Bei Routine gibt es nie Minuspunkte.':due?'Für heute geplant. Verschieben kostet bei Routine nichts.':`Geplant für ${dl(t.date)}. Umplanen kostet nichts.`):!t.date?`Such dir einen Tag aus. Schaffst du es dann nicht, rutscht es von selbst auf den nächsten Tag und kostet jedes Mal ${minus(t)} ${minus(t)===1?'Punkt':'Punkte'}.`:due?`${wn(owner(t)||'0')}${t.sh?`, schon ${t.sh}-mal geschoben`:''}`+`. ${nd.length?'Solange noch etwas gekauft werden muss, kostet Schieben nichts.':c?`Schieben kostet ${num(-c)} ${c===-1?'Punkt':'Punkte'}.`:['a','b'].some(w=>paused(w)&&owner(t)===w)?'Schieben ist in der Pause gratis.':'Das nächste Schieben ist gratis.'}`:`Für ${dl(t.date)} (${wn(owner(t)||'0')}). Bis dahin kannst du frei umplanen.`;
   set($('pbs'),(due?[[day(1),'Auf morgen']]:[[day(0),'Heute'],[day(1),'Morgen']]).map(([d,x])=>`<button class="alt" data-d="${d}" aria-pressed="${t.date===d}">${x}</button>`).join('')+(t.date&&!due?'<button class="alt" data-d="">Entfernen</button>':''));
   $('pdt').min=day(due?1:0);if(document.activeElement!==$('pdt'))$('pdt').value=t.date&&!due?t.date:'';
   const ev=EV.filter(e=>e.k===t.id),o=often(ev)[0];
@@ -595,6 +622,10 @@ const four=w=>{const n=names();return['a','b','ab','0'].map(k=>`<button data-w="
 function dHeute(){
   const rt=M.filter(t=>t.f!=='o'),due=rt.filter(t=>seen(t).some(l=>!l.done));
   const op=every().filter(t=>t.date&&t.d<t.n&&seen(t).length).sort((a,b)=>a.date<b.date?-1:1),now=op.filter(t=>t.date<=day(0));
+  const E=hz==='e';$('v-heute').classList.toggle('shop',E);
+  if(E){document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
+    const o=B.filter(b=>!b.done),rs=R.filter(r=>o.some(b=>b.r===r.id));
+    set($('he'),costC(B,'Voraussichtliche Kosten insgesamt')+(o.length?rs.map(r=>buyG(r.n,o.filter(b=>b.r===r.id))).join(''):'<p class="soft" style="padding:20px 4px">Eure Einkaufsliste ist leer.</p>')+gotB(B.filter(b=>b.done)));return}
   $('hf').hidden=!rt.length&&!every().some(t=>t.date||t.f==='g');
   document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
   const wk=PV.filter(e=>e.t>=since('w')),n=names(),la=isLast(),fi=!la&&isFirst(),sc=(la||fi)&&weekSum(fi?1:0);
@@ -703,6 +734,31 @@ $('nf').onsubmit=e=>{e.preventDefault();saveLate()};$('nc').onclick=()=>$('ndg')
 $('ndel').onclick=()=>{const g=PV.filter(e=>nt.g.includes(e.i));$('ndg').close();delG(g)};
 $('na').onclick=()=>openLate(curT());
 $('hy').onclick=e=>{const i=e.target.closest('[data-y]')?.dataset.y,x=missedY().find(x=>x.t.id===i);if(!x||!ready||ro)return;if(!me)return whoAreYou();const o=x.ls[0].who;late(x.t,x.ls,day(-1),W.includes(o)&&x.ls.every(l=>l.who===o)?o:me)};
+// Einkauf
+document.querySelectorAll('.buyf').forEach(f=>{
+  const sel=f.elements.r;if(sel)sel.innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+  f.onsubmit=e=>{e.preventDefault();if(!ready||ro)return;const X=f.elements.x,U=f.elements.u,raw=X.value.trim(),u=link(U.value)||link(raw);
+    const P=f.elements.p,pr=price(P.value);if(U.value.trim()&&!link(U.value))return say('Das ist kein gültiger Link.');if(!(pr>=0))return say('Der Preis ist keine Zahl.');
+    const x=(raw.replace(/https?:\/\/\S+/gi,'').trim()||(u?'Artikel von '+shop(u):'')).slice(0,140);if(!x)return;
+    const t=V.v==='task'?curT():null;X.value=U.value=P.value='';X.focus();
+    save([[uid(),{buy:true,text:x,url:u||null,pr,room:t?t.r:V.v==='room'?V.r:sel.value,t:t?.id||null,s:null,done:false,at:0,q:1,who:null}]])};
+});
+const bClick=e=>{const id=e.target.closest('[data-b]')?.dataset.b,b=B.find(b=>b.id===id);if(!b||e.target.closest('a')||!ready||ro)return;
+  if(e.target.closest('.ck')){const on=!b.done;save([[b.id,{done:on,at:on?Date.now():0,by:me}]]);const t=M.find(t=>t.id===b.t);offer(on?(t&&t.d<t.n&&!needs(t).length?`Alles da: „${t.x}“ kann losgehen`:'Gekauft'):'Wieder auf der Liste',[[b.id,{done:b.done,at:b.at}]])}
+  else openB(b)};
+for(const i of['re','he','bt'])$(i).addEventListener('click',bClick);
+let be=null;
+const subO=(tid,v)=>{const t=M.find(t=>t.id===tid);$('bsl').hidden=!t?.subs.length;$('bs').innerHTML='<option value="">Ganze Aufgabe</option>'+(t?.subs||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.x)}</option>`).join('');$('bs').value=v||''};
+function openB(b){
+  be=b?.id||null;const rm=b?.r||(V.v==='room'?V.r:'ku');$('byh').textContent=b?'Einkauf bearbeiten':'Neuer Einkauf';$('bx').value=b?.x||'';$('bu').value=b?.u||'';$('bp').value=b?.pr?String(b.pr).replace('.',','):'';$('bqn').value=b?.q||1;
+  $('br').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('br').value=rm;taskO(rm,b?.t);subO(b?.t,b?.s);opts($('bwh'),b?.who||'0');$('byd').hidden=!b;$('bye').textContent='';$('byg').showModal();
+}
+const taskO=(rm,v)=>{$('btk').innerHTML='<option value="">Keine Aufgabe</option>'+M.filter(t=>t.r===rm&&(t.d<t.n||t.id===v)).map(t=>`<option value="${esc(t.id)}">${esc(t.x)}</option>`).join('');$('btk').value=v||''};
+$('br').onchange=()=>{taskO($('br').value,'');subO('','')};$('btk').onchange=()=>subO($('btk').value,'');
+$('byf').onsubmit=e=>{e.preventDefault();const x=$('bx').value.trim(),u=link($('bu').value),pr=price($('bp').value);if(!x)return;
+  if($('bu').value.trim()&&!u)return void($('bye').textContent='Das ist kein gültiger Link.');if(!(pr>=0))return void($('bye').textContent='Der Preis ist keine Zahl.');
+  $('byg').close();save([[be||uid(),{text:x,url:u||null,pr,q:Math.min(99,Math.max(1,Math.round(+$('bqn').value)||1)),room:$('br').value,t:$('btk').value||null,s:$('bs').value||null,who:$('bwh').value==='0'?null:$('bwh').value,...(be?{}:{buy:true,done:false,at:0})}]])};
+$('byc').onclick=()=>$('byg').close();$('byd').onclick=()=>{const id=be;$('byg').close();save([[id,{hidden:true}]]);offer('Einkauf gelöscht',[[id,{hidden:false}]])};
 $('v1').onclick=()=>doVeto(other(me));$('v2').onclick=()=>doVeto('ab');$('v3').onclick=()=>$('vd').close();
 $('pbs').onclick=e=>{const d=e.target.dataset.d,t=curT();if(d==null||!ready)return;if(d)plan(t,d);else{save([[t.id,{date:null,sh:0}]]);offer('Termin entfernt',[[t.id,{date:t.date,sh:t.sh}]])}};
 $('pdt').onchange=e=>{const d=e.target.value;e.target.blur();if(d&&ready)plan(curT(),d)};
@@ -710,7 +766,8 @@ $('more').onclick=()=>{$('bi').textContent=`${RN[V.r]}, ${mode==='o'?'Grundordnu
 $('bc').onclick=()=>$('bd').close();
 $('bw').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(!w)return;const t=M.filter(t=>t.r===V.r&&(t.f==='o')===(mode==='o')&&(w===me||!t.leaf.some(locked))),b=t.flatMap(back);if(!me){$('bd').close();return whoAreYou()}$('bd').close();save(t.flatMap(x=>give(x,w)));offer(`Zugeteilt: ${names()[w]}`,b)};
 $('hm').onclick=e=>{const h=e.target.closest('button')?.dataset.hz;if(h){hz=h;draw()}};
-$('act').onclick=()=>{const t=V.v==='task'?curT():null;V.v==='ziele'||t?.f==='g'?editG(t):edit(t)};
+const isE=()=>V.v==='room'&&mode==='e'||V.v==='heute'&&hz==='e';
+$('act').onclick=()=>{if(isE())return openB(null);const t=V.v==='task'?curT():null;V.v==='ziele'||t?.f==='g'?editG(t):edit(t)};
 
 // Profile
 function prof(force){
@@ -755,7 +812,7 @@ for(const w of['a','b'])$('pb'+w).onclick=()=>{
 };
 // Bearbeiten
 function edit(t){
-  const m=V.v==='heute'?'r':mode;
+  const m=V.v==='heute'?'r':mode==='e'?'o':mode;
   ed=t?{id:t.id,x:t.x,g:t.g,f:t.f,m:t.m,p:t.p,r:t.r,who:t.w,subs:t.subs.map(s=>({id:s.id,x:s.x,who:s.who}))}:{id:null,x:'',g:m==='o'?0:2,f:m==='o'?'o':'w',m:10,p:10,r:V.r||'ku',who:F||'0',subs:[]};
   $('dh').textContent=t?'Aufgabe bearbeiten':'Neue Aufgabe';$('en').textContent='';
   $('eg2').innerHTML=G.map((g,i)=>`<option value="${i}">${g}</option>`).join('');$('er').innerHTML=R.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');$('efq').innerHTML=FO.map(f=>`<option value="${f}">${FQ[f]}</option>`).join('');
