@@ -55,6 +55,8 @@ section.v.t{animation:tiefer .22s ease-out}section.v.z{animation:zurueck .22s ea
 body[data-v=haus] #top{display:none}
 #v-haus{display:flex;flex-direction:column;height:calc(100svh - var(--tab) - var(--sb) - 12px);min-height:560px;padding-top:var(--st)}
 body[data-v=haus] main{padding-bottom:calc(var(--tab) + var(--sb) + 12px)}
+/* Haus steht fest: ohne Scrollen legt iOS oben auch keinen unscharfen Rand darüber */
+@media(min-height:632px) and (orientation:portrait){html:has(body[data-v=haus]),body[data-v=haus]{overflow:hidden;overscroll-behavior:none}body[data-v=haus]{position:fixed;inset:0;touch-action:manipulation}body[data-v=haus] main{padding-bottom:0}body[data-v=haus] #v-haus{min-height:0;height:calc(100dvh - var(--tab) - var(--sb) - 12px)}}
 #v-haus{position:relative}#v-haus h1{margin:10px 0 0;text-align:center}
 #shb{position:absolute;right:0;top:calc(var(--st) + 7px);display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:var(--r);background:var(--act);color:var(--acti);font-weight:600;font-size:14px}#shb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:370px){#shb span{display:none}}
 .roof{background:var(--wall);color:#fff;clip-path:var(--roof);height:16%;min-height:88px;display:grid;align-content:end;justify-items:center;padding-bottom:4px;font-size:14px;line-height:1.2}
