@@ -301,9 +301,15 @@ function model(){
     const add=(i,x)=>{const c=st(i);if(!c.hidden)t.subs.push(lf(i,String(c.text??x),c,s))};
     (d.s||[]).forEach((x,i)=>add(id+'_'+i,x));
     own.filter(o=>o.p===id).forEach(o=>add(o.id,o.text));
-    t.leaf=t.subs.length?t.subs:[lf(id,'',s,null)];
+    // Gemeinsam heißt: jeder hat einen eigenen Teil (Dokument <id>~a und <id>~b) mit der halben Punktzahl.
+    // Ein Häkchen aus der Zeit vor der Zuteilung zählt für den, der es gesetzt hat.
+    const two=l=>l.who!=='ab'?null:['a','b'].map(w=>{const o=st(l.id+'~'+w),u=o.done!=null?o:l.at&&(!l.by||l.by==='ab'||l.by===w)?{done:true,at:l.at,by:l.by,ev:l.ev}:{},at=+u.at||0,has=!!u.done;
+      return{...l,id:l.id+'~'+w,base:l.id,who:w,shared:true,done:has&&(f==='o'||at>=pr[0]),at:has?at:0,by:u.by??null,ev:u.ev??null}});
+    t.log=t.subs.length?t.subs:[lf(id,'',s,null)];
+    for(const l of t.log){l.wt=1/t.log.length;l.parts=two(l);if(l.parts){l.parts.forEach(q=>{q.wt=l.wt/2});l.done=l.parts.every(q=>q.done)}}
+    t.leaf=t.log.flatMap(l=>l.parts||[l]);
     t.n=t.leaf.length;t.d=t.leaf.filter(l=>l.done).length;
-    t.w=t.leaf.every(l=>l.who===t.leaf[0].who)?t.leaf[0].who:'mix';
+    t.w=t.log.every(l=>l.who===t.log[0].who)?t.log[0].who:'mix';
     return t;
   };
   M=[];for(const[id,d]of base){const t=mk(id,d);if(t)M.push(t)}
@@ -335,16 +341,20 @@ function offer(text,u){undo=u;$('ut').textContent=text;$('undo').hidden=false;cl
 $('ub').onclick=()=>{const u=undo;undo=null;$('undo').hidden=true;if(typeof u==='function')u();else if(u)save(u)};
 
 // Abhaken mit Protokoll. Jede Erledigung ist ein Eintrag; Zurücknehmen löscht ihn und stellt den vorherigen Stand her.
+// Nur den eigenen Teil einer gemeinsamen Aufgabe hakt man ab
+const can=l=>!l.shared||l.who===me;
+// Gehört ein Protokolleintrag zu diesem Schritt? Auch über einen Wechsel zwischen „einer“ und „gemeinsam“ hinweg
+const covers=(e,l)=>e.l===l.id||String(e.l).split('~')[0]===(l.base||l.id)&&(!l.shared||e.w===l.who||e.w==='ab');
 const pairs=ids=>M.flatMap(t=>t.leaf.filter(l=>ids.includes(l.id)).map(l=>({t,l})));
 function check(ps,who=me){
   if(!ps.length)return[];const at=Date.now(),d=new Date(at),k=`log/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}_${me||'a'}`,e={},out=[];
-  for(const{t,l}of ps){const i=uid();e[i]={t:at,k:t.id,l:l.id,w:who,m:Math.round(t.m/t.n*10)/10,p:Math.round(t.p/t.n*100)/100,r:t.r,x:t.x,s:l.x};out.push([l.id,{done:true,at,by:who,ev:[k,i]}])}
+  for(const{t,l}of ps){const i=uid(),w=l.shared?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
   for(const t of new Set(ps.map(p=>p.t)))if(t.date&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){plans[t.id]={date:t.date,sh:t.sh};out.push([t.id,{date:null,sh:0}])}
   save([...out,[k,{e}]]);return ps.map(p=>p.l.id);
 }
 function uncheck(ps){
   const lg={},out=[];
-  for(const{t,l}of ps){if(l.ev)(lg[l.ev[0]]??={e:{}}).e[l.ev[1]]=null;const o=t.f!=='o'&&EV.find(e=>e.l===l.id&&e.i!==l.ev?.[1]);out.push([l.id,o?{done:true,at:o.t,by:o.w,ev:[o.k2,o.i]}:{done:false,at:0,by:null,ev:null}])}
+  for(const{t,l}of ps){if(l.ev)(lg[l.ev[0]]??={e:{}}).e[l.ev[1]]=null;const o=t.f!=='o'&&EV.find(e=>covers(e,l)&&e.i!==l.ev?.[1]);out.push([l.id,o?{done:true,at:o.t,by:o.w,ev:[o.k2,o.i]}:{done:false,at:0,by:null,ev:null}])}
   for(const t of new Set(ps.map(p=>p.t)))if(plans[t.id]){out.push([t.id,plans[t.id]]);delete plans[t.id]}
   save([...out,...Object.entries(lg)]);
 }
@@ -361,7 +371,7 @@ const vetos=w=>Math.max(0,wins().filter(x=>x.w===w).length-PV.filter(e=>e.art===
 const isR=t=>t.f!=='o'&&t.f!=='g';
 function pushE(t,d,at,cr){ // Einträge fürs Schieben, je Person einer
   const o=owner(t);if(!o||isR(t)||needs(t).length)return[];
-  return(o==='ab'?['a','b']:[o]).map(w=>{const e=mEntry(t,at,w);if(o==='ab')e.p/=2;if(paused(w,d)){e.p=0;e.ps=1}else if(cr[w]>0){cr[w]--;e.p=0;e.fr=1}return e});
+  return(o==='ab'?['a','b']:[o]).map(w=>{const e=mEntry(t,at,w),op=t.leaf.filter(l=>!l.done&&l.who===w);if(o==='ab'||op.length&&op.every(l=>l.shared))e.p/=2;if(paused(w,d)){e.p=0;e.ps=1}else if(cr[w]>0){cr[w]--;e.p=0;e.fr=1}return e});
 }
 const creds=()=>({a:cred('a'),b:cred('b')});
 const cost=t=>pushE(t,day(0),0,creds()).reduce((a,e)=>a+e.p,0);
@@ -399,10 +409,10 @@ function hitGoal(t){
 function late(t,ls,d,who){
   const today=d===day(0),at=today?Date.now():+pd(d)+72e6,k=`log/${d.slice(0,7)}_${me||'a'}`,e={},undoE={},ops=[],old=[],d0=+sod(at),goal=t.f==='g';
   if(goal){const[a,b]=weekAt(at);if(EV.filter(x=>x.k===t.id&&x.t>=a&&x.t<b).length>=t.z)return'In dieser Woche ist das Ziel schon erreicht.'}
-  else{if(t.f==='o'&&ls.every(l=>l.done))return'Das ist schon erledigt.';ls=ls.filter(l=>!(t.f==='o'&&l.done)&&!EV.some(x=>x.l===l.id&&+sod(x.t)===d0));if(!ls.length)return'An diesem Tag ist das schon eingetragen.'}
+  else{if(t.f==='o'&&ls.every(l=>l.done))return'Das ist schon erledigt.';ls=ls.filter(l=>!(t.f==='o'&&l.done)&&!EV.some(x=>covers(x,l)&&+sod(x.t)===d0));if(!ls.length)return'An diesem Tag ist das schon eingetragen.'}
   for(const l of goal?t.leaf:ls){const i=uid();undoE[i]=null;
-    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:who,m:Math.round(t.m/t.n*10)/10,p:Math.round(t.p/t.n*100)/100,r:t.r,x:t.x,s:l.x};
-    if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
+    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:l.shared?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x};
+    if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:l.shared?l.who:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
   if(t.date&&!isR(t)&&(goal||t.leaf.every(l=>l.done||ls.includes(l)))){
     ops.push([t.id,{date:null,sh:0}]);old.push([t.id,{date:t.date,sh:t.sh}]);
     const m={},n={};for(const x of PV)if(x.art==='s'&&x.k===t.id&&x.t>=d0){const{i,k2,...v}=x;(m[k2]??={})[i]=null;(n[k2]??={})[i]=v}
@@ -415,32 +425,32 @@ function openLate(t,g){ // t: Aufgabe zum Nachtragen, g: vorhandene Einträge zu
   if(!me)return whoAreYou();nt={t:t?.id,g:g?.map(x=>x.i)};
   $('nh').textContent=g?'Eintrag ändern':'Nachtragen';$('nx').textContent=g?`${g[0].x}${g.length>1?` (${g.length} Unterpunkte)`:g[0].s?' – '+g[0].s:''}`:t.x;
   $('nd').max=day(0);$('nd').value=g?ymd(new Date(g[0].t)):day(-1);
-  $('nwl').hidden=g?!!g[0].z:t.f==='g';$('nw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('nw').value=g?g[0].w:me;
+  $('nwl').hidden=g?!!g[0].z||String(g[0].l).includes('~'):t.f==='g';$('nw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('nw').value=g?g[0].w:me;
   $('nl').innerHTML=!g&&t.subs.length?'<strong>Was wurde gemacht?</strong>'+t.subs.map(s=>`<label class="ckl"><input type="checkbox" value="${esc(s.id)}" ${t.f==='o'&&s.done?'disabled':'checked'}><span>${esc(s.x)}</span></label>`).join(''):'';
   $('ndel').hidden=!g;$('ne').textContent='';$('nb2').textContent=g?'Speichern':'Eintragen';$('ndg').showModal();
 }
 function saveLate(){
   const d=$('nd').value,w=$('nw').value,err=x=>{$('ne').textContent=x};if(!d||d>day(0))return err('Bitte wähle heute oder einen früheren Tag.');
   if(nt.g){const ops=[],old=[];
-    for(const x of PV.filter(e=>nt.g.includes(e.i))){const at=ymd(new Date(x.t))===d?x.t:d===day(0)?Date.now():+pd(d)+72e6,nw=x.z?x.w:w;
+    for(const x of PV.filter(e=>nt.g.includes(e.i))){const at=ymd(new Date(x.t))===d?x.t:d===day(0)?Date.now():+pd(d)+72e6,nw=x.z||String(x.l).includes('~')?x.w:w;
       ops.push([x.k2,{e:{[x.i]:{t:at,w:nw}}}]);old.push([x.k2,{e:{[x.i]:{t:x.t,w:x.w}}}]);
       const l=x.z?null:M.flatMap(t=>t.leaf).find(l=>l.id===x.l);
       if(l){const n=EV.filter(e=>e.l===x.l).map(e=>e.i===x.i?{...e,t:at,w:nw}:e).sort((a,b)=>b.t-a.t)[0];if(l.done||l.at){ops.push([l.id,{at:n.t,by:n.w,ev:[n.k2,n.i]}]);old.push([l.id,{at:l.at,by:l.by,ev:l.ev}])}}}
     $('ndg').close();save(ops);offer('Eintrag geändert',old);return}
-  const t=every().find(t=>t.id===nt.t);if(!t)return;const ids=[...$('nl').querySelectorAll('input:checked')].map(i=>i.value),ls=t.subs.length?t.leaf.filter(l=>ids.includes(l.id)):t.leaf;
+  const t=every().find(t=>t.id===nt.t);if(!t)return;const ids=[...$('nl').querySelectorAll('input:checked')].map(i=>i.value),ls=t.f==='g'?t.leaf:t.log.filter(l=>!t.subs.length||ids.includes(l.id)).flatMap(l=>l.parts?l.parts.filter(q=>w==='ab'||q.who===w):[l]);
   if(!ls.length)return err('Wähle mindestens einen Punkt aus.');
   const er=late(t,ls,d,w);if(er)err(er);else $('ndg').close();
 }
 // Routinen, deren Zeitraum gestern zu Ende ging und die nicht oder nur teilweise eingetragen sind
 function missedY(){
   const now=+sod(Date.now()),y=now-1;return M.filter(t=>isR(t)&&t.c<now).map(t=>{const p=period(t.f,y);if(p[1]!==now||restful(t,p)||(t.date&&+pd(t.date)>=p[1]))return{ls:[]};
-    return{t,ls:t.leaf.filter(l=>hit(l)&&!EV.some(e=>e.l===l.id&&e.t>=p[0]&&e.t<p[1]))}}).filter(x=>x.ls.length);
+    return{t,ls:t.leaf.filter(l=>hit(l)&&can(l)&&!EV.some(e=>covers(e,l)&&e.t>=p[0]&&e.t<p[1]))}}).filter(x=>x.ls.length);
 }
 // Was für noch offene Teile einer Aufgabe fehlt
-const needs=t=>B.filter(b=>!b.done&&b.t===t.id&&(!b.s||t.leaf.some(l=>l.id===b.s&&!l.done)));
+const needs=t=>B.filter(b=>!b.done&&b.t===t.id&&(!b.s||t.leaf.some(l=>(l.base||l.id)===b.s&&!l.done)));
 const every=()=>[...M,...Z];
 // Was der andere dir zugeteilt hat, gibst du nur mit einem Veto wieder ab
-const locked=l=>l.who===me&&!l.done&&l.wb&&l.wb!==me;
+const locked=l=>!l.shared&&l.who===me&&!l.done&&l.wb&&l.wb!==me;
 let vt=null;
 function assign(t,s,w){ // s: ein Unterpunkt oder null für die ganze Aufgabe
   if(!me)return whoAreYou();const ls=s?[s]:t.leaf;if(w!==me&&ls.some(locked))return askVeto(t,s);
@@ -461,13 +471,13 @@ function doVeto(w){
 function toggle(ps,on){
   if(on&&!me)return whoAreYou();
   if(!on){const q=ps.filter(p=>p.l.done),i=q.map(p=>p.l.id);uncheck(q);const o=pairs(i).filter(p=>p.l.done);if(o.length)offer(`Letzter Eintrag entfernt. Schon am ${dt(o[0].l.at)} erledigt, daher noch abgehakt.`,()=>check(pairs(i)));return}
-  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+p.t.p/p.t.n,0))} Punkte`,()=>uncheck(pairs(ids)));
+  const q=ps.filter(p=>!p.l.done),ids=check(q);if(ids.length)offer(`+${num(q.reduce((a,p)=>a+p.t.p*p.l.wt,0))} Punkte`,()=>uncheck(pairs(ids)));
 }
 const hit=l=>!F||l.who===F||(l.who==='ab'&&F!=='0');
 const zwho=()=>zw||me||'a';
-const seen=t=>{if(V.v!=='ziele')return t.leaf.filter(l=>hit(l));const l=t.leaf.filter(l=>l.who===zwho());return l.length?l:t.leaf};
+const seen=t=>{if(V.v!=='ziele')return t.leaf.filter(l=>hit(l));const z=zwho(),l=t.leaf.filter(l=>z==='ab'?l.shared:l.who===z);return l.length?l:t.leaf};
 const give=(t,w)=>[[t.id,{who:w==='0'?null:w,wb:me}],...t.subs.filter(s=>s.ow!=null).map(s=>[s.id,{who:null}])];
-const back=t=>[[t.id,{who:t.who==='0'?null:t.who,wb:t.leaf[0].ow==null?t.leaf[0].wb:me}],...t.subs.filter(s=>s.ow!=null).map(s=>[s.id,{who:s.ow,wb:s.wb}])];
+const back=t=>[[t.id,{who:t.who==='0'?null:t.who,wb:t.log?.[0].ow==null?t.log?.[0].wb??null:me}],...t.subs.filter(s=>s.ow!=null).map(s=>[s.id,{who:s.ow,wb:s.wb}])];
 const nextW=w=>({'0':'a',a:'b',b:'ab',ab:'0',mix:'a'})[w];
 
 
@@ -515,11 +525,11 @@ const pushB=t=>`<button class="push" aria-label="${esc(t.x)} auf morgen schieben
 const rowG=(t,push)=>`<div class="task go${t.d>=t.n?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${t.d>=t.n?'true':t.d?'mixed':'false'}" aria-label="${esc(t.x)} einmal geschafft" ${!ready||ro||t.d>=t.n?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${t.d} von ${t.n} diese Woche · ${t.p} P.${t.n>1?' je Mal':''}${t.date?' · '+pill(t):''}</small><span class="dots" aria-hidden="true">${[...Array(t.n)].map((_,i)=>`<i class="${i<t.d?'on':''}"></i>`).join('')}</span></button>${push&&!ro?pushB(t):''}${av(t.w)}</div>`;
 function rowT(t,withRoom,push){
   if(t.f==='g')return rowG(t,push);
-  const v=seen(t),d=v.filter(l=>l.done).length,[a,b,late]=info(t,v),dn=d===v.length;
-  const m=[withRoom?RN[t.r]:'',t.subs.length?`${d} von ${v.length} · ${pc(d,v.length)} %`:`${t.m} Min.`,`${num(t.p*v.length/t.n)} P.`].filter(Boolean).join(' · ');
+  const v=seen(t),d=v.filter(l=>l.done).length,[a,b,late]=info(t,v),dn=d===v.length,mv=v.filter(can),md=mv.length?mv.every(l=>l.done):dn,ow=!dn&&d?[...new Set(v.filter(l=>l.shared&&!l.done&&(l.who!==me||md)).map(l=>l.who))]:[];
+  const m=[withRoom?RN[t.r]:'',t.subs.length?`${d} von ${v.length} · ${pc(d,v.length)} %`:`${t.m} Min.`,`${num(t.p*v.reduce((a,l)=>a+l.wt,0))} P.`].filter(Boolean).join(' · ');
   const nd=dn?[]:needs(t),w8=nd.length?` · <span class="late">erst kaufen: ${esc(nd[0].x)}${nd.length>1?` +${nd.length-1}`:''}</span>`:'';
   const pl=t.date&&!dn?` · <span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
-  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${dn?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(Math.min(...v.map(l=>l.due)))}`:''}${pl}${w8}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
+  return`<div class="task go${dn?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${md?'true':d?'mixed':'false'}" aria-label="${esc(t.x)} erledigt" ${!ready||ro?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${esc(m)}${t.f!=='o'&&dn?` · wieder ${dt(Math.min(...v.map(l=>l.due)))}`:''}${pl}${ow.length?` · offen bei ${ow.map(w=>esc(names()[w])).join(' und ')}`:!md&&t.leaf.some(l=>l.shared&&l.who!==me&&l.done)?` · ${esc(names()[other(me)])} ist fertig`:''}${w8}${b&&!pl?` · <span class="${late?'late':''}">${b}</span>`:''}</small></button>${push&&!ro?pushB(t):''}${av(t.w==='mix'?'x':t.w).replace('>?<',t.w==='mix'?'>±<':'>?<')}</div>`;
 }
 const groupsO=()=>G.map((g,i)=>[g,'k'+i,t=>t.g===i]),groupsR=()=>FO.slice(1).map(f=>[FQ[f],'k'+f,t=>t.f===f]);
 const lists=(gs,l,wr,empty,full=l)=>gs.map(([g,k,is])=>{const q=l.filter(is),p=full.filter(is).flatMap(seen);return q.length?`<div class="cat ${k}"><h2><span>${g}</span><span>${pc(p.filter(x=>x.done).length,p.length)} %</span></h2><div class="list">${q.map(t=>rowT(t,wr)).join('')}</div></div>`:''}).join('')||`<p class="soft" style="padding:20px 4px">${empty}</p>`;
@@ -569,11 +579,12 @@ function dTask(){
   const p=pc(t.d,t.n),[a,b,late]=info(t,t.leaf),n=names(),dn=t.d===t.n,k=t.f==='o'?'k'+t.g:'k'+t.f;
   $('tn').textContent=t.x;$('ti').textContent=[RN[t.r],FQ[t.f],G[t.g],t.m+' Min.',t.p+' Punkte'].join(' · ');
   $('ring').style.setProperty('--v',p);$('ring').textContent=p+' %';$('tb').style.width=p+'%';
-  set($('tp'),`${t.d} von ${t.n} erledigt${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
+  const S1=t.f!=='g'&&t.log.length===1&&t.log[0].parts;set($('tp'),`${S1?S1.map(q=>`${esc(n[q.who])}: ${q.done?'erledigt':'offen'}`).join(' · '):`${t.d} von ${t.n} erledigt`}${a?'<br>'+esc(a):''}${b?`<br><strong class="${late?'late':''}">${b}</strong>`:''}`);
   const L=$('tl');L.className='list '+k;L.hidden=!t.subs.length;
-  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${s.done}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.who==='0'?'':esc(wn(s.who))}${!s.done&&B.some(b=>!b.done&&b.s===s.id)?`${s.who==='0'?'':' · '}<span class="late">wartet auf Einkauf</span>`:''}</small></span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
+  const mine=s=>s.parts?!!s.parts.find(q=>q.who===me)?.done:s.done;
+  set(L,t.subs.map(s=>`<div class="sub${s.done?' done':''}" data-l="${esc(s.id)}"><button class="ck" role="checkbox" aria-checked="${mine(s)}" aria-label="${esc(s.x)}" ${!ready||ro?'disabled':''}></button><span class="tx">${esc(s.x)}<small>${s.parts?'Gemeinsam · '+s.parts.map(q=>`${esc(n[q.who])} ${q.done?'✓':'offen'}`).join(', '):s.who==='0'?'':esc(wn(s.who))}${!s.done&&B.some(b=>!b.done&&b.s===s.id)?`${s.who==='0'?'':' · '}<span class="late">wartet auf Einkauf</span>`:''}</small></span><button class="who" ${!ready||ro?'disabled':''} aria-label="Zugeteilt: ${esc(wn(s.who))}. Tippen zum Ändern">${av(s.who)}</button></div>`).join(''));
   $('sa').hidden=ro;opts($('sw'),$('sw').value||'','<option value="">Wie Aufgabe</option>');$('sb').disabled=!ready;
-  $('tall').disabled=!ready||ro;$('tall').textContent=dn?(t.f==='o'?'Wieder öffnen':'Nochmal gemacht'):t.d?'Rest erledigt':'Erledigt';
+  $('tall').disabled=!ready||ro;const my=t.leaf.filter(can),md=my.length>0&&my.every(l=>l.done),sh=t.leaf.some(l=>l.shared);$('tall').textContent=!my.length||!md?(sh?'Mein Teil ist erledigt':my.some(l=>l.done)?'Rest erledigt':'Erledigt'):t.f==='o'?(sh?'Meinen Teil wieder öffnen':'Wieder öffnen'):'Nochmal gemacht';
   if(goal){
     $('ti').textContent=`${t.w==='ab'?'Gemeinsames Ziel':'Persönliches Ziel von '+n[t.w]} · ${t.n}-mal pro Woche · ${t.p} Punkte${t.n>1?' je Mal':''}`;
     set($('tp'),`${t.d} von ${t.n} diese Woche geschafft`);$('tl').hidden=$('sa').hidden=true;
@@ -599,11 +610,11 @@ function dZiele(){
   set($('zp'),['a','b','ab'].map(x=>`<button data-z="${x}" aria-pressed="${x===w}">${esc(n[x])}<small>${x==='ab'?(k2=>k2+(k2===1?' Ziel':' Ziele'))(Z.filter(t=>t.w==='ab').length):num(share(PV.filter(e=>e.t>=k[0]),x))+' Punkte'}</small></button>`).join(''));
   const g=Z.filter(t=>t.w===w),ok=g.filter(t=>t.d>=t.n).length;
   set($('zl'),`<div class="cat k1"><h2><span>${w==='ab'?'Gemeinsame Ziele':'Persönliche Ziele'}</span><span>${g.length?`${ok} von ${g.length}`:''}</span></h2>${g.length?`<div class="list">${g.map(t=>rowG(t)).join('')}</div>`:`<p class="soft" style="padding:4px">Noch keine Ziele. Leg unten etwas an, das dir guttut, zum Beispiel „Eine Seite lesen“ oder „Spazieren gehen“.</p>`}</div>`);
-  const d=every().filter(t=>t.date&&t.d<t.n&&(owner(t)===w||owner(t)==='ab')&&+pd(t.date)<k[1]).sort((a,b)=>a.date<b.date?-1:1),by=[...new Set(d.map(t=>t.date))];
+  const d=every().filter(t=>t.date&&t.d<t.n&&(w==='ab'&&t.f!=='g'?t.leaf.some(l=>l.shared&&!l.done):owner(t)===w||owner(t)==='ab')&&+pd(t.date)<k[1]).sort((a,b)=>a.date<b.date?-1:1),by=[...new Set(d.map(t=>t.date))];
   set($('zd'),d.length?`<div class="cat kd"><h2><span>Mit Datum vorgenommen</span></h2>${by.map(x=>`<p class="soft" style="padding:4px">${x===day(0)?'Heute':pd(x).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><div class="list" style="margin-bottom:10px">${d.filter(t=>t.date===x).map(t=>rowT(t,true,x<=day(0))).join('')}</div>`).join('')}</div>`:'');
   const td=w==='ab'?[]:[...often(EV.filter(e=>e.t>=+sod(Date.now())&&(e.w===w||e.w==='ab')))];
   set($('zg'),w==='ab'?'<p class="soft">Gemeinsame Ziele zählen für euch beide: Jeder bekommt die Hälfte der Punkte, und wird das Wochenziel erreicht, darf jeder einmal gratis schieben.</p>':`<div class="two"><div><b>${cred(w)}</b>Gratis-Schieben</div><div><b>${vetos(w)}</b>${vetos(w)===1?'Veto':'Vetos'}</div></div>${paused(w)?'<p style="margin-top:10px"><strong>Macht gerade Pause</strong></p>':''}`);
-  const mt2=M.filter(t=>t.leaf.some(l=>l.who===w&&!l.done)&&!d.includes(t));
+  const mt2=M.filter(t=>t.leaf.some(l=>(w==='ab'?l.shared:l.who===w)&&!l.done)&&!d.includes(t));
   set($('zt2'),(mt2.length?`<div class="cat km"><h2><span>${w==='ab'?'Gemeinsame Aufgaben':'Zugeteilte Aufgaben'}</span><span>${mt2.length}</span></h2><div class="list">${mt2.map(t=>rowT(t,true)).join('')}</div></div>`:'')+(td.length?`<div class="cat k2"><h2><span>Heute geschafft</span><span>+${num(share(EV.filter(e=>e.t>=+sod(Date.now())),w))}</span></h2><div class="list">${td.map(o=>`<div class="sub" style="padding-left:14px"><span class="tx">${esc(o.x)}<small>${esc(RN[o.r]||'')}</small></span></div>`).join('')}</div></div>`:''));
   $('zx').placeholder=w==='ab'?'Neues gemeinsames Ziel':'Neues persönliches Ziel';
   $('za').hidden=ro;$('zb').disabled=!ready;
@@ -621,7 +632,7 @@ $('gl').onclick=()=>{const id=eg;$('gd').close();if(V.v==='task')goBack();save([
 const four=w=>{const n=names();return['a','b','ab','0'].map(k=>`<button data-w="${k}" aria-pressed="${k===w}">${av(k)}<span>${k==='0'?'Niemand':esc(n[k])}</span></button>`).join('')};
 function dHeute(){
   const rt=M.filter(t=>t.f!=='o'),due=rt.filter(t=>seen(t).some(l=>!l.done));
-  const op=every().filter(t=>t.date&&t.d<t.n&&seen(t).length).sort((a,b)=>a.date<b.date?-1:1),now=op.filter(t=>t.date<=day(0));
+  const op=every().filter(t=>t.date&&t.d<t.n&&seen(t).some(l=>!l.done)).sort((a,b)=>a.date<b.date?-1:1),now=op.filter(t=>t.date<=day(0));
   const E=hz==='e';$('v-heute').classList.toggle('shop',E);
   if(E){document.querySelectorAll('[data-hz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hz===hz));
     const o=B.filter(b=>!b.done),rs=R.filter(r=>o.some(b=>b.r===r.id));
@@ -652,7 +663,7 @@ const dayK=t=>+sod(t);
 function often(ev){
   const m=new Map();for(const e of ev){const o=m.get(e.k)||m.set(e.k,{k:e.k,x:every().find(t=>t.id===e.k)?.x??e.x,r:e.r,last:e,a:new Set(),b:new Set(),s:new Map()}).get(e.k);
     for(const w of['a','b'])if(e.w===w||e.w==='ab')o[w].add(dayK(e.t));
-    if(e.s){const q=o.s.get(e.l)||o.s.set(e.l,{x:e.s,last:e,a:0,b:0}).get(e.l);for(const w of['a','b'])if(e.w===w||e.w==='ab')q[w]++}}
+    if(e.s){const lk=String(e.l).split('~')[0],q=o.s.get(lk)||o.s.set(lk,{x:e.s,last:e,a:0,b:0}).get(lk);for(const w of['a','b'])if(e.w===w||e.w==='ab')q[w]++}}
   return[...m.values()].sort((x,y)=>y.a.size+y.b.size-x.a.size-x.b.size||y.last.t-x.last.t);
 }
 // Wie zuverlässig läuft eine Routine? Zählt abgeschlossene Zeiträume, der laufende nur, wenn er schon geschafft ist.
@@ -661,7 +672,7 @@ const restful=(t,p)=>{const l=[...new Set(t.leaf.map(l=>l.who))];return l.every(
 function periods(t){ // [{p:[von,bis], n: Anteil 0..1, run: läuft noch}]
   const ev=EV.filter(e=>e.k===t.id),now=Date.now(),out=[];const f0=period(t.f,t.fc)[0];let p=period(t.f,Math.min(t.fc,ev.length?ev[ev.length-1].t:t.fc)),first=true;
   for(let i=0;i<1500&&p[0]<=now;i++){
-    const got=new Set(ev.filter(e=>e.t>=p[0]&&e.t<p[1]).map(e=>e.l)).size,run=p[1]>now,n=Math.min(1,got/t.n);
+    const pe=ev.filter(e=>e.t>=p[0]&&e.t<p[1]),got=t.leaf.filter(l=>pe.some(e=>covers(e,l))).length,run=p[1]>now,n=Math.min(1,got/t.n);
     // der angebrochene erste Zeitraum zählt nur, wenn etwas geschafft wurde; Pausen und spätere Startdaten zählen nicht
     if(n>0||(!run&&!first&&p[0]>f0&&!restful(t,p)&&!(t.date&&p[1]<=+pd(t.date))))out.push({p,n,run});
     first=false;p=period(t.f,p[1]);
@@ -701,9 +712,9 @@ function evalu(n,all,N){
   const hg=hgroups();
   $('hist').innerHTML=hg.slice(0,hn).map((g,i)=>{const e=g[0];return`<div class="h" data-h="${i}"><button class="who" ${ro?'disabled':''} aria-label="Zählt für ${esc(wn(e.w))}. Tippen zum Ändern">${av(e.w)}</button><div class="${e.art?'':'edt'}">${esc(e.x)}${g.length>1?` (${g.length} Unterpunkte)`:e.s?' – '+esc(e.s):''}${e.art==='s'?' geschoben':e.art==='v'?': Veto eingelegt':''} <strong>${e.art==='v'?'':e.fr?'gratis':e.ps?'Pause':num(g.reduce((a,x)=>a+(+x.p||0),0)).replace(/^(?!−|0$)/,'+')}</strong><small>${esc(RN[e.r]||'')}, ${dt(e.t)} um ${new Date(e.t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="x" ${ro?'disabled':''} aria-label="Eintrag löschen">×</button></div>`}).join('')||'<p>Noch keine Einträge.</p>';
   $('hmore').hidden=hg.length<=hn;
-  const pr=['a','b','ab','0'].map(w=>{const l=all.filter(x=>x.who===w);return{w,l,d:l.filter(x=>x.done).length}});
-  $('sum').textContent=N?`${N-pr[3].l.length} von ${N} Schritten sind zugeteilt.`:'Noch keine Aufgaben angelegt.';
-  $('ppl').innerHTML=pr.map(p=>`<div class="p w${p.w}">${av(p.w)}<strong>${esc(n[p.w])}</strong><b>${pc(p.d,p.l.length)} %</b><div class="bar"><i style="width:${pc(p.d,p.l.length)}%"></i></div><small>${p.d} von ${p.l.length} Schritten erledigt, offen: ${dur(p.l.filter(x=>!x.done).reduce((a,x)=>a+x.t.m/x.t.n,0))}</small></div>`).join('');
+  const pr=['a','b','0'].map(w=>{const l=all.filter(x=>x.who===w);return{w,l,d:l.filter(x=>x.done).length}});
+  $('sum').textContent=N?`${N-pr[2].l.length} von ${N} Schritten sind zugeteilt.`:'Noch keine Aufgaben angelegt.';
+  $('ppl').innerHTML=pr.map(p=>`<div class="p w${p.w}">${av(p.w)}<strong>${esc(n[p.w])}</strong><b>${pc(p.d,p.l.length)} %</b><div class="bar"><i style="width:${pc(p.d,p.l.length)}%"></i></div><small>${p.d} von ${p.l.length} Schritten erledigt, offen: ${dur(p.l.filter(x=>!x.done).reduce((a,x)=>a+x.t.m*x.wt,0))}</small></div>`).join('');
 }
 $('per').onclick=e=>{const p=e.target.dataset.p;if(p!=null){per=p;wo=0;draw()}};
 $('wp').onclick=()=>{wo++;draw()};$('wx').onclick=()=>{wo--;draw()};$('hwb').onclick=()=>{per='w';wo=isFirst()&&!isLast()?1:0;nav({v:'stats'},'')};
@@ -713,22 +724,22 @@ function delG(g){const keep=g.map(({i,k2,...v})=>[k2,{e:{[i]:v}}]),lv=pairs(g.ma
 $('hist').onclick=e=>{
   const b=e.target.closest('button'),i=e.target.closest('.h')?.dataset.h;if(i==null||!ready||ro)return;const g=hgroups()[i];if(!b){if(e.target.closest('.edt'))openLate(null,g);return}
   if(b.matches('.x'))return delG(g);
-  if(g[0].art==='v')return;const w=nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
+  if(g[0].art==='v')return;if(!g[0].z&&g.some(x=>String(x.l).includes('~')))return say('Bei gemeinsamen Aufgaben hat jeder seinen eigenen Eintrag.');const w=nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
 };
 
 
 for(const i of['rf','hf'])$(i).onclick=e=>{const f=e.target.closest('button')?.dataset.f;if(f!=null){F=f;draw()}};
 $('mode').onclick=e=>{const m=e.target.closest('button')?.dataset.mode;if(m){mode=m;draw()}};
 for(const i of['rl','hl','hp','zl','zd','zt2'])$(i).onclick=e=>{const b=e.target.closest('button'),t=every().find(t=>t.id===e.target.closest('.task')?.dataset.t);if(!t)return;
-  if(b?.matches('.push'))plan(t,day(1));else if(t.f==='g'&&b?.matches('.ck'))hitGoal(t);else if(b?.matches('.ck')){const v=seen(t);toggle(v.map(l=>({t,l})),!v.every(l=>l.done))}else nav({v:'task',id:t.id,r:t.r,from:V.v==='heute'||V.v==='ziele'?V.v:undefined})};
+  if(b?.matches('.push'))plan(t,day(1));else if(t.f==='g'&&b?.matches('.ck'))hitGoal(t);else if(b?.matches('.ck')){if(!me)return whoAreYou();const v=seen(t).filter(can);if(!v.length)return say(`Das ist der Teil von ${names()[other(me)]}.`);toggle(v.map(l=>({t,l})),!v.every(l=>l.done))}else nav({v:'task',id:t.id,r:t.r,from:V.v==='heute'||V.v==='ziele'?V.v:undefined})};
 // Schnell erfassen: mehrere Aufgaben oder Unterpunkte nacheinander, das Feld bleibt aktiv
 const qk={o:'0',r:'w'},ptO=PT.map(([v,x])=>`<option value="${v}">${x}, ${v} P.</option>`).join('');$('qp').innerHTML=ptO;$('qp').value=10;
 $('qk').onchange=e=>{qk[mode]=e.target.value};
 $('qa').onsubmit=e=>{e.preventDefault();const x=$('qx').value.trim(),d=$('qd').value;if(!x||!ready||ro)return;if(!me)return whoAreYou();if(d&&d<day(0))return say('Die Fälligkeit liegt in der Vergangenheit.');$('qx').value=$('qd').value='';$('qx').focus();save(newOps({x,g:mode==='o'?+qk.o:2,f:mode==='o'?'o':qk.r,m:10,p:+$('qp').value,r:V.r,who:$('qw').value||'0',date:d||null,subs:[]}))};
 $('sa').onsubmit=e=>{e.preventDefault();const x=$('sx').value.trim(),t=curT();if(!x||!t||!ready||ro)return;$('sx').value='';$('sx').focus();const w=$('sw').value;save([[uid(),{p:t.id,text:x,done:false,at:0,who:w===''?null:w,wb:me}]])};
 const curT=()=>every().find(t=>t.id===V.id);
-$('tl').onclick=e=>{const b=e.target.closest('.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.who'))assign(t,s,nextW(s.who));else toggle([{t,l:s}],!s.done)};
-$('tall').onclick=()=>{const t=curT();if(t.f==='g')return hitGoal(t);const a=t.leaf.map(l=>({t,l}));if(t.d<t.n)toggle(a,true);else if(t.f==='o')toggle(a,false);else if(!me)whoAreYou();else{const ids=check(a);offer(`+${num(t.p)} Punkte`,()=>uncheck(pairs(ids)))}};
+$('tl').onclick=e=>{const b=e.target.closest('.ck,.who,.tx'),t=curT(),s=t?.subs.find(s=>s.id===e.target.closest('.sub')?.dataset.l);if(!s||!b||!ready||ro)return;if(b.matches('.who'))assign(t,s,nextW(s.who));else{if(!me)return whoAreYou();const l=s.parts?s.parts.find(q=>q.who===me):s;toggle([{t,l}],!l.done)}};
+$('tall').onclick=()=>{const t=curT();if(t.f==='g')return hitGoal(t);if(!me)return whoAreYou();const a=t.leaf.filter(can).map(l=>({t,l}));if(!a.every(p=>p.l.done))toggle(a,true);else if(t.f==='o')toggle(a,false);else{const ids=check(a);offer(`+${num(a.reduce((q,p)=>q+t.p*p.l.wt,0))} Punkte`,()=>uncheck(pairs(ids)))}};
 $('tw').onclick=e=>{const w=e.target.closest('button')?.dataset.w,t=curT();if(w&&ready&&w!==t.w)assign(t,null,w)};
 $('nf').onsubmit=e=>{e.preventDefault();saveLate()};$('nc').onclick=()=>$('ndg').close();
 $('ndel').onclick=()=>{const g=PV.filter(e=>nt.g.includes(e.i));$('ndg').close();delG(g)};
