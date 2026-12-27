@@ -244,7 +244,7 @@ dialog::backdrop{background:#10061099}
 <dialog id="pld" aria-labelledby="plh"><form id="plg" class="f"><h2 id="plh">Wann ist es wieder dran?</h2><p id="plx"></p><label>Wiederholen<select id="plf"></select></label><div class="two" id="plm"><label>Nächstes Mal im<select id="pla"></select></label><label>In welcher Woche?<select id="plw"></select></label></div><p class="soft" id="pli" role="status"></p><button class="btn" id="plb">Speichern</button><button type="button" class="alt" id="plc">So lassen</button></form></dialog>
 <dialog id="alm" aria-labelledby="almc"><div class="siren" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500 22 20.500H2zM12 10v5M12 17.600v.4"/></svg></div><div id="almc"></div><button id="almz">Mache ich gleich</button></dialog>
 <dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label><span id="sgxl"></span><input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Müllabfuhr</button><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Wäsche</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Einkaufen</button></div><label>Raum (optional)<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><p class="soft" id="sgp" role="status"></p><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
-<dialog id="dkd" aria-labelledby="dkh"><form id="dkf" class="f"><h2 id="dkh" style="text-align:center"></h2><button type="button" id="dkb" aria-label="Herz schicken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/></svg></button><div class="seg" id="dks"><button type="button" data-dk="0" aria-pressed="true">Dankeschön!</button><button type="button" data-dk="1" aria-pressed="false">Eigener Text</button></div><label id="dkl" hidden>Dein Text<input id="dkx" maxlength="80" autocomplete="off" enterkeyhint="send"></label><button class="btn" id="dkg">Herz schicken</button><p class="soft" id="dkp" role="status" style="text-align:center"></p><button type="button" class="alt" id="dkc">Schließen</button></form></dialog>
+<dialog id="dkd" aria-labelledby="dkh"><form id="dkf" class="f"><h2 id="dkh" style="text-align:center"></h2><button type="button" id="dkb" aria-label="Herz schicken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/></svg></button><div class="seg" id="dks"><button type="button" data-dk="0" aria-pressed="true">Dankeschön!</button><button type="button" data-dk="1" aria-pressed="false">Eigener Text</button></div><label id="dkl" hidden>Dein Text<input id="dkx" maxlength="80" autocomplete="off" enterkeyhint="send"></label><div><strong id="dkbl">Bonuspunkte dazu?</strong><div class="seg four4" id="dkq" role="group" aria-labelledby="dkbl" style="margin:6px 0 0;background:var(--bg)"><button type="button" data-dp="0">Keine</button><button type="button" data-dp="2">+2</button><button type="button" data-dp="5">+5</button><button type="button" data-dp="10">+10</button></div></div><button class="btn" id="dkg">Herz schicken</button><p class="soft" id="dkp" role="status" style="text-align:center"></p><button type="button" class="alt" id="dkc">Schließen</button></form></dialog>
 <dialog id="hzd" aria-labelledby="hzt"><div class="gross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/></svg></div><h2 id="hzt"></h2><p id="hzv"></p><button id="hz1"></button><button id="hz2">Schließen</button></dialog>
 <dialog id="jd" aria-labelledby="jdh"><form id="jf" class="f"><h2 id="jdh"></h2><div class="seg" id="ja" style="margin:0"><button type="button" data-ja="s">Zum Abhaken</button><button type="button" data-ja="p">Mit Punkten</button></div><p class="soft" id="jai"></p><label><span id="j1l"></span><input id="j1" maxlength="60" required autocomplete="off"></label>
 <div id="js" class="f"><label>Was zählt ihr?<select id="j8"><option value="f">Folgen einer Serie</option><option value="k">Kapitel</option><option value="b">Bücher</option><option value="a">Ausflüge</option><option value="m">Etwas anderes</option></select></label><div id="jst"></div><label id="j9l">Wie viele insgesamt?<input id="j9" type="number" min="1" max="200" inputmode="numeric"></label><label id="j10l">Wie weit seid ihr schon?<select id="j10"></select></label><label>Punkte je Mal, für euch zusammen<select id="j11"><option value="0">Keine Punkte</option><option value="2">2 Punkte</option><option value="5">5 Punkte</option><option value="10">10 Punkte</option><option value="20">20 Punkte</option></select></label></div>
@@ -364,7 +364,7 @@ let server=new Map(),logs=new Map(),pend=new Map(),queue=Promise.resolve(),db=nu
 let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],B=[],SG=[],DK=[],GL=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',live={},oall=false,hn=12,asked=false,mt;
 const EH={f:['Folge','Folgen'],k:['Kapitel','Kapitel'],b:['Buch','Bücher'],a:['Ausflug','Ausflüge'],m:['Mal','Mal']},GF=['#e0557f','#4b8fe8','#e09a2f','#3fa57f','#8d6fdc','#d9694a'];
 const base=new Map(); // Vorlagen: bewusst leer, alle Aufgaben werden selbst angelegt
-const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';const ZP=[0,2,5,10,20,40,60];
+const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';RN.dk='Danke';const ZP=[0,2,5,10,20,40,60];
 // Daten: tasks/<id> hält Änderungen je Aufgabe und Unterpunkt, log/<Monat>_<Profil> alle Erledigungen.
 const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const mg=(a,b)=>{const o={...a};for(const k in b)o[k]=isO(b[k])&&isO(o[k])?mg(o[k],b[k]):b[k];return o};
@@ -427,7 +427,7 @@ function model(){
   M=[];for(const[id,d]of base){const t=mk(id,d);if(t)M.push(t)}
   for(const o of own)if(o.room&&!o.p&&!o.goal&&!o.buy&&!o.sig&&!base.has(o.id)){const t=mk(o.id,{r:o.room,g:3,m:5,x:'',f:'o'});if(t)M.push(t)}
   SG=own.filter(o=>o.sig&&(o.who==='a'||o.who==='b')).map(o=>({id:o.id,x:String(o.text),r:RN[o.room]?o.room:'',who:o.who,by:o.by,c:+o.c||0,seen:+o.seen||0,gl:+o.gl||0,ok:+o.ok||0,pl:o.pl||'',cx:!!o.cx})).sort((a,b)=>b.c-a.c);
-  DK=own.filter(o=>o.dk&&(o.who==='a'||o.who==='b')).map(o=>({id:o.id,x:String(o.text),who:o.who,by:o.by,c:+o.c||0,seen:+o.seen||0})).sort((a,b)=>b.c-a.c);
+  DK=own.filter(o=>o.dk&&(o.who==='a'||o.who==='b')).map(o=>({id:o.id,x:String(o.text),who:o.who,by:o.by,c:+o.c||0,seen:+o.seen||0,p:+o.bp||0})).sort((a,b)=>b.c-a.c);
   // Einkäufe: gehören zu einem Raum und wahlweise zu einer Aufgabe (t) oder einem Unterpunkt (s) davon
   B=own.filter(o=>o.buy).map(o=>{const t=M.find(t=>t.id===o.t);return{id:o.id,x:String(o.text),r:t?t.r:RN[o.room]&&o.room!=='ich'?o.room:'ku',t:t?t.id:null,tx:t?t.x:'',s:t?.subs.some(s=>s.id===o.s)?o.s:null,u:link(o.url),pr:+o.pr>0?+o.pr:0,q:Math.max(1,Math.round(+o.q)||1),who:okW(o.who),done:!!o.done,at:+o.at||0}});
   PV=[];for(const k of new Set([...[...logs.keys()].map(k=>'log/'+k),...[...pend.keys()].filter(isL)])){const e=st(k).e||{};for(const i in e)if(e[i]?.t)PV.push({...e[i],i,k2:k})}
@@ -754,21 +754,23 @@ function dHerz(){
   if(live.l)for(const g of GL)if(g.voll&&g.vl!==g.z&&!glSent.has(g.id+g.z)&&(g.art==='s'?EV.find(e=>e.k===g.id):EV[0])?.k2?.endsWith('_'+me)){glSent.add(g.id+g.z);setTimeout(()=>save([[g.id,{vl:g.z}]]),0);psSend(o,'Euer Glas ist voll!',g.x,null,'glas-'+g.id)}
   if(document.querySelector('dialog[open]')||document.visibilityState!=='visible')return;
   const h=DK.filter(d=>d.who===me&&!d.seen&&!hzOk.has(d.id));
-  if(h.length){const d=h[0],r=h.length-1;return big(d.x,`von ${n[d.by]||n[o]}${r?` und noch ${r===1?'ein Herz':r+' Herzen'}`:''}`,'Herz zurückschicken',{zu:()=>{h.forEach(x=>hzOk.add(x.id));save(h.map(x=>[x.id,{seen:Date.now()}]))},go:()=>{sendH('Dankeschön!');say(`Dein Herz an ${n[o]} ist unterwegs.`)}})}
+  if(h.length){const d=h[h.length-1];return big(d.x,`von ${n[d.by]||n[o]}${d.p?`, mit ${d.p} Bonuspunkten für dich`:''}`,'Herz zurückschicken',{zu:()=>{hzOk.add(d.id);save([[d.id,{seen:Date.now()}]])},go:()=>{sendH('Dankeschön!');say(`Dein Herz an ${n[o]} ist unterwegs.`)}})}
   const g=live.l&&GL.find(g=>g.voll&&!glOk.has(g.id+g.z));
   if(g){glOk.add(g.id+g.z);ls.set('glasok',JSON.stringify([...glOk].slice(-60)));big('Euer Glas ist voll!',g.art==='s'?`${g.x}: ${eh(g,g.z)} geschafft`:`Zusammen habt ihr es geschafft: ${g.x}`,'Zum Glas',{zu:()=>{},go:()=>{zw='ab';nav({v:'glas',id:g.id},'')}})}
 }
 const glSent=new Set(),hzOk=new Set();
-function sendH(x){const o=other(me),id=uid();save([[id,{dk:true,text:x,who:o,by:me,c:Date.now(),seen:0}]]);return[id,relay()&&psOf(o).length?psSend(o,`Ein Herz von ${names()[me]}`,x,null,id):null]}
+function sendH(x,p=0){const o=other(me),id=uid(),i=uid();save([[id,{dk:true,text:x,who:o,by:me,c:Date.now(),seen:0,...(p?{bp:p}:{})}],...(p?[[`log/${day(0).slice(0,7)}_${me}`,{e:{[i]:{t:Date.now(),k:'danke',l:'',w:o,m:0,p,art:'d',r:'dk',x:'Dankeschön',s:x==='Dankeschön!'?'':x}}}]]:[])]);return[id,relay()&&psOf(o).length?psSend(o,`Ein Herz von ${names()[me]}`,x+(p?` +${p} Bonuspunkte`:''),null,id):null]}
+let dkP=0;const dkB=p=>{dkP=p;document.querySelectorAll('[data-dp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dp===p));$('dkg').textContent=p?`Herz und ${p} Punkte schicken`:'Herz schicken'};
+$('dkq').onclick=e=>{const d=e.target.closest('button')?.dataset.dp;if(d)dkB(+d)};
 const hzZu=go=>{const f=hzA;hzA=null;$('hzd').close();f?.zu?.();if(go)f?.go?.()};
 $('hz1').onclick=()=>hzZu(true);$('hz2').onclick=()=>hzZu(false);$('hzd').addEventListener('cancel',e=>{e.preventDefault();hzZu(false)});
 const dkM=e=>{dkE=e;document.querySelectorAll('[data-dk]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.dk==='1')===e));$('dkl').hidden=!e};
-$('hhz').onclick=()=>{$('dkh').textContent=`Ein Herz für ${names()[other(me)]}`;dkM(false);$('dkx').value='';$('dkp').textContent='';$('dkp')._i=null;$('dkg').disabled=false;$('dkd').showModal()};
+$('hhz').onclick=()=>{$('dkh').textContent=`Ein Herz für ${names()[other(me)]}`;dkM(false);dkB(0);$('dkx').value='';$('dkp').textContent='';$('dkp')._i=null;$('dkg').disabled=false;$('dkd').showModal()};
 $('dks').onclick=e=>{const d=e.target.closest('button')?.dataset.dk;if(d){dkM(d==='1');if(dkE)$('dkx').focus()}};
 $('dkb').onclick=()=>$('dkf').requestSubmit();$('dkc').onclick=()=>$('dkd').close();
 $('dkf').onsubmit=e=>{e.preventDefault();if(!ready||ro||$('dkg').disabled)return;const x=dkE?$('dkx').value.trim():'Dankeschön!',nm=names()[other(me)],P=$('dkp');if(!x)return $('dkx').focus();
-  $('dkx').blur();$('dkg').disabled=true;setTimeout(()=>$('dkg').disabled=false,2500);const[id,p]=sendH(x);P._i=id;hearts($('dkd'));
-  P.textContent=p?`Dein Herz ist unterwegs.`:`${nm} hat Mitteilungen noch nicht eingeschaltet und sieht dein Herz beim nächsten Öffnen der App.`;
+  $('dkx').blur();$('dkg').disabled=true;setTimeout(()=>$('dkg').disabled=false,2500);const bp=dkP,[id,p]=sendH(x,bp);dkB(0);P._i=id;hearts($('dkd'));
+  P.textContent=p?`Dein Herz ist unterwegs${bp?`, mit ${bp} Bonuspunkten`:''}.`:`${nm} hat Mitteilungen noch nicht eingeschaltet und sieht dein Herz beim nächsten Öffnen der App.`;
   p?.then(ok=>{if(P._i===id&&!DK.find(d=>d.id===id)?.seen)P.textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung kam nicht durch. ${nm} sieht dein Herz beim nächsten Öffnen der App.`})};
 // Regal mit Gläsern für gemeinsame Vorhaben, unter Ziele bei „Gemeinsam“
 const ganz=x=>x.toLocaleString('de-DE'),eh=(g,n)=>`${ganz(n)} ${EH[g.eh][n===1?0:1]}`,kyN=(g,q)=>{const[i,k]=q.split('-');return g.eh==='f'?`Staffel ${i}, Folge ${k}`:`${EH[g.eh][0]} ${k}`};
@@ -1173,7 +1175,7 @@ function evalu(n,all,N){
   $('lead').textContent=!pv.length?'Noch keine Punkte in diesem Zeitraum.':fin?(df?`${df>0?n.a:n.b} hat mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung gewonnen und bekommt ein Veto.`:'Unentschieden!'):df?`${df>0?n.a:n.b} führt mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung.`:'Gleichstand!';
   {const sc=isFirst()&&!isLast()&&weekSum(1);$('hw').hidden=!sc||!sc.l.length;if(sc)$('hwt').textContent=`${sc.w?n[sc.w]+' hat gewonnen und bekommt ein Veto':'Es ging unentschieden aus'}. Endstand: ${n.a} ${num(sc.a)}, ${n.b} ${num(sc.b)} Punkte.`}
   $('gut').innerHTML=['a','b'].map(w=>`<div>${av(w)} <strong>${esc(n[w])}</strong><p style="margin-top:6px">${cred(w)}× Gratis-Schieben<br>${vetos(w)} ${vetos(w)===1?'Veto':'Vetos'}</p></div>`).join('');
-  $('bigs').innerHTML=['a','b'].map(w=>{const l=ev.filter(e=>e.w===w||e.w==='ab'),mi=share(pv.filter(e=>e.art==='s'),w),pl=share(ev,w),hc=new Set(l.filter(forW).map(e=>e.k+e.t)).size;return`<div class="big w${w}"><div class="row">${av(w)}${esc(n[w])}</div><b>${num(pl+mi)}</b>${num(pl)} verdient${mi?`<br>${num(mi)} fürs Verschieben`:''}<br>${l.length} Mal erledigt${hc?`<br>${hc} Mal für ${esc(n[other(w)])} miterledigt`:''}</div>`}).join('');
+  $('bigs').innerHTML=['a','b'].map(w=>{const l=ev.filter(e=>e.w===w||e.w==='ab'),mi=share(pv.filter(e=>e.art==='s'),w),da=share(pv.filter(e=>e.art==='d'),w),pl=share(ev,w),hc=new Set(l.filter(forW).map(e=>e.k+e.t)).size;return`<div class="big w${w}"><div class="row">${av(w)}${esc(n[w])}</div><b>${num(pl+mi+da)}</b>${num(pl)} verdient${da?`<br>${num(da)} als Dankeschön`:''}${mi?`<br>${num(mi)} fürs Verschieben`:''}<br>${l.length} Mal erledigt${hc?`<br>${hc} Mal für ${esc(n[other(w)])} miterledigt`:''}</div>`}).join('');
   const wi=wins();$('wk').hidden=!wi.length;
   if(wi.length){$('wt').textContent=`Gewonnene Wochen: ${n.a} ${wi.filter(x=>x.w==='a').length}, ${n.b} ${wi.filter(x=>x.w==='b').length}`;$('wl2').innerHTML=wi.slice(0,8).map(x=>{return`<div class="h">${x.w?av(x.w):'<span class="av n">=</span>'}<div>${span(x.r)}<small>${esc(n.a)} ${num(x.a)}, ${esc(n.b)} ${num(x.b)}</small></div></div>`}).join('')}
   const dd=[...Array(14)].map((_,i)=>{const d=sod(Date.now());d.setDate(d.getDate()-13+i);const l=EV.filter(e=>dayK(e.t)===+d);return{d,a:l.filter(e=>e.w==='a').length,b:l.filter(e=>e.w==='b').length,ab:l.filter(e=>e.w==='ab').length}}),mx=Math.max(1,...dd.map(x=>x.a+x.b+x.ab));
@@ -1196,7 +1198,7 @@ function evalu(n,all,N){
 let sv='u',gsel=null,gmore=false;
 const G0={z:'w',p:'',f:'',a:'',r:'',t:'',v:'',b:'',y:'p',g:'zeit'};let gq={...G0};
 try{const x=JSON.parse(ls.get('diagramm')||'{}');gq.y=x.y||'p';gq.g=x.g||'zeit'}catch{}
-const kindOf=e=>{if(e.z||e.r==='ich')return'g';if(e.o)return'o';const f=(M.find(t=>t.id===e.k)||st(e.k)).f;return!f||f==='o'?'o':'r'};
+const kindOf=e=>{if(e.art==='d')return'd';if(e.z||e.r==='ich')return'g';if(e.o)return'o';const f=(M.find(t=>t.id===e.k)||st(e.k)).f;return!f||f==='o'?'o':'r'};
 function gRange(){const d=sod(Date.now()),y=d.getFullYear(),m=d.getMonth(),D=(...a)=>+new Date(...a);
   switch(gq.z){case'w':return week(0);case'w1':return week(1);case'w4':return[week(3)[0],week(0)[1]];case'm':return[D(y,m,1),D(y,m+1,1)];case'm1':return[D(y,m-1,1),D(y,m,1)];case'j':return[D(y,0,1),D(y+1,0,1)];
     case'x':{const a=gq.v?+pd(gq.v):+d,b=gq.b?+pd(gq.b):+d,e=new Date(Math.max(a,b));e.setDate(e.getDate()+1);return[Math.min(a,b),+e]}
@@ -1219,7 +1221,7 @@ function dGraph(){
   sel($('gy'),Object.entries(GY).map(([k,v])=>[k,v[0]]),gq.y);sel($('gg'),[['zeit','Zeitverlauf'],['raum','Räume'],['auf','Aufgaben'],['tag','Wochentage'],['wen','Für wen']],gq.g);
   $('gzr').hidden=gq.z!=='x';for(const[i,k]of[['gv','v'],['gb','b']]){$(i).max=day(0);if(document.activeElement!==$(i)&&$(i).value!==gq[k])$(i).value=gq[k]}
   const c=['f','a','r','t'].filter(k=>gq[k]).length;$('gms').textContent='Weitere Filter'+(c?` (${c} aktiv)`:'');$('gx2').hidden=!c&&!gq.p&&gq.z==='w';
-  const tx=e=>every().find(t=>t.id===e.k)?.x??e.x,base=PV.filter(e=>(neg?e.art==='s'&&+e.p:!e.art)&&e.t>=a&&e.t<b&&(!gq.r||e.r===gq.r)&&(!gq.a||kindOf(e)===gq.a)&&(!gq.p||e.w===gq.p||e.w==='ab')&&(!gq.f||(gq.f==='e'?!forW(e):forW(e)===gq.f)));
+  const tx=e=>every().find(t=>t.id===e.k)?.x??e.x,base=PV.filter(e=>(neg?e.art==='s'&&+e.p:!e.art||e.art==='d'&&gq.y==='p')&&e.t>=a&&e.t<b&&(!gq.r||e.r===gq.r)&&(!gq.a||kindOf(e)===gq.a)&&(!gq.p||e.w===gq.p||e.w==='ab')&&(!gq.f||(gq.f==='e'?!forW(e):forW(e)===gq.f)));
   const ts=[...new Map(base.map(e=>[e.k,tx(e)]))].sort((x,y)=>x[1].localeCompare(y[1],'de'));if(gq.t&&!ts.some(t=>t[0]===gq.t))ts.push([gq.t,every().find(t=>t.id===gq.t)?.x||'Aufgabe']);
   sel($('gt'),[['','Alle'],...ts],gq.t);
   const ev=base.filter(e=>!gq.t||e.k===gq.t),P=gq.p?[gq.p]:['a','b'],tm=gq.g==='zeit'||gq.g==='tag';
@@ -1284,7 +1286,7 @@ function reopen(g,t){
 $('hist').onclick=e=>{
   const b=e.target.closest('button'),i=e.target.closest('.h')?.dataset.h;if(i==null||!ready||ro)return;const g=hgroups()[i];if(!b){if(e.target.closest('.edt'))openLate(null,g);return}
   if(b.matches('.x'))return delG(g);
-  if(g[0].art==='v')return;const w=g.some(x=>String(x.l).includes('~'))&&g[0].w!=='ab'?other(g[0].w):nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
+  if(g[0].art==='v'||g[0].art==='d')return;const w=g.some(x=>String(x.l).includes('~'))&&g[0].w!=='ab'?other(g[0].w):nextW(g[0].w)==='0'?'a':nextW(g[0].w),ops=[];for(const x of g){ops.push([x.k2,{e:{[x.i]:{w}}}]);if(pairs([x.l])[0]?.l.ev?.[1]===x.i)ops.push([x.l,{by:w}])}save(ops);
 };
 
 
