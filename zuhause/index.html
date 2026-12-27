@@ -124,6 +124,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 <section class="v" id="v-room" hidden><h1 id="rn"></h1>
 <div class="seg three" id="mode"><button data-mode="o">Grundordnung<small></small></button><button data-mode="r">Routine<small></small></button><button data-mode="e">Einkauf<small></small></button></div>
 <div class="chips" id="rf"></div><div id="rl"></div><form class="card qa" id="qa"><input id="qx" maxlength="140" autocomplete="off" enterkeyhint="done" aria-label="Neue Aufgabe" placeholder="Neue Aufgabe"><label><span id="ql"></span><select id="qk"></select></label><label id="qnl">Danach wiederholen<select id="qn"></select></label><label id="qwl" class="full" hidden>In welcher Woche?<select id="qwk"></select></label><label>Aufwand<select id="qp"></select></label><label>Dauer in Minuten<input id="qz" type="number" min="1" max="480" inputmode="numeric"></label><label>Zuordnen<select id="qw"></select></label><label>Fällig (optional)<input type="date" id="qd"></label><button class="btn" id="qb">Hinzufügen</button></form><button class="alt wide" id="rk" hidden>Im Kalender ansehen</button><button class="alt wide" id="more">Ganzen Raum zuteilen</button><div class="eo"><div id="re"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><button class="btn">Auf die Liste</button></form></div></section>
+<section class="v" id="v-erl" hidden><h1>Erledigt</h1><p class="soft" style="margin:4px 4px 0">Tippe auf den Kreis, dann ist die Aufgabe wieder offen, mit allen Einstellungen wie vorher.</p><div class="fg" style="margin-top:14px"><label>Wer<select id="ew"></select></label><label>Raum<select id="err"></select></label></div><div id="el2"></div></section>
 <section class="v" id="v-shuffle" hidden><h1>Shuffle</h1><div class="card qa" style="margin-top:0"><label>Zeit<select id="sz2"><option value="0">Egal</option><option value="5">Bis 5 Min.</option><option value="15">Bis 15 Min.</option><option value="30">Bis 30 Min.</option><option value="60">Bis 1 Stunde</option></select></label><label>Punkte<select id="sp2"><option value="0">Egal</option><option value="5">Wenige</option><option value="10">Mittel</option><option value="20">Viele</option><option value="40">Sehr viele</option></select></label><label>Raum<select id="sr2"></select></label><label>Art<select id="sf2"><option value="">Alles</option><option value="o">Grundordnung</option><option value="r">Routine</option></select></label></div><div id="sc"></div></section>
 <section class="v" id="v-task" hidden><h1 id="tn"></h1><p class="soft" id="ti"></p>
 <div id="tk" class="card" hidden></div><div style="margin:16px 0" id="rg"><div id="ring"></div><div class="bar" id="big"><i id="tb"></i></div><p class="soft" id="tp" style="text-align:center"></p></div>
@@ -133,7 +134,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 <div class="card" id="zt" style="margin-top:16px"><h2>Zugeteilt an</h2><div class="four" id="tw"></div></div>
 <div class="card"><h2>Bisher gemacht</h2><div id="th" style="margin-top:8px"></div><button class="alt wide" id="na">Für einen früheren Tag nachtragen</button></div></section>
 <section class="v" id="v-heute" hidden><h1>Heute</h1><div class="seg four4" id="hm"><button data-hz="d">Heute</button><button data-hz="w">Woche</button><button data-hz="k">Kalender</button><button data-hz="e">Einkauf</button></div><div id="hk" hidden><div class="card"><div class="wnav"><button id="kp" aria-label="Ein Jahr zurück">‹</button><span id="kt"></span><button id="kx" aria-label="Ein Jahr vor">›</button></div><div class="fg"><label>Raum<select id="kr"></select></label><label>Wer<select id="kw"></select></label></div><div class="kf" id="kf"></div><div id="kg"></div><p class="soft" style="font-size:14px;margin-top:12px">Jede Zeile ist eine Woche, die oberste gilt für den ganzen Monat. Tippe auf einen Monat für die Liste.</p><p class="lg"><span><i class="wz flex" style="padding:0"><i class="km"></i></i>irgendwann im Monat</span><span><i class="wz" style="padding:0"><i class="km ok"></i></i>erledigt</span></p></div><div class="card" id="kd"></div></div><div class="card" id="hw" hidden><h2>Wochenauswertung</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><p class="soft" style="margin-bottom:6px">Punkte diese Woche</p><div class="score" id="hs"></div>
-<div class="chips" id="hf"></div><div id="hp"></div><div id="hi"></div><div id="hl"></div><div id="hy"></div><div class="eo"><div id="he"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><label class="full">Raum<select name="r"></select></label><button class="btn">Auf die Liste</button></form></div></section>
+<div class="chips" id="hf"></div><div id="hp"></div><div id="hi"></div><div id="hl"></div><div id="hy"></div><button class="alt wide" id="erb" hidden>Erledigte Aufgaben</button><div class="eo"><div id="he"></div><form class="card qa buyf"><input name="x" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Was fehlt?" placeholder="Was fehlt?"><input name="u" autocomplete="off" inputmode="url" aria-label="Link, optional" placeholder="Amazon-Link"><input name="p" autocomplete="off" inputmode="decimal" aria-label="Preis je Stück, optional" placeholder="Preis in €"><label class="full">Raum<select name="r"></select></label><button class="btn">Auf die Liste</button></form></div></section>
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .big{border-radius:var(--r);padding:14px;color:#fff;background:var(--c);font-size:15px}.big b{font:700 42px/1 var(--head);display:block;margin:8px 0 2px}.big .av{background:#fff3!important}.big .row{font-weight:600;flex-wrap:nowrap}
@@ -334,7 +335,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 let uc=0;const uid=()=>'x'+Date.now().toString(36)+(uc++%46656).toString(36).padStart(3,'0')+Math.random().toString(36).slice(2,6);
 const ls={get:k=>{try{return localStorage.getItem('zuhause-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('zuhause-'+k,v)}catch{}}};
 let server=new Map(),logs=new Map(),pend=new Map(),queue=Promise.resolve(),db=null,ready=false,ro=false,uidv=null;
-let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],B=[],SG=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',plans={},live={},oall=false,hn=12,asked=false,mt;
+let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],B=[],SG=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',live={},oall=false,hn=12,asked=false,mt;
 const base=new Map(); // Vorlagen: bewusst leer, alle Aufgaben werden selbst angelegt
 const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';const ZP=[10,20,40,60];
 // Daten: tasks/<id> hält Änderungen je Aufgabe und Unterpunkt, log/<Monat>_<Profil> alle Erledigungen.
@@ -440,10 +441,12 @@ const gen=x=>/[sxzß]$/i.test(x)?x+'’':x+'s'; // Andreas’ Teil, Nicoles Teil
 const steps=g=>new Set(g.map(e=>String(e.l).split('~')[0])).size;
 const hfor=(l,who)=>!l.shared&&(l.who==='a'||l.who==='b')&&(who==='a'||who==='b')&&l.who!==who?{hf:l.who}:{};
 const pairs=ids=>M.flatMap(t=>t.leaf.filter(l=>ids.includes(l.id)).map(l=>({t,l})));
+// Stand vor dem Erledigen, damit er sich später genau wiederherstellen lässt
+const before=t=>t.date||t.f==='o'?{date:t.date||null,sh:t.sh||0,o:t.f==='o',nx:t.nx||null,wk:t.wk||0}:null;
 function check(ps,who=me,help){
   if(!ps.length)return[];const at=Date.now(),d=new Date(at),k=`log/${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}_${me||'a'}`,e={},out=[];
   for(const{t,l}of ps){const i=uid(),w=l.shared&&!help?l.who:who;e[i]={t:at,k:t.id,l:l.id,w,m:Math.round(t.m*l.wt*10)/10,p:Math.round(worth(t,l)*100)/100,r:t.r,x:t.x,s:l.x,...(t.f==='o'?{o:1}:{}),...hfor(l,w)};out.push([l.id,{done:true,at,by:w,ev:[k,i]}])}
-  for(const t of new Set(ps.map(p=>p.t)))if(t.date&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){plans[t.id]={date:t.date,sh:t.sh};out.push([t.id,{date:null,sh:0}])}
+  for(const t of new Set(ps.map(p=>p.t)))if(t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id))){const v=before(t);if(t.date)out.push([t.id,{date:null,sh:0}]);if(v||st(t.id).pv)out.push([t.id,{pv:v}])}
   for(const t of new Set(ps.map(p=>p.t)))if(t.nx&&t.leaf.every(l=>l.done||ps.some(p=>p.l.id===l.id)))out.push([t.id,{fd:at,ab:null}]);
   save([...out,[k,{e}]]);return ps.map(p=>p.l.id);
 }
@@ -452,7 +455,9 @@ function uncheck(ps){
   for(const{t,l}of ps){if(l.ev)(lg[l.ev[0]]??={e:{}}).e[l.ev[1]]=null;const o=t.f!=='o'&&EV.find(e=>covers(e,l)&&e.i!==l.ev?.[1]);out.push([l.id,o?{done:true,at:o.t,by:o.w,ev:[o.k2,o.i]}:{done:false,at:0,by:null,ev:null}])}
   // Wird das erste Mal zurückgenommen, ist es wieder eine Aufgabe der Grundordnung
   for(const t of new Set(ps.map(p=>p.t)))if(t.fd&&ps.some(p=>p.t===t&&p.l.at<=t.fd&&out.some(o=>o[0]===p.l.id&&o[1].done===false)))out.push([t.id,{fd:0,ab:null}]);
-  for(const t of new Set(ps.map(p=>p.t)))if(plans[t.id]){out.push([t.id,plans[t.id]]);delete plans[t.id]}
+  // Vorherige Einstellungen zurückholen; ein verstrichenes Datum wird heute, damit kein Minus entsteht
+  for(const t of new Set(ps.map(p=>p.t))){const v=st(t.id).pv;if(!v)continue;const first=t.fd?ps.some(p=>p.t===t&&p.l.at<=t.fd):t.f==='o';
+    if(v.o&&!first)continue;out.push([t.id,{...(v.date?{date:v.date<day(0)?day(0):v.date,sh:v.sh||0}:{}),...(v.o?{nx:v.nx||null,wk:v.wk||0,fd:0,ab:null}:{}),pv:null}])}
   save([...out,...Object.entries(lg)]);
 }
 // Vornehmen und Schieben
@@ -511,10 +516,11 @@ function late(t,ls,d,who,help){
     e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:l.shared&&!help?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x,...(t.f==='o'?{o:1}:{}),...hfor(l,who)};
     if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:l.shared&&!help?l.who:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
   if(t.date&&!isR(t)&&(goal||t.leaf.every(l=>l.done||ls.includes(l)))){
-    ops.push([t.id,{date:null,sh:0}]);old.push([t.id,{date:t.date,sh:t.sh}]);
+    ops.push([t.id,{date:null,sh:0,pv:before(t)}]);old.push([t.id,{date:t.date,sh:t.sh,pv:null}]);
     const m={},n={};for(const x of PV)if(x.art==='s'&&x.k===t.id&&x.t>=d0){const{i,k2,...v}=x;(m[k2]??={})[i]=null;(n[k2]??={})[i]=v}
     for(const q in m){ops.push([q,{e:m[q]}]);old.push([q,{e:n[q]}])}
   }
+  if(t.f==='o'&&t.leaf.every(l=>l.done||ls.includes(l))){ops.push([t.id,{pv:before(t)}]);old.push([t.id,{pv:null}])}
   if(t.nx&&t.leaf.every(l=>l.done||ls.includes(l))){ops.push([t.id,{fd:Math.max(at,...t.leaf.map(l=>l.at)),ab:null}]);old.push([t.id,{fd:0}])}
   save([...ops,[k,{e}]]);offer(`Für ${today?'heute':dt(at)} eingetragen, +${num(Object.values(e).reduce((a,x)=>a+x.p,0))} Punkte`,[...old,[k,{e:undoE}]]);return'';
 }
@@ -621,16 +627,16 @@ function info(t,v){ // Fälligkeit und letzte Erledigung
 
 
 // Ansichten: Haus → Raum → Aufgabe. Die Zurück-Geste des iPhones läuft über den Browser-Verlauf.
-const VS=['haus','room','task','heute','ziele','stats','profil','shuffle'];
+const VS=['haus','room','task','heute','ziele','stats','profil','shuffle','erl'];
 function show(dir){
   if(V.v==='task'&&ready&&!every().some(t=>t.id===V.id))V=up();
   document.body.dataset.v=V.v;
   for(const v of VS){const e=$('v-'+v);e.hidden=v!==V.v;e.className='v'+(v===V.v&&dir?' '+dir:'')}
-  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='room'||V.v==='task'||V.v==='shuffle'?V.from==='shuffle'?'haus':V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='erl'||V.from==='erl'?'heute':V.v==='room'||V.v==='task'||V.v==='shuffle'?V.from==='shuffle'?'haus':V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   if(V.v==='profil')prof(true);
   draw();
 }
-const up=()=>V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
+const up=()=>V.v==='erl'?{v:'heute'}:V.from==='erl'?{v:'erl'}:V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
 function nav(v,dir='t'){history.replaceState({...V,y:scrollY},'',location.href);V={...v,d:(V.d||0)+1};history.pushState(V,'',location.href);$('undo').hidden=true;show(dir);scrollTo(0,0)}
 function goBack(){if(V.d)history.back();else{V=V.v==='task'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
 // iPhone: oben nichts unter Uhrzeit und Kamera rutschen lassen
@@ -679,12 +685,12 @@ function draw(){
   if(root.dataset.style!==style)root.dataset.style=style;if(me&&ready)ls.set('stil',style);
   root.style.setProperty('--pa',color('a'));root.style.setProperty('--pb',color('b'));
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
-  const back=V.v==='room'||V.v==='task'||V.v==='shuffle',B=$('back'),A=$('act');
+  const back=V.v==='room'||V.v==='task'||V.v==='shuffle'||V.v==='erl',B=$('back'),A=$('act');
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
-  B.hidden=!back;B.textContent=V.v==='task'?({heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
-  A.hidden=V.v==='shuffle'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
+  B.hidden=!back;B.textContent=V.v==='erl'?'Heute':V.v==='task'?({erl:'Erledigt',heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
+  A.hidden=V.v==='shuffle'||V.v==='erl'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
   dSig();psKeep();psClean();
-  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
+  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,erl:dErl,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
 }
 // Signal: Erinnerung an den anderen, über den ganzen Bildschirm, bis sie erledigt ist.
 const sWo=s=>s.r?` (${RN[s.r]})`:'';
@@ -825,6 +831,7 @@ function dHeute(){
   const rest=due.filter(t=>!op.includes(t)&&!acc.includes(t));set($('hf'),chipsF());
   const none=M.length?'Heute ist nichts fällig. Aufgaben ohne Datum findest du in den Räumen.':'Hier erscheinen Aufgaben, sobald sie ein Datum haben oder als Routine fällig sind.';
   const tk=hz==='d'?M.filter(t=>t.f==='i'&&seen(t).length):[];set($('hi'),tk.length?`<div class="cat ki"><h2><span>Immer wieder</span></h2><div class="list">${tk.map(t=>rowI(t,true)).join('')}</div></div>`:'');
+  $('erb').hidden=hz!=='d'||!EV.length;
   const my=hz==='d'?missedY():[];
   set($('hy'),my.length?`<details class="card" style="margin-top:20px"><summary><strong>Gestern nicht eingetragen (${my.length})</strong></summary><p class="soft" style="margin:6px 0">Doch gemacht? Dann trag es hier nach. Sonst entfällt es einfach, ohne Minuspunkte.</p>${my.map(({t,ls})=>`<div class="h"><div>${esc(t.x)}<small>${esc(RN[t.r])}${t.subs.length?`, ${ls.length} von ${t.n} Unterpunkten offen`:''}</small></div><button class="alt" data-y="${esc(t.id)}" ${!ready||ro?'disabled':''}>Gemacht</button></div>`).join('')}</details>`:'');
   if(hz==='d'){set($('hp'),sec('Aus dem Shuffle angenommen',acc)+sec('Fällig',now.filter(t=>!acc.includes(t)),true));set($('hl'),!rest.length&&(now.length||acc.length)?'':lists(groupsR(),rest,true,none,rt))}
@@ -1092,6 +1099,29 @@ $('wp').onclick=()=>{wo++;draw()};$('wx').onclick=()=>{wo--;draw()};$('hwb').onc
 $('omore').onclick=()=>{oall=!oall;draw()};$('hmore').onclick=()=>{hn+=20;draw()};
 const dropEv=g=>{const live=[],lg={};for(const e of g){const p=pairs([e.l])[0];if(p&&p.l.ev?.[1]===e.i)live.push(p);else(lg[e.k2]??={e:{}}).e[e.i]=null}if(live.length)uncheck(live);const o=Object.entries(lg);if(o.length)save(o)};
 function delG(g){const keep=g.map(({i,k2,...v})=>[k2,{e:{[i]:v}}]),lv=pairs(g.map(x=>x.l)).filter(p=>g.some(x=>x.i===p.l.ev?.[1])).map(p=>[p.l.id,{done:true,at:p.l.at,by:p.l.by,ev:p.l.ev}]);dropEv(g);offer('Eintrag gelöscht',[...keep,...lv]);}
+// Erledigte Aufgaben: Kreis antippen öffnet sie wieder, so wie sie vorher waren
+let eN=30,eW=null,eR='';
+const eList=()=>hgroups().filter(g=>!g[0].art&&(!eR||g[0].r===eR)&&(eW===''||g.some(e=>e.w===(eW??me)||e.w==='ab')));
+function dErl(){
+  const n=names(),l=eList(),A=every();sel($('ew'),[['a',n.a],['b',n.b],['','Wir beide']],eW??me??'');sel($('err'),[['','Alle'],...R.map(r=>[r.id,r.n])],eR);
+  let last='',H='';l.slice(0,eN).forEach((g,i)=>{const e=g[0],d=dayK(e.t),t=A.find(t=>t.id===e.k),f=forW(e),x=t?.x??e.x;
+    if(d!==last){H+=`${last?'</div>':''}<p class="kh2">${d===dayK(Date.now())?'Heute':d===dayK(+pd(day(-1)))?'Gestern':new Date(e.t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><div class="list">`;last=d}
+    H+=`<div class="task go done" data-g="${i}"><button class="ck" role="checkbox" aria-checked="true" aria-label="${esc(x)} wieder öffnen" ${!t||!ready||ro?'disabled':''}></button><button class="open"><span>${esc(x)}${steps(g)>1?` (${steps(g)} Unterpunkte)`:e.s?' – '+esc(e.s):''}</span><small>${[RN[e.r]||'Ziel',clock(e.t),'+'+num(Math.round(g.reduce((a,e)=>a+(+e.p||0),0)*100)/100),eW===''?wn(e.w):'',f?'für '+n[f]+' miterledigt':'',t?'':'gelöscht'].filter(Boolean).map(esc).join(' · ')}</small></button></div>`});
+  set($('el2'),l.length?H+'</div>'+(l.length>eN?'<button class="alt wide" id="emo">Mehr anzeigen</button>':''):'<p class="soft" style="padding:20px 4px">Hier ist noch nichts erledigt.</p>');
+}
+$('ew').onchange=e=>{eW=e.target.value;eN=30;draw()};$('err').onchange=e=>{eR=e.target.value;eN=30;draw()};
+$('erb').onclick=()=>{eW=null;eR='';eN=30;nav({v:'erl'})};
+$('el2').onclick=e=>{
+  if(e.target.closest('#emo')){eN+=30;return draw()}
+  const i=e.target.closest('[data-g]')?.dataset.g,b=e.target.closest('button');if(i==null||!b)return;const g=eList()[i],t=every().find(t=>t.id===g[0].k);if(!t)return;
+  if(b.matches('.ck')){if(ready&&!ro)reopen(g,t)}else nav({v:'task',id:t.id,r:t.r,from:'erl'});
+};
+function reopen(g,t){
+  const s=st(t.id),snap=[t.id,Object.fromEntries(['nx','fd','wk','ab','date','sh','pv'].map(k=>[k,s[k]??null]))],keep=g.map(({i,k2,...v})=>[k2,{e:{[i]:v}}]),
+    lv=pairs(g.map(x=>x.l)).filter(p=>g.some(x=>x.i===p.l.ev?.[1])).map(p=>[p.l.id,{done:true,at:p.l.at,by:p.l.by,ev:p.l.ev}]);
+  dropEv(g);const now=every().find(q=>q.id===t.id),open=t.f!=='g'&&t.f!=='i'&&lv.length&&now&&now.leaf.some(l=>!l.done);
+  offer(open?`„${t.x}“ ist wieder offen`:'Eintrag zurückgenommen',[...keep,...(t.f==='g'?[]:[snap]),...lv]);
+}
 $('hist').onclick=e=>{
   const b=e.target.closest('button'),i=e.target.closest('.h')?.dataset.h;if(i==null||!ready||ro)return;const g=hgroups()[i];if(!b){if(e.target.closest('.edt'))openLate(null,g);return}
   if(b.matches('.x'))return delG(g);
