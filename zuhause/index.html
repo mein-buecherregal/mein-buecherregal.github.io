@@ -112,7 +112,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 #swc{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:200px;padding-bottom:56px;will-change:transform;box-shadow:0 10px 0 -4px color-mix(in srgb,var(--card) 80%,var(--act)),0 19px 0 -9px color-mix(in srgb,var(--card) 60%,var(--act));margin-bottom:24px}#sc{overflow-x:clip;margin:0 -16px;padding:0 16px}
 .st{position:absolute;bottom:16px;padding:4px 12px;border:3px solid;border-radius:8px;font:700 22px/1.2 var(--body);background:var(--card);opacity:0;pointer-events:none}.st.ja{left:16px;color:light-dark(#1f7a3a,#7fdc9a);transform:rotate(-10deg)}.st.nein{right:16px;color:light-dark(#b3261e,#ffb1a6);transform:rotate(10deg)}
 .scard h2{font-size:calc(var(--h2)*1.25);margin:2px 0 4px;overflow-wrap:anywhere}.scard:not(.on){border:2px solid var(--act)}.sz{margin:14px 0}.sz b{font:700 32px/1.1 var(--head);display:block;color:var(--ink)}.sz>div{font-size:14px;color:var(--soft);display:flex;flex-direction:column}.sl{margin:10px 0 0;padding-left:20px}
-.dots{display:flex;gap:5px;margin-top:6px;text-decoration:none!important}.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.dots .on{background:var(--c,var(--act))}
+.dots{display:flex;gap:5px;margin-top:6px;text-decoration:none!important}.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.dots .lang{width:100%;max-width:180px;overflow:hidden}.dots .lang .on{display:block;border-radius:3px}.dots .on{background:var(--c,var(--act))}
 .wnav{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 8px;font-size:15px;color:var(--soft)}.wnav button{width:44px;font-size:28px;color:var(--act)}.wnav button:disabled{opacity:.25}
 .push{border:1.5px solid var(--line);border-radius:var(--r);padding:2px 10px;font-size:14px;line-height:1.2;font-weight:600;margin-right:6px;flex:none}.push small{display:block;color:light-dark(#b3261e,#ffb1a6)}
 .score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.score>span{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:var(--r);padding:8px 12px}.score>span>span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}.score b{font:700 24px/1 var(--head)}
@@ -163,7 +163,7 @@ button.thin{min-height:44px!important;background:var(--stair)}
 .tp1{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--c);color:#fff;font:600 26px/1 var(--body);margin:0 6px 0 4px}.tp1:active{transform:scale(.88)}.cnt{flex:none;text-align:center;font:700 24px/1 var(--head);padding:0 6px}.cnt small{display:block;font:400 12px/1.3 var(--body);color:var(--soft)}
 #tk{text-align:center;margin-top:16px}#tk>b{font:700 64px/1 var(--head)}#tk .two{margin-top:14px;text-align:left}#tk .two>div{display:flex;gap:8px;align-items:center}#tk .two span{font-weight:600}#tk .two small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
 /* Schnellerfassung im Raum ist auf Wunsch ausgeblendet, neue Aufgaben kommen über den Knopf oben rechts */
-#qa,.buyf{display:none!important}
+#qa,#za,.buyf{display:none!important}
 .tkh{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 8px;min-height:44px}.tkh h2{margin:0}.tkh button{color:var(--act);font-weight:600}.tke{margin:0 4px}
 .tks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tkc{position:relative}.tkc .tp1{width:100%;height:100%;min-height:104px;margin:0;border-radius:var(--r);background:var(--card);color:var(--ink);border:1.5px solid var(--line);display:grid;grid-template-rows:1fr auto auto;text-align:left;justify-items:start;padding:11px 12px;font:inherit}.tkc .tp1:active{transform:scale(.96);border-color:var(--act)}.tkc .tp1 span{font-weight:600;line-height:1.25;padding-right:26px;overflow-wrap:anywhere;hyphens:auto}.tkc .tp1 b{font:700 26px/1.1 var(--head);color:var(--act);margin-top:6px}.tkc .tp1 small{color:var(--soft);font-size:13px}.tkc .open{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;color:var(--soft);font-weight:700}
 .hlk{display:flex;flex-direction:column;align-items:flex-start;margin:6px 4px 0}.hlk button{color:var(--act);font-weight:600;text-align:left}
@@ -182,7 +182,7 @@ dialog[open]{animation:hoch .25s ease-out}@keyframes hoch{from{transform:transla
 dialog::backdrop{background:#10061099}
 .f{display:grid;gap:12px}.sr{display:grid;grid-template-columns:minmax(0,1fr) 44px 40px;gap:4px;align-items:center;margin-bottom:6px}
 </style>
-<section class="v" id="v-ziele" hidden><h1 style="margin-bottom:4px">Ziele</h1><p class="soft" id="zs" style="margin-bottom:14px"></p><div class="seg three" id="zp"></div><div class="card guth" id="zg"></div><div id="zl"></div>
+<section class="v" id="v-ziele" hidden><h1 style="margin-bottom:14px">Ziele</h1><p class="soft" id="zs" style="margin-bottom:14px"></p><div class="seg three" id="zp"></div><div class="card guth" id="zg"></div><div id="zl"></div>
 <form class="card qa" id="za"><input id="zx" maxlength="100" autocomplete="off" enterkeyhint="done" aria-label="Neues persönliches Ziel" placeholder="Neues persönliches Ziel"><select id="zn" aria-label="Wie oft pro Woche"></select><select id="zq" aria-label="Punkte"></select><button class="btn" id="zb">Hinzufügen</button></form><div id="zd"></div><div id="zt2"></div></section>
 <section class="v" id="v-stats" hidden><h1>Auswertung</h1><div class="seg" id="sm"><button data-sm="u">Überblick</button><button data-sm="d">Diagramme</button></div>
 <div id="sd" hidden><div class="card"><div class="fg"><label>Zeitraum<select id="gz"></select></label><label>Wer<select id="gp"></select></label></div>
@@ -192,7 +192,7 @@ dialog::backdrop{background:#10061099}
 <div class="card" id="gl2"></div></div><div id="so">
 <div class="card" id="hw" hidden><h2>Letzte Woche</h2><p id="hwt" style="margin:6px 0 12px"></p><button class="btn" id="hwb">Ansehen</button></div><div class="chips" id="per"><button class="alt" data-p="w">Woche</button><button class="alt" data-p="m">Monat</button><button class="alt" data-p="j">Jahr</button><button class="alt" data-p="g">Gesamt</button></div>
 <div class="card"><div id="wn2" class="wnav"><button id="wp" aria-label="Woche zurück">‹</button><span id="wr2"></span><button id="wx" aria-label="Woche vor">›</button></div><h2 id="pts"></h2><p id="lead" style="margin:4px 0 12px"></p><div class="two" id="bigs"></div><div id="zr" style="margin-top:16px"></div><div id="wk" hidden style="margin-top:16px"><strong id="wt"></strong><div id="wl2"></div></div></div>
-<div class="card"><h2>Guthaben</h2><div class="two" id="gut" style="margin-top:10px"></div><p class="soft" style="margin-top:10px">Ein erreichtes Wochenziel bringt einmal Gratis-Schieben, eine gewonnene Woche ein Veto.</p></div>
+<div class="card"><h2>Guthaben</h2><div class="two" id="gut" style="margin-top:10px"></div><p class="soft" style="margin-top:10px">Ein erreichtes Ziel bringt einmal Gratis-Schieben, wenn es mindestens eine Woche läuft, eine gewonnene Woche ein Veto.</p></div>
 <div class="card"><h2>Routine</h2><p class="soft" id="rsum" style="margin-top:4px"></p><div id="rlist"></div></div>
 <div class="card"><h2>Wer hat was wie oft gemacht?</h2><div id="days" aria-hidden="true"></div><div id="often" style="margin-top:14px"></div><button class="alt wide" id="omore">Alle anzeigen</button></div>
 <div class="card"><h2>Wer ist wofür zuständig?</h2><p class="soft" id="sum"></p><div id="ppl"></div></div>
@@ -219,7 +219,7 @@ dialog::backdrop{background:#10061099}
 <label>Gebraucht für<select id="btk"></select></label><label id="bsl">Unterpunkt<select id="bs"></select></label><p id="bye" role="status" class="late"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="byc">Abbrechen</button><button type="button" class="alt" id="byd">Löschen</button></div></form></dialog>
 <dialog id="vd" aria-labelledby="vh"><div class="f"><h2 id="vh"></h2><p id="vi"></p><button class="btn" id="v1"></button><button class="btn" id="v2">Gemeinsam machen</button><button class="alt" id="v3">Schließen</button></div></dialog>
 <dialog id="gd" aria-labelledby="gh"><form id="gf" class="f"><h2 id="gh"></h2><label>Ziel<input id="gx" maxlength="100" required autocomplete="off"></label><label>Für wen<select id="gw"></select></label>
-<div class="two"><label>Wie oft<select id="gn"></select></label><label>Punkte<select id="gq"></select></label></div><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="gc">Abbrechen</button><button type="button" class="alt" id="gl">Löschen</button></div></form></dialog>
+<div class="two"><label>Wie oft?<input id="gn" type="number" min="1" max="99" inputmode="numeric" required></label><label>Zeitraum<select id="gfz"><option value="d">pro Tag</option><option value="w">pro Woche</option><option value="w2">in 2 Wochen</option><option value="m">pro Monat</option><option value="q">pro Vierteljahr</option><option value="h">pro Halbjahr</option><option value="y">pro Jahr</option><option value="x">Eigener Zeitraum</option></select></label></div><div id="gxb" hidden><div class="two"><label>Alle<input id="gxn" type="number" min="1" max="365" inputmode="numeric"></label><label>Einheit<select id="gxu"><option value="d">Tage</option><option value="w">Wochen</option><option value="m">Monate</option></select></label></div><label style="margin-top:10px">Ab wann?<input id="gxs" type="date"></label></div><p class="soft" id="gi" role="status"></p><label>Punkte je Mal<select id="gq"></select></label><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="gc">Abbrechen</button><button type="button" class="alt" id="gl">Löschen</button></div></form></dialog>
 <dialog id="dlg" aria-labelledby="dh"><form id="ef" class="f"><h2 id="dh"></h2>
 <label>Aufgabe<input id="ex" maxlength="140" required autocomplete="off"></label>
 <div class="two"><label>Wie oft?<select id="efq"></select></label><label>Zuordnen<select id="ew"></select></label>
@@ -411,7 +411,7 @@ function model(){
   PV=[];for(const k of new Set([...[...logs.keys()].map(k=>'log/'+k),...[...pend.keys()].filter(isL)])){const e=st(k).e||{};for(const i in e)if(e[i]?.t)PV.push({...e[i],i,k2:k})}
   PV.sort((a,b)=>b.t-a.t);EV=PV.filter(e=>!e.art);
   // Persönliche Ziele: z-mal pro Woche, gezählt wird im Protokoll ab Montag
-  const mo=week(0)[0];Z=own.filter(o=>o.goal).map(o=>{const w=W.includes(o.who)?o.who:'a',z=Math.min(7,Math.max(1,+o.z||1)),d=EV.filter(e=>e.k===o.id&&e.t>=mo).length;return{id:o.id,f:'g',r:'ich',g:3,m:0,x:String(o.text),who:w,w,z,n:z,d:Math.min(z,d),p:ZP.includes(o.pts)?o.pts:20,date:/^\d{4}-\d\d-\d\d$/.test(o.date||'')?o.date:null,sh:+o.sh||0,pb:w,c:+o.c||0,subs:[],leaf:[{id:o.id,x:'',done:d>=z,at:0,who:w}]}}).sort((a,b)=>a.c-b.c);
+  Z=own.filter(o=>o.goal).map(o=>{const w=W.includes(o.who)?o.who:'a',z=Math.min(99,Math.max(1,+o.z||1)),zf=zfOk(o.zf),gp=gPer(zf,o.zs),d=EV.filter(e=>e.k===o.id&&e.t>=gp[0]&&e.t<gp[1]).length;return{id:o.id,zf,zs:o.zs||'',gp,f:'g',r:'ich',g:3,m:0,x:String(o.text),who:w,w,z,n:z,d:Math.min(z,d),p:ZP.includes(o.pts)?o.pts:20,date:/^\d{4}-\d\d-\d\d$/.test(o.date||'')?o.date:null,sh:+o.sh||0,pb:w,c:+o.c||0,subs:[],leaf:[{id:o.id,x:'',done:d>=z,at:0,who:w}]}}).sort((a,b)=>a.c-b.c);
 }
 const say=(t,stay)=>{$('msg').textContent=t;clearTimeout(mt);if(t&&!stay)mt=setTimeout(()=>$('msg').textContent='',6000)};
 function save(list){
@@ -473,7 +473,7 @@ const owner=t=>{const l=t.leaf.filter(l=>!l.done),h=x=>l.some(l=>l.who===x||l.wh
 const paused=(w,d=day(0))=>Object.values(st('names')['p'+w]||{}).some(x=>x?.v&&x.v<=d&&(!x.b||x.b>=d));
 const other=w=>w==='a'?'b':'a';
 // Guthaben: je erreichtem Wochenziel einmal gratis schieben, je gewonnener Woche ein Veto
-function reached(w){const m=new Map();for(const e of EV)if(e.z&&(e.w===w||e.w==='ab')){const k=e.k+weekAt(e.t)[0],o=m.get(k)||{n:0,z:e.z};o.n++;m.set(k,o)}return[...m.values()].filter(o=>o.n>=o.z).length}
+function reached(w){const m=new Map();for(const e of EV)if(e.z&&gBig(zfOk(e.zf))&&(e.w===w||e.w==='ab')){const k=e.k+(e.zf||'w')+gPer(e.zf,e.zs,e.t)[0],o=m.get(k)||{n:0,z:e.z};o.n++;m.set(k,o)}return[...m.values()].filter(o=>o.n>=o.z).length}
 const cred=w=>Math.max(0,reached(w)-PV.filter(e=>e.fr&&e.w===w).length);
 const vetos=w=>Math.max(0,wins().filter(x=>x.w===w).length-PV.filter(e=>e.art==='v'&&e.w===w).length);
 const isR=t=>t.f!=='o'&&t.f!=='g';
@@ -509,17 +509,17 @@ function roll(){
 // Persönliches Ziel einmal geschafft: Punkte bekommt immer, wem das Ziel gehört
 function hitGoal(t){
   if(!me)return whoAreYou();if(t.d>=t.n)return;
-  const at=Date.now(),i=uid(),k=`log/${day(0).slice(0,7)}_${me}`,ops=[[k,{e:{[i]:{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}}}]],back=[[k,{e:{[i]:null}}]];
+  const at=Date.now(),i=uid(),k=`log/${day(0).slice(0,7)}_${me}`,ops=[[k,{e:{[i]:{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',...gLog(t)}}}]],back=[[k,{e:{[i]:null}}]];
   if(t.date){ops.push([t.id,{date:null,sh:0}]);back.push([t.id,{date:t.date,sh:t.sh}])}
-  save(ops);offer(t.d+1>=t.n?`Wochenziel erreicht! +${t.p} Punkte und einmal gratis schieben`:`+${t.p} Punkte`,back);
+  save(ops);offer(t.d+1>=t.n?`Ziel erreicht! +${t.p} Punkte${gBig(t.zf)?' und einmal gratis schieben':''}`:`+${t.p} Punkte`,back);
 }
 // Nachtragen: Eintrag an einem früheren Tag. Abzüge fürs Schieben seit diesem Tag werden zurückgenommen.
 function late(t,ls,d,who,help){
   const today=d===day(0),at=today?Date.now():+pd(d)+72e6+(t.f==='i'?EV.filter(x=>x.k===t.id&&ymd(new Date(x.t))===d).length*6e4:0),k=`log/${d.slice(0,7)}_${me||'a'}`,e={},undoE={},ops=[],old=[],d0=+sod(at),goal=t.f==='g';
-  if(goal){const[a,b]=weekAt(at);if(EV.filter(x=>x.k===t.id&&x.t>=a&&x.t<b).length>=t.z)return'In dieser Woche ist das Ziel schon erreicht.'}
+  if(goal){const[a,b]=gPer(t.zf,t.zs,at);if(EV.filter(x=>x.k===t.id&&x.t>=a&&x.t<b).length>=t.z)return'In diesem Zeitraum ist das Ziel schon erreicht.'}
   else{if(t.f==='o'&&ls.every(l=>l.done))return'Das ist schon erledigt.';ls=ls.filter(l=>!(t.f==='o'&&l.done)&&(t.f==='i'||!EV.some(x=>covers(x,l)&&+sod(x.t)===d0)));if(!ls.length)return'An diesem Tag ist das schon eingetragen.'}
   for(const l of goal?t.leaf:ls){const i=uid();undoE[i]=null;
-    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',z:t.z}:{t:at,k:t.id,l:l.id,w:l.shared&&!help?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x,...(t.f==='o'?{o:1}:{}),...hfor(l,who)};
+    e[i]=goal?{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',...gLog(t)}:{t:at,k:t.id,l:l.id,w:l.shared&&!help?l.who:who,m:Math.round(t.m*l.wt*10)/10,p:Math.round(t.p*l.wt*100)/100,r:t.r,x:t.x,s:l.x,...(t.f==='o'?{o:1}:{}),...hfor(l,who)};
     if(!goal&&!(l.at>at)){ops.push([l.id,{done:true,at,by:l.shared&&!help?l.who:who,ev:[k,i]}]);old.push([l.id,l.at?{done:true,at:l.at,by:l.by,ev:l.ev}:{done:false,at:0,by:null,ev:null}])}}
   if(t.date&&!isR(t)&&(goal||t.leaf.every(l=>l.done||ls.includes(l)))){
     ops.push([t.id,{date:null,sh:0,pv:before(t)}]);old.push([t.id,{date:t.date,sh:t.sh,pv:null}]);
@@ -667,7 +667,7 @@ const chipsF=()=>{const n=names();return['','a','b','0'].map(k=>`<button class="
 // Eine Aufgabe als Zeile: Kreis hakt ab, Rest öffnet die Aufgabe
 const pill=t=>t.date?`<span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
 const pushB=t=>`<button class="push" aria-label="${esc(t.x)} auf morgen schieben">Morgen<small>${costX(t)}</small></button>`;
-const rowG=(t,push)=>`<div class="task go${t.d>=t.n?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${t.d>=t.n?'true':t.d?'mixed':'false'}" aria-label="${esc(t.x)} einmal geschafft" ${!ready||ro||t.d>=t.n?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${t.d} von ${t.n} diese Woche · ${t.p} P.${t.n>1?' je Mal':''}${t.date?' · '+pill(t):''}</small><span class="dots" aria-hidden="true">${[...Array(t.n)].map((_,i)=>`<i class="${i<t.d?'on':''}"></i>`).join('')}</span></button>${push&&!ro?pushB(t):''}${av(t.w)}</div>`;
+const rowG=(t,push)=>`<div class="task go${t.d>=t.n?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${t.d>=t.n?'true':t.d?'mixed':'false'}" aria-label="${esc(t.x)} einmal geschafft" ${!ready||ro||t.d>=t.n?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${t.d} von ${t.n} ${esc(gNow(t))} · ${t.p} P.${t.n>1?' je Mal':''}${t.date?' · '+pill(t):''}</small><span class="dots" aria-hidden="true">${t.n>10?`<i class="lang"><i class="on" style="width:${t.d/t.n*100}%"></i></i>`:[...Array(t.n)].map((_,i)=>`<i class="${i<t.d?'on':''}"></i>`).join('')}</span></button>${push&&!ro?pushB(t):''}${av(t.w)}</div>`;
 // Zähler: Plus trägt einmal ein, die Aufgabe bleibt stehen
 const ticks=(t,from=+sod(Date.now()))=>EV.filter(e=>e.k===t.id&&e.t>=from);
 const tick=t=>{if(!me)return whoAreYou();if(!ready||ro)return;const ids=check([{t,l:t.leaf[0]}]);offer(`${t.x}: heute ${ticks(t).length}×, +${num(t.p)} ${t.p===1?'Punkt':'Punkte'}`,()=>uncheck(pairs(ids)))};
@@ -773,9 +773,9 @@ function dTask(){
   $('sa').hidden=ro;opts($('sw'),$('sw').value||'','<option value="">Wie Aufgabe</option>');$('sb').disabled=!ready;
   $('tall').disabled=!ready||ro;const my=t.leaf.filter(can),md=my.length>0&&my.every(l=>l.done),sh=t.leaf.some(l=>l.shared);$('tall').textContent=!my.length||!md?(sh?'Mein Teil ist erledigt':my.some(l=>l.done)?'Rest erledigt':'Erledigt'):t.f==='o'?(sh?'Meinen Teil wieder öffnen':'Wieder öffnen'):'Nochmal gemacht';
   if(goal){
-    $('ti').textContent=`${t.w==='ab'?'Gemeinsames Ziel':'Persönliches Ziel von '+n[t.w]} · ${t.n}-mal pro Woche · ${t.p} Punkte${t.n>1?' je Mal':''}`;
-    set($('tp'),`${t.d} von ${t.n} diese Woche geschafft`);$('tl').hidden=$('sa').hidden=true;
-    $('tall').textContent=dn?'Wochenziel erreicht':`Einmal geschafft, +${t.p}`;$('tall').disabled=dn||!ready||ro;
+    $('ti').textContent=`${t.w==='ab'?'Gemeinsames Ziel':'Persönliches Ziel von '+n[t.w]} · ${t.n}-mal ${gEach(t.zf)} · ${t.p} Punkte${t.n>1?' je Mal':''}`;
+    set($('tp'),`${t.d} von ${t.n} ${gNow(t)} geschafft`);$('tl').hidden=$('sa').hidden=true;
+    $('tall').textContent=dn?'Ziel erreicht':`Einmal geschafft, +${t.p}`;$('tall').disabled=dn||!ready||ro;
   }
   const I=t.f==='i';$('rg').hidden=I;$('tk').hidden=!I;
   if(I){$('tl').hidden=$('sa').hidden=true;$('tall').textContent=`Gemacht, +${num(t.p)}`;const c=(f,w)=>ticks(t,f).filter(e=>!w||e.w===w||e.w==='ab').length,w0=week(0)[0];
@@ -795,13 +795,13 @@ function dTask(){
 // Ziele der Woche
 const span=([a,b])=>`${dt(a)} bis ${dt(b-1)}`;
 function dZiele(){
-  const n=names(),w=zwho(),k=week(0);$('zs').textContent=`Diese Woche: ${span(k)}`;
+  const n=names(),w=zwho(),k=week(0);$('zs').hidden=true;
   set($('zp'),['a','b','ab'].map(x=>`<button data-z="${x}" aria-pressed="${x===w}">${esc(n[x])}<small>${(k2=>k2+(k2===1?' Ziel':' Ziele'))(Z.filter(t=>t.w===x).length)}</small></button>`).join(''));
   const g=Z.filter(t=>t.w===w),ok=g.filter(t=>t.d>=t.n).length;
-  set($('zl'),`<div class="cat k1"><h2><span>${w==='ab'?'Gemeinsame Ziele':'Persönliche Ziele'}</span><span>${g.length?`${ok} von ${g.length}`:''}</span></h2>${g.length?`<div class="list">${g.map(t=>rowG(t)).join('')}</div>`:`<p class="soft" style="padding:4px">Noch keine Ziele. Leg unten etwas an, das dir guttut, zum Beispiel „Eine Seite lesen“ oder „Spazieren gehen“.</p>`}</div>`);
+  set($('zl'),`<div class="cat k1"><h2><span>${w==='ab'?'Gemeinsame Ziele':'Persönliche Ziele'}</span><span>${g.length?`${ok} von ${g.length}`:''}</span></h2>${g.length?`<div class="list">${g.map(t=>rowG(t)).join('')}</div>`:`<p class="soft" style="padding:4px">Noch keine Ziele. Tippe oben rechts auf „Neues Ziel“, zum Beispiel für „Eine Seite lesen“ oder „Spazieren gehen“.</p>`}</div>`);
   const d=every().filter(t=>t.date&&t.d<t.n&&(w==='ab'&&t.f!=='g'?t.leaf.some(l=>l.shared&&!l.done):owner(t)===w||owner(t)==='ab')&&+pd(t.date)<k[1]).sort((a,b)=>a.date<b.date?-1:1),by=[...new Set(d.map(t=>t.date))];
   set($('zd'),d.length?`<div class="cat kd"><h2><span>Mit Datum vorgenommen</span></h2>${by.map(x=>`<p class="soft" style="padding:4px">${x===day(0)?'Heute':pd(x).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><div class="list" style="margin-bottom:10px">${d.filter(t=>t.date===x).map(t=>rowT(t,true,x<=day(0))).join('')}</div>`).join('')}</div>`:'');
-  set($('zg'),w==='ab'?'<p class="soft">Gemeinsame Ziele zählen für euch beide: Jeder bekommt die Hälfte der Punkte, und wird das Wochenziel erreicht, darf jeder einmal gratis schieben.</p>':`${paused(w)?'<p><strong>Macht gerade Pause</strong></p>':''}`);$('zg').hidden=w!=='ab'&&!paused(w);
+  set($('zg'),w==='ab'?'<p class="soft">Gemeinsame Ziele zählen für euch beide: Jeder bekommt die Hälfte der Punkte, und wird das Ziel erreicht, darf jeder einmal gratis schieben.</p>':`${paused(w)?'<p><strong>Macht gerade Pause</strong></p>':''}`);$('zg').hidden=w!=='ab'&&!paused(w);
   const mt2=M.filter(t=>t.f!=='i'&&!t.rest&&t.leaf.some(l=>(w==='ab'?l.shared:l.who===w)&&!l.done)&&!d.includes(t));
   set($('zt2'),(mt2.length?`<div class="cat km"><h2><span>${w==='ab'?'Gemeinsame Aufgaben':'Zugeteilte Aufgaben'}</span><span>${mt2.length}</span></h2><div class="list">${mt2.map(t=>rowT(t,true)).join('')}</div></div>`:''));
   $('zx').placeholder=w==='ab'?'Neues gemeinsames Ziel':'Neues persönliches Ziel';
@@ -809,12 +809,18 @@ function dZiele(){
 }
 $('zp').onclick=e=>{const z=e.target.closest('button')?.dataset.z;if(z){zw=z;draw()}};
 const zO=[1,2,3,4,5,6,7].map(i=>`<option value="${i}">${i===7?'Täglich':i+'× / Woche'}</option>`).join(''),zpO=ZP.map(p=>`<option value="${p}">${p} Punkte</option>`).join('');
-for(const i of['zn','gn'])$(i).innerHTML=zO;for(const i of['zq','gq'])$(i).innerHTML=zpO;$('zn').value=3;$('zq').value=20;
-const goalOps=(x,w,z,p)=>[[uid(),{goal:true,text:x,who:w,z:+z,pts:+p,c:Date.now()}]];
+$('zn').innerHTML=zO;for(const i of['zq','gq'])$(i).innerHTML=zpO;$('zn').value=3;$('zq').value=20;
+const goalOps=(x,w,z,p,o={})=>[[uid(),{goal:true,text:x,who:w,z:+z,pts:+p,c:Date.now(),...o}]];
 $('za').onsubmit=e=>{e.preventDefault();const x=$('zx').value.trim();if(!x||!ready||ro)return;if(!me)return whoAreYou();$('zx').value='';$('zx').focus();save(goalOps(x,zwho(),$('zn').value,$('zq').value))};
 let eg=null;
-function editG(t){eg=t?.id||null;$('gh').textContent=t?'Ziel bearbeiten':'Neues Ziel';$('gx').value=t?.x||'';$('gw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('gw').value=t?.w||zwho();$('gn').value=t?.n||3;$('gq').value=t?.p||20;$('gl').hidden=!t;$('gd').showModal()}
-$('gf').onsubmit=e=>{e.preventDefault();const x=$('gx').value.trim();if(!x)return;$('gd').close();save(eg?[[eg,{text:x,who:$('gw').value,z:+$('gn').value,pts:+$('gq').value}]]:goalOps(x,$('gw').value,$('gn').value,$('gq').value))};
+function editG(t){eg=t?.id||null;$('gh').textContent=t?'Ziel bearbeiten':'Neues Ziel';$('gx').value=t?.x||'';$('gw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('gw').value=t?.w||zwho();$('gn').value=t?.n||3;$('gq').value=t?.p||20;$('gl').hidden=!t;
+  const f=t?.zf||'w',x=f[0]==='x',n=x?parseInt(f.slice(1)):10,m=x&&f.endsWith('m'),k=x&&!m&&n%7===0;$('gfz').value=x?'x':f;$('gxn').value=k?n/7:n;$('gxu').value=m?'m':k?'w':'d';$('gxs').value=t?.zs||day(0);gO();$('gd').showModal()}
+// Eingaben im Ziel-Fenster: [Zeitraum, Starttag]
+const gVals=()=>{if($('gfz').value!=='x')return[$('gfz').value,''];const u=$('gxu').value,n=Math.min(u==='d'?365:u==='w'?52:36,Math.max(1,Math.round(+$('gxn').value)||1));return[`x${u==='w'?n*7:n}${u==='m'?'m':'d'}`,$('gxs').value||day(0)]};
+const gCnt=()=>Math.min(99,Math.max(1,Math.round(+$('gn').value)||1));
+function gO(){const[f,s]=gVals(),p=gPer(f,s),fmt=x=>new Date(x).toLocaleDateString('de-DE',{day:'numeric',month:'long'});$('gxb').hidden=$('gfz').value!=='x';$('gi').textContent=`${gCnt()}-mal ${gEach(f)}. ${f==='d'?'Zählt jeden Tag neu.':`Der ${p[0]>Date.now()?'erste':'laufende'} Zeitraum geht vom ${fmt(p[0])} bis ${fmt(p[1]-1)}.`}${gBig(f)?'':' Bringt Punkte, aber kein Gratis-Schieben.'}`}
+$('gf').oninput=gO;
+$('gf').onsubmit=e=>{e.preventDefault();const x=$('gx').value.trim();if(!x)return;$('gd').close();const[zf,zs]=gVals(),z=gCnt();save(eg?[[eg,{text:x,who:$('gw').value,z,zf,zs:zs||null,pts:+$('gq').value}]]:goalOps(x,$('gw').value,z,$('gq').value,{zf,zs:zs||null}))};
 $('gc').onclick=()=>$('gd').close();
 $('gl').onclick=()=>{const id=eg;$('gd').close();if(V.v==='task')goBack();save([[id,{hidden:true}]]);setTimeout(()=>offer('Ziel gelöscht',[[id,{hidden:false}]]),60)};
 const four=w=>{const n=names();return['a','b','ab','0'].map(k=>`<button data-w="${k}" aria-pressed="${k===w}">${av(k)}<span>${k==='0'?'Niemand':esc(n[k])}</span></button>`).join('')};
@@ -839,7 +845,7 @@ function dHeute(){
   const my=hz==='d'?missedY():[];
   set($('hy'),my.length?`<details class="card" style="margin-top:20px"><summary><strong>Gestern nicht eingetragen (${my.length})</strong></summary><p class="soft" style="margin:6px 0">Doch gemacht? Dann trag es hier nach. Sonst entfällt es einfach, ohne Minuspunkte.</p>${my.map(({t,ls})=>`<div class="h"><div>${esc(t.x)}<small>${esc(RN[t.r])}${t.subs.length?`, ${ls.length} von ${t.n} Unterpunkten offen`:''}</small></div><button class="alt" data-y="${esc(t.id)}" ${!ready||ro?'disabled':''}>Gemacht</button></div>`).join('')}</details>`:'');
   if(D){ // Nur was heute wirklich dran ist: angenommen, fällig, täglich oder letzter Tag
-    const tm=+pd(day(1)),mine=t=>hAll||!me||t.leaf.some(l=>!l.done&&(l.who===me||l.who==='0')),td=rest.filter(t=>t.f==='d'||t.pr[2]<=tm),all=[...acc,...now.filter(t=>!acc.includes(t)),...td.sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f))],l=all.filter(mine),
+    const tm=+pd(day(1)),mine=t=>hAll||!me||t.leaf.some(l=>!l.done&&(l.who===me||l.who==='0')),td=rest.filter(t=>t.f==='d'||t.pr[2]<=tm),all=[...acc,...now.filter(t=>!acc.includes(t)),...td.sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f)),...Z.filter(z=>z.zf==='d'&&z.d<z.n&&!now.includes(z))],l=all.filter(mine),
       end=week(0)[1],lw=[...rest.filter(t=>!td.includes(t)&&t.pr[2]<=end),...op.filter(t=>t.date>day(0)&&+pd(t.date)<end)].length,lt=rest.filter(t=>!td.includes(t)&&t.pr[2]>end).length,ox=all.length-l.length;
     set($('hp'),`<div class="tkh"><h2>Heute dran</h2>${l.length?`<span class="soft">${l.length} offen</span>`:''}</div>${l.length?`<div class="list kd">${l.map(t=>rowT(t,true,!!t.date&&t.date<=day(0))).join('')}</div>`:`<div class="card" style="margin-top:0"><p>${M.length?'Für heute ist nichts mehr offen.':'Noch keine Aufgaben angelegt.'}</p>${M.length?'<button class="alt wide" data-hsh>Zufällige Aufgabe ziehen</button>':''}</div>`}`);
     set($('hl'),`<div class="hlk">${ox||hAll?`<button data-hall>${hAll?'Nur meine Aufgaben zeigen':`Auch ${esc(gen(n[other(me)]))} Aufgaben zeigen (${ox})`}</button>`:''}${lw||lt?`<button data-hw2>${lw?`Diese Woche noch ${lw} offen`:`${lt} mit mehr Zeit`} ›</button>`:''}</div>`)}
@@ -849,7 +855,7 @@ function dHeute(){
     for(const t of op)if(t.date>day(0)&&+pd(t.date)<end)put(t.date,t);
     const wr=rest.filter(t=>t.f!=='d').sort((a,b)=>FO.indexOf(a.f)-FO.indexOf(b.f)),wk1=wr.filter(t=>t.pr[2]<=end),wk2=wr.filter(t=>t.pr[2]>end);
     const ds=[...at.keys()].sort(),goals=Z.filter(t=>seen(t).length&&t.d<t.n&&!op.includes(t)),late=op.filter(t=>+pd(t.date)>=end);
-    set($('hp'),`<p class="soft" style="margin:4px 4px 0">${span(week(0))}</p>`+ds.map(d=>sec(d===day(0)?'Heute':d===day(1)?'Morgen':pd(d).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}),at.get(d),d===day(0))).join('')+sec('Routine bis Wochenende',wk1)+sec('Routine mit mehr Zeit',wk2)+sec('Ziele dieser Woche',goals,true)+sec('Später',late,true));
+    set($('hp'),`<p class="soft" style="margin:4px 4px 0">${span(week(0))}</p>`+ds.map(d=>sec(d===day(0)?'Heute':d===day(1)?'Morgen':pd(d).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}),at.get(d),d===day(0))).join('')+sec('Routine bis Wochenende',wk1)+sec('Routine mit mehr Zeit',wk2)+sec('Ziele',goals,true)+sec('Später',late,true));
     set($('hl'),ds.length||goals.length||late.length||wr.length?'':'<p class="soft" style="padding:20px 4px">Diese Woche ist noch nichts geplant. Gib einer Aufgabe ein Datum oder lege eine Routine an.</p>');
   }
 }
@@ -994,6 +1000,20 @@ function often(ev){
 // Wie zuverlässig läuft eine Routine? Zählt abgeschlossene Zeiträume, der laufende nur, wenn er schon geschafft ist.
 const pauseIn=(w,a,b)=>Object.values(st('names')['p'+w]||{}).some(x=>x?.v&&+pd(x.v)<b&&(!x.b||+pd(x.b)>=a));
 const restful=(t,p)=>{const l=[...new Set(t.leaf.map(l=>l.who))];return l.every(w=>w==='a'||w==='b'?pauseIn(w,...p):w==='ab'?pauseIn('a',...p)&&pauseIn('b',...p):false)};
+// Ziele: Zeitraum d, w, w2, m, q, h, y oder eigener, z. B. x10d (alle 10 Tage) und x2m (alle 2 Monate) ab einem Starttag
+const zfOk=f=>/^(d|w|w2|m|q|h|y|x[1-9]\d{0,2}[dm])$/.test(f||'')?f:'w';
+function gPer(f,start,t=Date.now()){
+  f=zfOk(f);if(f[0]!=='x')return period(f,t);
+  const n=parseInt(f.slice(1)),s=/^\d{4}-\d\d-\d\d$/.test(start||'')?pd(start):new Date(2026,0,1),x=+sod(t);
+  if(f.endsWith('d')){const k=Math.floor(Math.round((x-s)/864e5)/n);return[plus(+s,k*n),plus(+s,(k+1)*n)]}
+  const at=k=>{const y=new Date(s.getFullYear(),s.getMonth()+k*n,1),l=new Date(y.getFullYear(),y.getMonth()+1,0).getDate();y.setDate(Math.min(s.getDate(),l));return+y};
+  let k=Math.floor(((new Date(x).getFullYear()-s.getFullYear())*12+new Date(x).getMonth()-s.getMonth())/n);if(at(k)>x)k--;return[at(k),at(k+1)];
+}
+const gEach=f=>({d:'pro Tag',w:'pro Woche',w2:'in 2 Wochen',m:'pro Monat',q:'pro Vierteljahr',h:'pro Halbjahr',y:'pro Jahr'})[f]||(n=>f.endsWith('m')?`in ${n===1?'einem Monat':n+' Monaten'}`:n%7?`in ${n===1?'einem Tag':n+' Tagen'}`:`in ${n===7?'einer Woche':n/7+' Wochen'}`)(parseInt(f.slice(1)));
+const gNow=t=>({d:'heute',w:'diese Woche',m:'diesen Monat',q:'dieses Vierteljahr',h:'dieses Halbjahr',y:'dieses Jahr'})[t.zf]||`bis ${dt(t.gp[1]-1)}`;
+// Gratis-Schieben gibt es erst ab Zielen über mindestens eine Woche
+const gBig=f=>f!=='d'&&!(f[0]==='x'&&f.endsWith('d')&&parseInt(f.slice(1))<7);
+const gLog=t=>t.zf==='w'?{z:t.z}:{z:t.z,zf:t.zf,...(t.zs?{zs:t.zs}:{})};
 function periods(t){ // [{p:[von,bis], n: Anteil 0..1, run: läuft noch}]
   const ev=EV.filter(e=>e.k===t.id),now=Date.now(),out=[];const f0=per4(t,t.fc,1)[0],s0=t.ab?slot(t.ab,t.wk)[0]:0;let p=per4(t,Math.min(t.fc,ev.length?ev[ev.length-1].t:t.fc),1),first=true;
   for(let i=0;i<1500&&p[0]<=now;i++){
@@ -1011,15 +1031,15 @@ const oldest=()=>{const t=PV.length?PV[PV.length-1].t:Date.now();let o=0;while(w
 const wins=()=>{if(WN)return WN;const o=oldest(),l=WN=[];for(let i=1;i<=o;i++){const w=weekSum(i);if(w.l.length)l.push(w)}return l};
 function evalu(n,all,N){
   const[cut,end]=per==='w'?week(wo):[since(per),Infinity],ir=e=>e.t>=cut&&e.t<end,ev=EV.filter(ir),pv=PV.filter(ir);
-  const S=JSON.stringify([n,per,wo,week(0),cred('a'),cred('b'),vetos('a'),vetos('b'),Z.map(z=>[z.id,z.x,z.n,z.w]),oall,hn,ro,ini(),+sod(Date.now()),PV.map(e=>[e.i,e.w,e.t,e.p]),all.map(l=>[l.who,l.done,l.t.m]),M.map(t=>[t.id,t.x,t.f,t.n,t.w,t.fc]),st('names').pa,st('names').pb,ev.length]);
+  const S=JSON.stringify([n,per,wo,week(0),cred('a'),cred('b'),vetos('a'),vetos('b'),Z.map(z=>[z.id,z.x,z.n,z.w,z.zf,z.zs]),oall,hn,ro,ini(),+sod(Date.now()),PV.map(e=>[e.i,e.w,e.t,e.p]),all.map(l=>[l.who,l.done,l.t.m]),M.map(t=>[t.id,t.x,t.f,t.n,t.w,t.fc]),st('names').pa,st('names').pb,ev.length]);
   if(S===esig)return;esig=S;
   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
   const pa=share(pv,'a'),pb=share(pv,'b'),df=Math.round((pa-pb)*10)/10;
   const fin=per==='w'&&wo>0;
   $('wn2').hidden=per!=='w';$('wr2').textContent=(wo===0?'Diese Woche':wo===1?'Letzte Woche':'Woche')+', '+span(week(wo));$('wp').disabled=wo>=oldest();$('wx').disabled=wo===0;
   $('pts').textContent=per==='w'?(fin||isLast()?'Wochenauswertung':'Zwischenstand'):'Punktestand';
-  const zs=per==='w'?Z.filter(z=>z.c<end):[],zc=z=>ev.filter(e=>e.k===z.id).length;
-  $('zr').innerHTML=zs.length?`<strong>Persönliche Ziele</strong>`+zs.map(z=>{const c=zc(z),o=c>=z.n;return`<div class="h">${av(z.w)}<div>${esc(z.x)}<small>${c} von ${z.n}</small></div><strong>${o?'Geschafft':fin?'Nicht geschafft':'Offen'}</strong></div>`}).join(''):'';
+  const zs=per==='w'?Z.filter(z=>z.c<end):[],zp=z=>gPer(z.zf,z.zs,Math.min(end-1,Date.now())),zc=z=>{const[a,b]=zp(z);return EV.filter(e=>e.k===z.id&&e.t>=a&&e.t<b).length};
+  $('zr').innerHTML=zs.length?`<strong>Ziele</strong>`+zs.map(z=>{const c=zc(z),o=c>=z.n,fin=zp(z)[1]<=Date.now();return`<div class="h">${av(z.w)}<div>${esc(z.x)}<small>${c} von ${z.n} ${gEach(z.zf)}</small></div><strong>${o?'Geschafft':fin?'Nicht geschafft':'Offen'}</strong></div>`}).join(''):'';
   $('lead').textContent=!pv.length?'Noch keine Punkte in diesem Zeitraum.':fin?(df?`${df>0?n.a:n.b} hat mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung gewonnen und bekommt ein Veto.`:'Unentschieden!'):df?`${df>0?n.a:n.b} führt mit ${num(Math.abs(df))} ${Math.abs(df)===1?'Punkt':'Punkten'} Vorsprung.`:'Gleichstand!';
   {const sc=isFirst()&&!isLast()&&weekSum(1);$('hw').hidden=!sc||!sc.l.length;if(sc)$('hwt').textContent=`${sc.w?n[sc.w]+' hat gewonnen und bekommt ein Veto':'Es ging unentschieden aus'}. Endstand: ${n.a} ${num(sc.a)}, ${n.b} ${num(sc.b)} Punkte.`}
   $('gut').innerHTML=['a','b'].map(w=>`<div>${av(w)} <strong>${esc(n[w])}</strong><p style="margin-top:6px">${cred(w)}× Gratis-Schieben<br>${vetos(w)} ${vetos(w)===1?'Veto':'Vetos'}</p></div>`).join('');
