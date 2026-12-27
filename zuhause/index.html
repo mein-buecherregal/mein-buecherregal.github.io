@@ -70,7 +70,7 @@ body[data-v=haus] main{padding-bottom:calc(var(--tab) + var(--sb) + 12px)}
 .room strong{font-weight:600}.room span{display:flex;gap:6px;align-items:center}
 .room svg{width:34px;height:27px;fill:none;stroke:var(--rk);stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
 .room b{font:700 17px/1 var(--head)}[data-style=elegant] .room b{font-size:21px}
-@media(max-width:350px){.room{font-size:12.5px}}
+.room b{white-space:nowrap}@media(max-width:385px){.room:not(.thin) span{gap:3px}.room:not(.thin) svg{width:29px;height:24px}}@media(max-width:350px){.room{font-size:12.5px}.room:not(.thin) span svg{width:22px;height:20px}[data-style=elegant] .room b{font-size:18px}.room b{font-size:14.5px}}
 .room:active{filter:brightness(.92)}
 .eg .room{background:var(--down)}.out .room{background:var(--outb)}
 .thin{min-height:34px!important;display:flex!important;justify-content:space-between;align-items:center;padding:2px 14px!important;border-radius:4px}[data-style=elegant] .thin{border-radius:20px}
@@ -694,7 +694,11 @@ function whoAreYou(){nav({v:'profil'},'');say('Wähle zuerst, wer du bist.')}
 
 const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 const leafs=l=>l.flatMap(t=>t.leaf);
-const pct=l=>{const a=leafs(l.filter(t=>!t.rest));return pc(a.filter(x=>x.done).length,a.length)};
+// Fällig ist eine offene Routine am letzten Tag ihres Zeitraums, danach oder am selbst gewählten Tag; Ticker nie
+const dueR=t=>isR(t)&&t.f!=='i'&&!t.rest&&t.leaf.some(l=>!l.done)&&(t.date?t.date<=day(0):t.f==='d'||t.pr[2]<=+pd(day(1)));
+// Für die Prozente zählt die Grundordnung, erledigte und fällige Routine. Ist davon nichts offen, sind es 100 %
+const zae=l=>leafs(l.filter(t=>t.f==='o'||t.f!=='i'&&!t.rest&&(t.leaf.every(l=>l.done)||dueR(t))));
+const pct=l=>{const a=zae(l);return a.length?pc(a.filter(x=>x.done).length,a.length):100};
 const chipsF=()=>{const n=names();return['','a','b','0'].map(k=>`<button class="alt" data-f="${k}" aria-pressed="${F===k}">${k?esc(n[k]):'Alle'}</button>`).join('')};
 // Eine Aufgabe als Zeile: Kreis hakt ab, Rest öffnet die Aufgabe
 const pill=t=>t.date?`<span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
@@ -865,8 +869,8 @@ $('sgf').onsubmit=e=>{e.preventDefault();const x=$('sgx').value.trim(),r=$('sgr'
 $('sgl').onclick=e=>{const i=e.target.closest('[data-x]')?.dataset.x;if(!i)return;const x=SG.find(s=>s.id===i);if(x?.pl)PUSH.stop(relay(),x.pl).catch(()=>{});save([[i,{hidden:true}]])};
 $('sgc').onclick=()=>$('sgd').close();
 function dHaus(){
-  $('pct').textContent=pct(M)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
-  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{b.classList.toggle('sg',SG.some(s=>!s.ok&&s.r===b.dataset.r));const l=M.filter(t=>t.r===b.dataset.r),a=leafs(l.filter(t=>!t.rest)),d=a.filter(x=>x.done).length;b.querySelector('i').style.height=(a.length?d/a.length*100:0)+'%';b.querySelector('b').textContent=l.length?pct(l)+' %':'';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(l.length?`${d} von ${a.length} Schritten erledigt`:'noch keine Aufgaben'))});
+  $('pct').textContent=(M.length?pct(M):0)+' %';$('pct').nextElementSibling.textContent=M.length?'geschafft':'noch keine Aufgaben';
+  document.querySelectorAll('#v-haus [data-r]').forEach(b=>{b.classList.toggle('sg',SG.some(s=>!s.ok&&s.r===b.dataset.r));const l=M.filter(t=>t.r===b.dataset.r),a=zae(l),d=a.filter(x=>x.done).length,p=pct(l);b.querySelector('i').style.height=(a.length?d/a.length*100:100)+'%';b.querySelector('b').textContent=p+' %';b.setAttribute('aria-label',`${RN[b.dataset.r]}, `+(a.length?`${d} von ${a.length} Schritten erledigt`:'nichts offen'))});
 }
 const eur=x=>x.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const shop=u=>{const h=new URL(u).hostname.replace(/^www\./,'');return/^(amazon\.|amzn\.|a\.co$)/.test(h)||/\.amazon\./.test(h)?'Amazon':h.length>16?'Link':h};
@@ -883,7 +887,7 @@ function dRoom(){
   const all=M.filter(t=>t.r===V.r),is=m=>t=>(t.f==='o')===(m==='o'),l=all.filter(is(mode)),v=l.filter(t=>seen(t).length);
   $('rn').textContent=RN[V.r];
   const rb=B.filter(b=>b.r===V.r),bo=rb.filter(b=>!b.done),E=mode==='e';$('v-room').classList.toggle('shop',E);
-  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);if(b.dataset.mode==='e'){b.querySelector('small').textContent=bo.length?bo.length+' offen':'leer';return}const c=all.filter(is(b.dataset.mode));b.querySelector('small').textContent=c.length?pct(c)+' %':'leer'});
+  document.querySelectorAll('[data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);if(b.dataset.mode==='e'){b.querySelector('small').textContent=bo.length?bo.length+' offen':'leer';return}const c=all.filter(is(b.dataset.mode));const k=c.filter(dueR).length;b.querySelector('small').textContent=!c.length?'leer':b.dataset.mode==='r'?k?k+' fällig':'nichts fällig':pct(c)+' %'});
   if(E){set($('re'),costC(rb,'Voraussichtliche Kosten für diesen Raum')+(bo.length?buyG('Noch kaufen',bo)+gotB(rb.filter(b=>b.done)):'<p class="soft" style="padding:20px 4px">Für diesen Raum fehlt gerade nichts.</p>'+gotB(rb.filter(b=>b.done))));return}
   set($('rf'),chipsF());set($('rl'),lists(mode==='o'?groupsO():groupsR(),v,false,F?'Für diese Auswahl gibt es hier keine Aufgaben.':'Noch leer. Tippe oben rechts auf „Neue Aufgabe“.'));
   $('rf').hidden=!l.length;$('qa').hidden=ro;$('qb').disabled=!ready;
