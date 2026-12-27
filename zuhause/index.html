@@ -161,7 +161,9 @@ button.thin{min-height:44px!important;background:var(--stair)}
 #hzd{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;background:radial-gradient(circle at 50% 38%,#b03463,#4d1229);color:#fff;padding:calc(var(--st) + 28px) 24px calc(var(--sb) + 24px);text-align:center;overflow:hidden auto}#hzd[open]{display:flex;flex-direction:column}
 .gross{width:150px;margin:auto auto 22px;flex:none;animation:puls 1.6s ease-in-out infinite}.gross svg{fill:#ff8fb0;filter:drop-shadow(0 8px 24px #0005)}#hzd h2{font-size:36px;overflow-wrap:anywhere}#hzd p{margin-top:8px;font-size:18px}#hz1{background:#fff;color:#8c1f48;font-weight:700;border-radius:var(--r);min-height:54px;margin-top:34px;font-size:18px;flex:none}#hz2{color:#fff;border:2px solid #fff9;border-radius:var(--r);font-weight:600;min-height:50px;margin:12px 0 auto;flex:none}
 .flh{position:fixed;bottom:-40px;font-size:28px;color:#ff9dbb;pointer-events:none;animation:hoch 3.2s linear forwards}@keyframes hoch{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
-@media(max-width:370px){#v-haus h1{font-size:27px;padding-left:50px}}#gn2.ein{grid-template-columns:1fr}#gls h2{overflow-wrap:anywhere}.gkopf{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.gkopf button{color:var(--act);font-weight:600;font-size:15px;min-height:44px;margin:-10px 0 -8px;flex:none}
+@media(max-width:370px){#v-haus h1{font-size:27px;padding-left:50px}}.rb{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 8px;margin-bottom:14px}.rb::before{content:"";position:absolute;left:0;right:0;top:112px;height:12px;border-radius:4px;background:var(--wall);box-shadow:0 5px 8px -3px #0004}.gj{position:relative;display:grid;justify-items:center;align-content:start;gap:0;text-align:center;font-size:15px;line-height:1.2}.gj svg{height:112px;margin-bottom:19px;max-width:100%}.gj strong{font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gj small{color:var(--soft);font-size:14px;margin-top:2px}
+.stf{margin-bottom:10px;padding:12px 14px}.stf>div:first-child{display:flex;justify-content:space-between;margin-bottom:8px}.ks{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.ks.vier{grid-template-columns:repeat(4,1fr)}.ks button{border:1.5px solid var(--line);border-radius:min(var(--r),12px);font-weight:600}.ks [aria-pressed=true]{background:var(--gf);border-color:var(--gf);color:#fff}.ks .nxt{border:2px solid var(--act);color:var(--act)}
+#jst{display:grid;gap:8px}#jst>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#jst label{font-size:15px}#jst .row{display:flex}#jst .row button{flex:1}#gn2.ein,#j3b.ein{grid-template-columns:1fr}#gls h2{overflow-wrap:anywhere}.gkopf{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.gkopf button{color:var(--act);font-weight:600;font-size:15px;min-height:44px;margin:-10px 0 -8px;flex:none}
 .gbox{display:grid;grid-template-columns:minmax(110px,44%) 1fr;gap:16px;align-items:center;margin-top:12px}.gbox svg{display:block;width:100%;max-height:216px}.well{transition:transform 1.1s cubic-bezier(.3,1.25,.5,1)}.wlx{animation:welle 5s linear infinite}#jw2 .wlx{animation-duration:7s;animation-direction:reverse}@keyframes welle{to{transform:translateX(100px)}}
 .gbox b.gz{display:block;font:700 40px/1 var(--head)}.gleg{display:grid;gap:4px;margin:12px 0}.gleg span{display:flex;align-items:center;gap:8px}.gleg i{width:12px;height:12px;border-radius:50%;flex:none}.gleg strong{margin-left:auto}
 #glm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 16px}#glm>i{width:22px;height:30px;border:2px solid var(--ink);border-radius:3px 3px 8px 8px;position:relative;overflow:hidden;flex:none}#glm>i i{position:absolute;inset:auto 0 0;background:var(--pa)}#glm span{flex:1;overflow-wrap:anywhere;font-weight:600}#glm small{color:var(--soft);font-size:14px;flex:none}
@@ -193,9 +195,9 @@ dialog[open]{animation:hoch .25s ease-out}@keyframes hoch{from{transform:transla
 dialog::backdrop{background:#10061099}
 .f{display:grid;gap:12px}.sr{display:grid;grid-template-columns:minmax(0,1fr) 44px 40px;gap:4px;align-items:center;margin-bottom:6px}
 </style>
-<section class="v" id="v-ziele" hidden><h1 style="margin-bottom:14px">Ziele</h1><p class="soft" id="zs" style="margin-bottom:14px"></p><div class="seg three" id="zp"></div><button class="card" id="glm" hidden><i><i id="glh"></i></i><span id="glt"></span><small id="gls2"></small></button><div class="card" id="gls" hidden><div class="gkopf"><h2 id="jt"></h2><button id="jb">Bearbeiten</button></div><p class="soft" id="ju"></p>
-<div class="gbox"><svg viewBox="22 16 156 238" aria-hidden="true"><defs><clipPath id="jcl"><path d="M42 48h116q4 16 14 26v150q0 24-24 24H52q-24 0-24-24V74q10-10 14-26z"/></clipPath></defs><g clip-path="url(#jcl)"><rect width="200" height="260" fill="var(--bg)"/><g class="well" id="jw1"><path class="wlx" d="M-200 0q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V270H-200z" fill="var(--pa)"/></g><g class="well" id="jw2"><path class="wlx" d="M-200 0q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V270H-200z" fill="var(--pb)"/></g></g><path d="M42 48h116q4 16 14 26v150q0 24-24 24H52q-24 0-24-24V74q10-10 14-26z" fill="none" stroke="var(--ink)" stroke-width="4.500"/><rect x="36" y="22" width="128" height="24" rx="8" fill="var(--act)"/><path d="M44 92v70" stroke="#fff8" stroke-width="7" stroke-linecap="round"/></svg><div id="jr"></div></div><p id="jx" role="status"></p><button class="btn wide" id="jn"></button><p class="soft" id="jh" style="margin-top:12px"></p></div><div class="card guth" id="zg"></div><div id="zl"></div>
+<section class="v" id="v-ziele" hidden><h1 style="margin-bottom:14px">Ziele</h1><p class="soft" id="zs" style="margin-bottom:14px"></p><div class="seg three" id="zp"></div><button class="card" id="glm" hidden><i><i id="glh"></i></i><span id="glt"></span><small id="gls2"></small></button><div id="regal"></div><div class="card guth" id="zg"></div><div id="zl"></div>
 <form class="card qa" id="za"><input id="zx" maxlength="100" autocomplete="off" enterkeyhint="done" aria-label="Neues persönliches Ziel" placeholder="Neues persönliches Ziel"><select id="zn" aria-label="Wie oft pro Woche"></select><select id="zq" aria-label="Punkte"></select><button class="btn" id="zb">Hinzufügen</button></form><div id="zd"></div><div id="zt2"></div></section>
+<section class="v" id="v-glas" hidden><h1 id="jt"></h1><p class="soft" id="ju"></p><div class="card" id="gls" style="margin-top:14px"><div class="gbox"><svg viewBox="22 16 156 238" aria-hidden="true"><defs><clipPath id="jcl"><path d="M42 48h116q4 16 14 26v150q0 24-24 24H52q-24 0-24-24V74q10-10 14-26z"/></clipPath></defs><g clip-path="url(#jcl)"><rect width="200" height="260" fill="var(--bg)"/><g class="well" id="jw1"><path class="wlx" d="M-200 0q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V270H-200z" fill="var(--pa)"/></g><g class="well" id="jw2"><path class="wlx" d="M-200 0q25-9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V270H-200z" fill="var(--pb)"/></g></g><path d="M42 48h116q4 16 14 26v150q0 24-24 24H52q-24 0-24-24V74q10-10 14-26z" fill="none" stroke="var(--ink)" stroke-width="4.500"/><rect x="36" y="22" width="128" height="24" rx="8" fill="var(--act)"/><path d="M44 92v70" stroke="#fff8" stroke-width="7" stroke-linecap="round"/></svg><div id="jr"></div></div><p id="jx" role="status" style="margin-top:14px"></p><button class="btn wide" id="jn"></button></div><div id="jk"></div></section>
 <section class="v" id="v-stats" hidden><h1>Auswertung</h1><div class="seg" id="sm"><button data-sm="u">Überblick</button><button data-sm="d">Diagramme</button></div>
 <div id="sd" hidden><div class="card"><div class="fg"><label>Zeitraum<select id="gz"></select></label><label>Wer<select id="gp"></select></label></div>
 <div class="fg" id="gzr" hidden style="margin-top:10px"><label>Von<input type="date" id="gv"></label><label>Bis<input type="date" id="gb"></label></div>
@@ -244,7 +246,10 @@ dialog::backdrop{background:#10061099}
 <dialog id="sgd" aria-labelledby="sgh"><form id="sgf" class="f"><h2 id="sgh"></h2><p class="soft" id="sgi"></p><label><span id="sgxl"></span><input id="sgx" maxlength="60" required autocomplete="off"></label><div class="row" id="sgq"><button type="button" class="alt">Müllabfuhr</button><button type="button" class="alt">Geschirr</button><button type="button" class="alt">Wäsche</button><button type="button" class="alt">Kleidung</button><button type="button" class="alt">Einkaufen</button></div><label>Raum (optional)<select id="sgr"></select></label><button class="btn sgb">Signal senden</button><p class="soft" id="sgp" role="status"></p><div id="sgl"></div><button type="button" class="alt" id="sgc">Schließen</button></form></dialog>
 <dialog id="dkd" aria-labelledby="dkh"><form id="dkf" class="f"><h2 id="dkh" style="text-align:center"></h2><button type="button" id="dkb" aria-label="Herz schicken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/></svg></button><div class="seg" id="dks"><button type="button" data-dk="0" aria-pressed="true">Dankeschön!</button><button type="button" data-dk="1" aria-pressed="false">Eigener Text</button></div><label id="dkl" hidden>Dein Text<input id="dkx" maxlength="80" autocomplete="off" enterkeyhint="send"></label><button class="btn" id="dkg">Herz schicken</button><p class="soft" id="dkp" role="status" style="text-align:center"></p><button type="button" class="alt" id="dkc">Schließen</button></form></dialog>
 <dialog id="hzd" aria-labelledby="hzt"><div class="gross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/></svg></div><h2 id="hzt"></h2><p id="hzv"></p><button id="hz1"></button><button id="hz2">Schließen</button></dialog>
-<dialog id="jd" aria-labelledby="jdh"><form id="jf" class="f"><h2 id="jdh"></h2><label>Belohnung<input id="j1" maxlength="60" required autocomplete="off" placeholder="Zum Beispiel Sauna-Wochenende"></label><div class="two"><label>Punkte<input id="j2" type="number" min="10" max="99999" inputmode="numeric" required></label><label>Bis wann?<input id="j3" type="date" required></label></div><p class="soft" id="j4"></p><label>Kleine Belohnung, wenn es nur halb voll wird (optional)<input id="j5" maxlength="60" autocomplete="off" placeholder="Zum Beispiel Essen gehen"></label><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="j6">Abbrechen</button><button type="button" class="alt" id="j7">Löschen</button></div></form></dialog>
+<dialog id="jd" aria-labelledby="jdh"><form id="jf" class="f"><h2 id="jdh"></h2><div class="seg" id="ja" style="margin:0"><button type="button" data-ja="s">Zum Abhaken</button><button type="button" data-ja="p">Mit Punkten</button></div><p class="soft" id="jai"></p><label><span id="j1l"></span><input id="j1" maxlength="60" required autocomplete="off"></label>
+<div id="js" class="f"><label>Was zählt ihr?<select id="j8"><option value="f">Folgen einer Serie</option><option value="k">Kapitel</option><option value="b">Bücher</option><option value="a">Ausflüge</option><option value="m">Etwas anderes</option></select></label><div id="jst"></div><label id="j9l">Wie viele insgesamt?<input id="j9" type="number" min="1" max="200" inputmode="numeric"></label><label id="j10l">Wie weit seid ihr schon?<select id="j10"></select></label><label>Punkte je Mal, für euch zusammen<select id="j11"><option value="0">Keine Punkte</option><option value="2">2 Punkte</option><option value="5">5 Punkte</option><option value="10">10 Punkte</option><option value="20">20 Punkte</option></select></label></div>
+<div id="jp" class="f"><label>Wie viele Punkte?<input id="j2" type="number" min="10" max="99999" inputmode="numeric"></label><p class="soft" id="j4"></p></div>
+<div class="two" id="j3b"><label>Zeitlimit<select id="j12"><option value="">Keins</option><option value="1">Bis Datum</option></select></label><label id="j3l">Bis wann?<input id="j3" type="date"></label></div><label id="j5l">Kleine Belohnung, wenn es nur halb voll wird (optional)<input id="j5" maxlength="60" autocomplete="off" placeholder="Zum Beispiel Essen gehen"></label><p class="late" id="jer" role="status"></p><button class="btn">Speichern</button><div class="two"><button type="button" class="alt" id="j6">Abbrechen</button><button type="button" class="alt" id="j7">Löschen</button></div></form></dialog>
 <dialog id="tkd" aria-labelledby="tkh1"><form id="tkf" class="f"><h2 id="tkh1">Neuer Ticker</h2><p class="soft">Jeder Tipp bringt Punkte, der Ticker bleibt stehen.</p><label>Was kommt immer wieder?<input id="tkx" maxlength="80" required autocomplete="off"></label><div class="row" id="tkq"><button type="button" class="alt">Spülmaschine einräumen</button><button type="button" class="alt">Spülmaschine ausräumen</button><button type="button" class="alt">Müll rausbringen</button><button type="button" class="alt">Wäsche anstellen</button></div><div class="two"><label>Raum<select id="tkr"></select></label><label>Punkte je Mal<select id="tkp"></select></label></div><button class="btn">Anlegen</button><button type="button" class="alt" id="tkc">Abbrechen</button></form></dialog>
 <div id="undo" role="status" hidden><span id="ut"></span><button id="ux" hidden>Wiederholen</button><button id="ub">Rückgängig</button></div>
 <script>
@@ -357,8 +362,9 @@ let uc=0;const uid=()=>'x'+Date.now().toString(36)+(uc++%46656).toString(36).pad
 const ls={get:k=>{try{return localStorage.getItem('zuhause-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('zuhause-'+k,v)}catch{}}};
 let server=new Map(),logs=new Map(),pend=new Map(),queue=Promise.resolve(),db=null,ready=false,ro=false,uidv=null;
 let me=ls.get('ich')==='a'||ls.get('ich')==='b'?ls.get('ich'):null,mode='o',V={v:'haus'},hz='d',F='',esig='',undo=null,ut,ed=null,M=[],Z=[],B=[],SG=[],DK=[],GL=[],EV=[],PV=[],wo=0,zw=null,WK=[],WN=null,per='w',live={},oall=false,hn=12,asked=false,mt;
+const EH={f:['Folge','Folgen'],k:['Kapitel','Kapitel'],b:['Buch','Bücher'],a:['Ausflug','Ausflüge'],m:['Mal','Mal']},GF=['#e0557f','#4b8fe8','#e09a2f','#3fa57f','#8d6fdc','#d9694a'];
 const base=new Map(); // Vorlagen: bewusst leer, alle Aufgaben werden selbst angelegt
-const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';const ZP=[2,5,10,20,40,60];
+const RN=Object.fromEntries(R.map(r=>[r.id,r.n]));RN.ich='Persönlich';const ZP=[0,2,5,10,20,40,60];
 // Daten: tasks/<id> hält Änderungen je Aufgabe und Unterpunkt, log/<Monat>_<Profil> alle Erledigungen.
 const isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const mg=(a,b)=>{const o={...a};for(const k in b)o[k]=isO(b[k])&&isO(o[k])?mg(o[k],b[k]):b[k];return o};
@@ -427,7 +433,14 @@ function model(){
   PV=[];for(const k of new Set([...[...logs.keys()].map(k=>'log/'+k),...[...pend.keys()].filter(isL)])){const e=st(k).e||{};for(const i in e)if(e[i]?.t)PV.push({...e[i],i,k2:k})}
   PV.sort((a,b)=>b.t-a.t);EV=PV.filter(e=>!e.art);
   // Gemeinsames Glas: alle verdienten Punkte seit dem Anlegen, Minus fürs Schieben zählt nicht
-  GL=own.filter(o=>o.glas&&/^\d{4}-\d\d-\d\d$/.test(o.bis||'')).map(o=>{const c=+o.c||0,z=Math.max(1,+o.z||1),bis=plus(+pd(o.bis),1),l=EV.filter(e=>e.t>=c&&e.t<bis),a=share(l,'a'),b=share(l,'b');return{id:o.id,x:String(o.text),k:String(o.k||''),z,c,bis:o.bis,a:Math.round(a),b:Math.round(b),s:Math.floor(a+b+.001),voll:a+b+.001>=z,aus:bis<=now,vl:+o.vl||0,fin:+o.fin||0,res:o.res||''}}).sort((a,b)=>b.c-a.c);
+  GL=own.filter(o=>o.glas).map(o=>{const c=+o.c||0,bis=/^\d{4}-\d\d-\d\d$/.test(o.bis||'')?o.bis:'',end=bis?plus(+pd(bis),1):Infinity,g={id:o.id,x:String(o.text),k:String(o.k||''),c,bis,aus:end<=now,vl:+o.vl||0,a:0,b:0,s:0};
+    if(o.art==='s'){ // Zum Abhaken: Folgen je Staffel oder eine einfache Anzahl; schon vorher Geschafftes steht in d, alles andere im Protokoll
+      g.art='s';g.eh=EH[o.eh]?o.eh:'m';g.gr=(Array.isArray(o.gr)?o.gr:[1]).map(n=>Math.min(200,Math.max(1,+n||1)));g.p=+o.pts||0;g.fa=GF[(+o.fa||0)%GF.length];g.ks=g.gr.flatMap((n,i)=>[...Array(n)].map((_,q)=>`${i+1}-${q+1}`));
+      const d=o.d||{};g.d=new Map();for(const e of EV)if(e.k===o.id){const q=String(e.l).split('#')[1];g.d.set(q,[...(g.d.get(q)||[]),e])}for(const q in d)if(d[q]&&!g.d.has(q))g.d.set(q,[]);
+      g.z=g.ks.length;g.s=g.ks.filter(q=>g.d.has(q)).length;g.nx=g.ks.find(q=>!g.d.has(q))||'';g.voll=g.s>=g.z}
+    else{ // Mit Punkten: füllt sich bis zum Rand und bleibt dann so im Regal stehen
+      g.art='p';g.z=Math.max(1,+o.z||1);let s=0,x=0,y=0;for(const e of EV.filter(e=>e.t>=c&&e.t<end).reverse()){if(s+.001>=g.z)break;const p=+e.p||0;s+=p;x+=e.w==='a'?p:e.w==='ab'?p/2:0;y+=e.w==='b'?p:e.w==='ab'?p/2:0}g.s=Math.floor(s+.001);g.a=Math.round(x);g.b=Math.round(y);g.voll=s+.001>=g.z}
+    return g}).sort((a,b)=>a.c-b.c);
   // Persönliche Ziele: z-mal pro Woche, gezählt wird im Protokoll ab Montag
   Z=own.filter(o=>o.goal).map(o=>{const w=W.includes(o.who)?o.who:'a',zf=zfOk(o.zf),z=zf==='i'?1:Math.min(99,Math.max(1,+o.z||1)),gp=gPer(zf,o.zs),d=EV.filter(e=>e.k===o.id&&e.t>=gp[0]&&e.t<gp[1]).length;const tk=zf==='i';return{id:o.id,zf,tk,zs:o.zs||'',gp,f:'g',r:'ich',g:3,m:0,x:String(o.text),who:w,w,z,n:z,d:tk?0:Math.min(z,d),p:ZP.includes(o.pts)?o.pts:20,date:!tk&&/^\d{4}-\d\d-\d\d$/.test(o.date||'')?o.date:null,sh:+o.sh||0,pb:w,c:+o.c||0,subs:[],leaf:[{id:o.id,x:'',done:!tk&&d>=z,at:0,who:w}]}}).sort((a,b)=>a.c-b.c);
 }
@@ -529,7 +542,7 @@ function hitGoal(t){
   if(!me)return whoAreYou();if(t.d>=t.n)return;
   const at=Date.now(),i=uid(),k=`log/${day(0).slice(0,7)}_${me}`,ops=[[k,{e:{[i]:{t:at,k:t.id,l:t.id,w:t.w,m:0,p:t.p,r:'ich',x:t.x,s:'',...gLog(t)}}}]],back=[[k,{e:{[i]:null}}]];
   if(t.date){ops.push([t.id,{date:null,sh:0}]);back.push([t.id,{date:t.date,sh:t.sh}])}
-  save(ops);offer(t.tk?`${t.x}: heute ${ticks(t).length}×, +${t.p} Punkte`:t.d+1>=t.n?`Ziel erreicht! +${t.p} Punkte${gBig(t.zf)?' und einmal gratis schieben':''}`:`+${t.p} Punkte`,back);
+  save(ops);offer(t.tk?`${t.x}: heute ${ticks(t).length}×${t.p?`, +${t.p} Punkte`:''}`:t.d+1>=t.n?`Ziel erreicht!${t.p?` +${t.p} Punkte`:''}${gBig(t.zf)?' Einmal gratis schieben.':''}`:t.p?`+${t.p} Punkte`:'Einmal geschafft',back);
 }
 // Nachtragen: Eintrag an einem früheren Tag. Abzüge fürs Schieben seit diesem Tag werden zurückgenommen.
 function late(t,ls,d,who,help){
@@ -651,18 +664,19 @@ function info(t,v){ // Fälligkeit und letzte Erledigung
 
 
 // Ansichten: Haus → Raum → Aufgabe. Die Zurück-Geste des iPhones läuft über den Browser-Verlauf.
-const VS=['haus','room','task','heute','ziele','stats','profil','shuffle','erl'];
+const VS=['haus','room','task','heute','ziele','stats','profil','shuffle','erl','glas'];
 function show(dir){
+  if(V.v==='glas'&&ready&&!GL.some(g=>g.id===V.id))V=up();
   if(V.v==='task'&&ready&&!every().some(t=>t.id===V.id))V=up();
   document.body.dataset.v=V.v;
   for(const v of VS){const e=$('v-'+v);e.hidden=v!==V.v;e.className='v'+(v===V.v&&dir?' '+dir:'')}
-  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='erl'||V.from==='erl'?'heute':V.v==='room'||V.v==='task'||V.v==='shuffle'?V.from==='shuffle'?'haus':V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-tab]').forEach(b=>{const on=b.dataset.tab===(V.v==='glas'?'ziele':V.v==='erl'||V.from==='erl'?'heute':V.v==='room'||V.v==='task'||V.v==='shuffle'?V.from==='shuffle'?'haus':V.from||'haus':V.v);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   if(V.v==='profil')prof(true);
   draw();
 }
-const up=()=>V.v==='erl'?{v:'heute'}:V.from==='erl'?{v:'erl'}:V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
+const up=()=>V.v==='glas'?{v:'ziele'}:V.v==='erl'?{v:'heute'}:V.from==='erl'?{v:'erl'}:V.from==='shuffle'?{v:'shuffle'}:V.from==='ziele'?{v:'ziele'}:V.from==='heute'?{v:'heute'}:V.r&&V.r!=='ich'?{v:'room',r:V.r}:{v:'haus'};
 function nav(v,dir='t'){history.replaceState({...V,y:scrollY},'',location.href);V={...v,d:(V.d||0)+1};history.pushState(V,'',location.href);$('undo').hidden=true;show(dir);scrollTo(0,0)}
-function goBack(){if(V.d)history.back();else{V=V.v==='task'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
+function goBack(){if(V.d)history.back();else{V=V.v==='task'||V.v==='glas'?up():{v:'haus'};history.replaceState(V,'',location.href);show('z');scrollTo(0,0)}}
 // iPhone: oben nichts unter Uhrzeit und Kamera rutschen lassen
 history.scrollRestoration='manual';
 const topGap=()=>{const app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;if(!app)return;
@@ -685,13 +699,13 @@ const chipsF=()=>{const n=names();return['','a','b','0'].map(k=>`<button class="
 // Eine Aufgabe als Zeile: Kreis hakt ab, Rest öffnet die Aufgabe
 const pill=t=>t.date?`<span class="${t.date<=day(0)?'late':''}">${t.date<=day(0)?'heute dran':esc(dl(t.date))}</span>`:'';
 const pushB=t=>`<button class="push" aria-label="${esc(t.x)} auf morgen schieben">Morgen<small>${costX(t)}</small></button>`;
-const rowG=(t,push)=>t.tk?rowI(t):`<div class="task go${t.d>=t.n?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${t.d>=t.n?'true':t.d?'mixed':'false'}" aria-label="${esc(t.x)} einmal geschafft" ${!ready||ro||t.d>=t.n?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${t.d} von ${t.n} ${esc(gNow(t))} · ${t.p} P.${t.n>1?' je Mal':''}${t.date?' · '+pill(t):''}</small><span class="dots" aria-hidden="true">${t.n>10?`<i class="lang"><i class="on" style="width:${t.d/t.n*100}%"></i></i>`:[...Array(t.n)].map((_,i)=>`<i class="${i<t.d?'on':''}"></i>`).join('')}</span></button>${push&&!ro?pushB(t):''}${av(t.w)}</div>`;
+const rowG=(t,push)=>t.tk?rowI(t):`<div class="task go${t.d>=t.n?' done':''}" data-t="${esc(t.id)}"><button class="ck" role="checkbox" aria-checked="${t.d>=t.n?'true':t.d?'mixed':'false'}" aria-label="${esc(t.x)} einmal geschafft" ${!ready||ro||t.d>=t.n?'disabled':''}></button><button class="open"><span>${esc(t.x)}</span><small>${t.d} von ${t.n} ${esc(gNow(t))}${t.p?` · ${t.p} P.${t.n>1?' je Mal':''}`:''}${t.date?' · '+pill(t):''}</small><span class="dots" aria-hidden="true">${t.n>10?`<i class="lang"><i class="on" style="width:${t.d/t.n*100}%"></i></i>`:[...Array(t.n)].map((_,i)=>`<i class="${i<t.d?'on':''}"></i>`).join('')}</span></button>${push&&!ro?pushB(t):''}${av(t.w)}</div>`;
 // Zähler: Plus trägt einmal ein, die Aufgabe bleibt stehen
 const ticks=(t,from=+sod(Date.now()))=>EV.filter(e=>e.k===t.id&&e.t>=from);
 const tick=t=>{if(!me)return whoAreYou();if(!ready||ro)return;const ids=check([{t,l:t.leaf[0]}]);offer(`${t.x}: heute ${ticks(t).length}×, +${num(t.p)} ${t.p===1?'Punkt':'Punkte'}`,()=>uncheck(pairs(ids)))};
 const clock=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
 function rowI(t,withRoom){const h=ticks(t),l=EV.find(e=>e.k===t.id),n=names();
-  return`<div class="task go tik" data-t="${esc(t.id)}"><button class="tp1" aria-label="${esc(t.x)} einmal eintragen" ${!ready||ro?'disabled':''}>+</button><button class="open"><span>${esc(t.x)}</span><small>${[withRoom?RN[t.r]:'',num(t.p)+' P. je Mal',l?`zuletzt ${dayK(l.t)===dayK(Date.now())?clock(l.t):dt(l.t)} ${esc(n[l.w]||'')}`:''].filter(Boolean).join(' · ')}</small></button><b class="cnt" aria-label="heute ${h.length}-mal">${h.length}<small>heute</small></b></div>`}
+  return`<div class="task go tik" data-t="${esc(t.id)}"><button class="tp1" aria-label="${esc(t.x)} einmal eintragen" ${!ready||ro?'disabled':''}>+</button><button class="open"><span>${esc(t.x)}</span><small>${[withRoom?RN[t.r]:'',t.p?num(t.p)+' P. je Mal':'',l?`zuletzt ${dayK(l.t)===dayK(Date.now())?clock(l.t):dt(l.t)} ${esc(n[l.w]||'')}`:''].filter(Boolean).join(' · ')}</small></button><b class="cnt" aria-label="heute ${h.length}-mal">${h.length}<small>heute</small></b></div>`}
 function rowT(t,withRoom,push){
   if(t.f==='g')return rowG(t,push);if(t.f==='i')return rowI(t,withRoom);
   const v=seen(t),d=v.filter(l=>l.done).length,[a,b,late]=info(t,v),dn=d===v.length,mv=v.filter(can),md=mv.length?mv.every(l=>l.done):dn,ow=!dn&&d?[...new Set(v.filter(l=>l.shared&&!l.done&&(l.who!==me||md)).map(l=>l.who))]:[];
@@ -709,28 +723,28 @@ function draw(){
   if(root.dataset.style!==style)root.dataset.style=style;if(me&&ready)ls.set('stil',style);
   root.style.setProperty('--pa',color('a'));root.style.setProperty('--pb',color('b'));
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
-  const back=V.v==='room'||V.v==='task'||V.v==='shuffle'||V.v==='erl',B=$('back'),A=$('act');
+  const back=V.v==='room'||V.v==='task'||V.v==='shuffle'||V.v==='erl'||V.v==='glas',B=$('back'),A=$('act');
   $('top').firstElementChild.hidden=!back&&V.v!=='heute'&&V.v!=='ziele';
-  B.hidden=!back;B.textContent=V.v==='erl'?'Heute':V.v==='task'?({erl:'Erledigt',heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
-  A.hidden=V.v==='shuffle'||V.v==='erl'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
+  B.hidden=!back;B.textContent=V.v==='glas'?'Ziele':V.v==='erl'?'Heute':V.v==='task'?({erl:'Erledigt',heute:'Heute',ziele:'Ziele',shuffle:'Shuffle'}[V.from]||RN[V.r]||'Haus'):'Haus';
+  A.hidden=V.v==='shuffle'||V.v==='erl'||!(back||V.v==='heute'||V.v==='ziele')||ro;A.disabled=!ready;A.textContent=V.v==='task'||V.v==='glas'?'Bearbeiten':V.v==='ziele'?'Neues Ziel':isE()?'Neuer Einkauf':'Neue Aufgabe';
   dSig();dHerz();psKeep();psClean();
-  ({haus:dHaus,room:dRoom,task:dTask,heute:dHeute,erl:dErl,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
+  ({glas:dGlas,haus:dHaus,room:dRoom,task:dTask,heute:dHeute,erl:dErl,ziele:dZiele,shuffle:dShuffle,stats:()=>{const D=sv==='d';$('sd').hidden=!D;$('so').hidden=D;document.querySelectorAll('[data-sm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sm===sv));if(D)return dGraph();evalu(n,M.filter(t=>t.f!=='i').flatMap(t=>t.leaf.map(l=>({...l,t}))),leafs(M.filter(t=>t.f!=='i')).length)},profil:()=>{prof(false);dSet();dPush()}})[V.v]();
 }
 // Danke-Herz: jederzeit, ohne Punkte, ohne Wiederholung
-let dkE=false,hzA=null;const glas=()=>GL.find(g=>!g.fin),glOk=new Set((()=>{try{return JSON.parse(ls.get('glasok')||'[]')}catch{return[]}})());
+let dkE=false,hzA=null;const glas=()=>GL.find(g=>g.art==='p'&&!g.voll&&!g.aus),glOk=new Set((()=>{try{return JSON.parse(ls.get('glasok')||'[]')}catch{return[]}})());
 function hearts(el,n=14){for(let i=0;i<n;i++)setTimeout(()=>{const s=document.createElement('span');s.className='flh';s.setAttribute('aria-hidden','true');s.textContent='♥';s.style.left=Math.random()*90+'%';el.append(s);setTimeout(()=>s.remove(),3300)},i*130)}
 function big(t,v,b1,f){$('hzt').textContent=t;$('hzv').textContent=v;$('hz1').textContent=b1;hzA=f;$('hz2').hidden=!f.zu;if(!$('hzd').open)$('hzd').showModal();hearts($('hzd'))}
 function dHerz(){
   const n=names(),o=other(me||'a'),B=$('hhz');B.hidden=!me||ro;B.setAttribute('aria-label',`Herz an ${n[o]}`);
   if(!me||!ready||ro)return;
   if($('dkd').open){const l=DK.find(d=>d.by===me);if(l&&l.seen&&$('dkp')._i===l.id)$('dkp').textContent=`${n[o]} hat dein Herz gesehen.`}
-  const g=glas();
-  // Wer das Glas voll macht, sagt dem anderen Bescheid
-  if(g&&g.voll&&!g.vl&&live.l){const by=EV[0]?.k2?.endsWith('_'+me);if(by&&!glSent.has(g.id)){glSent.add(g.id);setTimeout(()=>save([[g.id,{vl:Date.now()}]]),0);psSend(o,'Euer Glas ist voll!',g.x,null,'glas-'+g.id)}}
+  // Wer ein Glas voll macht, sagt dem anderen Bescheid
+  if(live.l)for(const g of GL)if(g.voll&&g.vl!==g.z&&!glSent.has(g.id+g.z)&&(g.art==='s'?EV.find(e=>e.k===g.id):EV[0])?.k2?.endsWith('_'+me)){glSent.add(g.id+g.z);setTimeout(()=>save([[g.id,{vl:g.z}]]),0);psSend(o,'Euer Glas ist voll!',g.x,null,'glas-'+g.id)}
   if(document.querySelector('dialog[open]')||document.visibilityState!=='visible')return;
   const h=DK.filter(d=>d.who===me&&!d.seen&&!hzOk.has(d.id));
   if(h.length){const d=h[0],r=h.length-1;return big(d.x,`von ${n[d.by]||n[o]}${r?` und noch ${r===1?'ein Herz':r+' Herzen'}`:''}`,'Herz zurückschicken',{zu:()=>{h.forEach(x=>hzOk.add(x.id));save(h.map(x=>[x.id,{seen:Date.now()}]))},go:()=>{sendH('Dankeschön!');say(`Dein Herz an ${n[o]} ist unterwegs.`)}})}
-  if(g&&g.voll&&live.l&&!glOk.has(g.id)){glOk.add(g.id);ls.set('glasok',JSON.stringify([...glOk].slice(-40)));big('Euer Glas ist voll!',`Zusammen habt ihr es geschafft: ${g.x}`,'Zum Glas',{zu:()=>{},go:()=>{zw='ab';nav({v:'ziele'},'')}})}
+  const g=live.l&&GL.find(g=>g.voll&&!glOk.has(g.id+g.z));
+  if(g){glOk.add(g.id+g.z);ls.set('glasok',JSON.stringify([...glOk].slice(-60)));big('Euer Glas ist voll!',g.art==='s'?`${g.x}: ${eh(g,g.z)} geschafft`:`Zusammen habt ihr es geschafft: ${g.x}`,'Zum Glas',{zu:()=>{},go:()=>{zw='ab';nav({v:'glas',id:g.id},'')}})}
 }
 const glSent=new Set(),hzOk=new Set();
 function sendH(x){const o=other(me),id=uid();save([[id,{dk:true,text:x,who:o,by:me,c:Date.now(),seen:0}]]);return[id,relay()&&psOf(o).length?psSend(o,`Ein Herz von ${names()[me]}`,x,null,id):null]}
@@ -744,31 +758,67 @@ $('dkf').onsubmit=e=>{e.preventDefault();if(!ready||ro||$('dkg').disabled)return
   $('dkx').blur();$('dkg').disabled=true;setTimeout(()=>$('dkg').disabled=false,2500);const[id,p]=sendH(x);P._i=id;hearts($('dkd'));
   P.textContent=p?`Dein Herz ist unterwegs.`:`${nm} hat Mitteilungen noch nicht eingeschaltet und sieht dein Herz beim nächsten Öffnen der App.`;
   p?.then(ok=>{if(P._i===id&&!DK.find(d=>d.id===id)?.seen)P.textContent=ok?`Mitteilung an ${nm} ist raus.`:`Die Mitteilung kam nicht durch. ${nm} sieht dein Herz beim nächsten Öffnen der App.`})};
-// Gemeinsames Glas, wohnt unter Ziele bei „Gemeinsam“
-const ganz=x=>x.toLocaleString('de-DE');
-function dGlas(w){
-  const g=glas(),n=names(),G2=$('gls'),K=$('glm');K.hidden=w==='ab'||!g;G2.hidden=w!=='ab';
-  if(g){$('glt').textContent=g.x;$('gls2').textContent=g.voll?'Voll!':`${ganz(g.s)} von ${ganz(g.z)}`;$('glh').style.height=Math.min(100,g.s/g.z*100)+'%'}
-  if(w!=='ab')return;
-  const y=v=>`translateY(${248-194*Math.min(1,g?v/g.z:0)}px)`,k=g&&g.a+g.b>g.z?g.z/(g.a+g.b):1;$('jw1').style.transform=g&&g.s?y(g.s):'translateY(262px)';$('jw2').style.transform=g&&g.b?y(g.b*k):'translateY(262px)';
-  $('jb').hidden=!g||ro||g.aus||g.voll;$('jt').textContent=g?g.x:'Euer gemeinsames Glas';
-  const d=g?Math.round((+pd(g.bis)-+sod(Date.now()))/864e5):0,rest=g?g.z-g.s:0;
-  $('ju').textContent=!g?'':g.voll?'Geschafft!':g.aus?`Die Zeit ist seit ${dt(+pd(g.bis))} um`:`Bis ${pd(g.bis).toLocaleDateString('de-DE',{day:'numeric',month:'long',...(pd(g.bis).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})}, ${d===0?'letzter Tag':d===1?'noch 1 Tag':`noch ${d} Tage`}`;$('ju').hidden=!g;
-  set($('jr'),g?`<b class="gz">${ganz(g.s)}</b><span class="soft">von ${ganz(g.z)} Punkten</span><div class="gleg"><span><i style="background:var(--pa)"></i>${esc(n.a)}<strong>${ganz(g.a)}</strong></span><span><i style="background:var(--pb)"></i>${esc(n.b)}<strong>${ganz(g.b)}</strong></span></div>${g.voll||g.aus?'':`<span class="soft">Etwa ${ganz(Math.ceil(rest/(d+1)))} am Tag, dann wird es voll.</span>`}`:`<p>Jede erledigte Aufgabe füllt das Glas. Ist es rechtzeitig voll, gibt es eure Belohnung.</p>`);
-  $('jx').hidden=!g||!(g.voll||g.aus);$('jx').style.marginTop='14px';
-  if(g)$('jx').textContent=g.voll?`Euer Glas ist voll. Gönnt euch: ${g.x}!`:g.s*2>=g.z&&g.k?`Mehr als halb voll! Dafür gibt es: ${g.k}.`:'Diesmal hat es nicht gereicht. Auf ein Neues!';
-  $('jn').hidden=ro||!!g&&!(g.voll||g.aus);$('jn').disabled=!ready;$('jn').textContent=g?'Neues Glas':'Glas anlegen';
-  const old=GL.filter(x=>x.fin&&x.res==='v');$('jh').hidden=!old.length;$('jh').textContent=`Schon gefüllt: ${old.slice(0,5).map(x=>x.x).join(', ')}`;
+// Regal mit Gläsern für gemeinsame Vorhaben, unter Ziele bei „Gemeinsam“
+const ganz=x=>x.toLocaleString('de-DE'),eh=(g,n)=>`${ganz(n)} ${EH[g.eh][n===1?0:1]}`,kyN=(g,q)=>{const[i,k]=q.split('-');return g.eh==='f'?`Staffel ${i}, Folge ${k}`:`${EH[g.eh][0]} ${k}`};
+const JP='M42 48h116q4 16 14 26v150q0 24-24 24H52q-24 0-24-24V74q10-10 14-26z',JW='q25-9 50 0t50 0 50 0 50 0V270H0z';
+const jY=v=>248-194*Math.min(1,v);
+function jar(g){const f=(v,c)=>v>0?`<path d="M0 ${jY(v)}${JW}" fill="${c}"/>`:'',i='jc'+esc(g.id);
+  return`<svg viewBox="22 16 156 236" aria-hidden="true"><defs><clipPath id="${i}"><path d="${JP}"/></clipPath></defs><g clip-path="url(#${i})"><rect width="200" height="260" fill="var(--card)"/>${g.art==='s'?f(g.s/g.z,g.fa):f(g.s/g.z,'var(--pa)')+f(g.b/Math.max(g.z,g.a+g.b),'var(--pb)')}</g><path d="${JP}" fill="none" stroke="var(--ink)" stroke-width="6"/><rect x="36" y="20" width="128" height="26" rx="8" fill="${g.voll?'#e2ab35':'var(--act)'}"/><path d="M46 96v62" stroke="#fff8" stroke-width="8" stroke-linecap="round"/>${g.voll?'<path transform="translate(64 112) scale(3)" fill="#fff" d="M12 21S2.500 14.800 2.500 8.600A5.100 5.100 0 0 1 12 6a5.100 5.100 0 0 1 9.500 2.600C21.500 14.800 12 21 12 21z"/>':''}</svg>`}
+const stand=g=>g.voll?'Voll!':`${ganz(g.s)} von ${ganz(g.z)}`;
+function dRegal(w){
+  const g=glas(),K=$('glm');K.hidden=w==='ab'||!g;$('regal').hidden=w!=='ab';
+  if(g){$('glt').textContent=g.x;$('gls2').textContent=stand(g);$('glh').style.height=Math.min(100,g.s/g.z*100)+'%'}
+  if(w!=='ab')return;let H='';
+  for(let i=0;i<GL.length;i+=3)H+=`<div class="rb">${GL.slice(i,i+3).map(g=>`<button class="gj" data-gl="${esc(g.id)}">${jar(g)}<strong>${esc(g.x)}</strong><small>${stand(g)}</small></button>`).join('')}</div>`;
+  set($('regal'),`<div class="tkh" style="margin-top:4px"><h2>Euer Regal</h2>${ro?'':`<button data-jn ${ready?'':'disabled'}>+ Neues Glas</button>`}</div>`+(H||`<div class="rb"><span></span><button class="gj" data-jn aria-label="Neues Glas" style="opacity:.55">${jar({id:'leer',art:'s',s:0,z:1})}</button><span></span></div><p class="soft" style="margin:-4px 4px 8px">Für alles, was ihr zusammen schaffen wollt: eine Serie zu Ende schauen, Ausflüge machen oder Punkte für eine Belohnung sammeln.</p>`));
 }
-let jE=null;
-function openJ(g){if(!me)return whoAreYou();jE=g;$('jdh').textContent=g?'Glas bearbeiten':'Neues Glas';$('j1').value=g?.x||'';$('j2').value=g?.z||1000;$('j3').min=day(0);$('j3').value=g?.bis||day(60);$('j5').value=g?.k||'';$('j7').hidden=!g;
-  const p=Math.round(M.filter(t=>t.f==='o').reduce((s,t)=>s+t.leaf.filter(l=>!l.done).reduce((q,l)=>q+worth(t,l),0),0));$('j4').textContent=p?`Zur Orientierung: Eure offenen Aufgaben der Grundordnung bringen zusammen etwa ${ganz(p)} Punkte.`:'';$('jd').showModal()}
-$('jb').onclick=()=>openJ(glas());$('jn').onclick=()=>openJ(null);$('j6').onclick=()=>$('jd').close();$('glm').onclick=()=>{zw='ab';draw();scrollTo(0,0)};
-$('jf').onsubmit=e=>{e.preventDefault();const x=$('j1').value.trim(),z=Math.round(+$('j2').value),bis=$('j3').value;if(!x||!(z>=10)||!bis||bis<day(0)||!ready||ro)return;const v={text:x,z,bis,k:$('j5').value.trim()||null},old=glas(),g=jE;$('jd').close();
-  if(g){save([[g.id,v]]);return}
-  // Das alte Glas bleibt mit seinem Ergebnis gespeichert
-  save([...(old?[[old.id,{fin:Date.now(),res:old.voll?'v':'n'}]]:[]),[uid(),{glas:true,...v,c:Date.now()}]])};
-$('j7').onclick=()=>{const g=jE;$('jd').close();save([[g.id,{hidden:true}]]);offer('Glas gelöscht',[[g.id,{hidden:false}]])};
+$('regal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jn!=null){if(ready&&!ro)openJ(null)}else nav({v:'glas',id:b.dataset.gl})};
+$('glm').onclick=()=>{const g=glas();if(g)nav({v:'glas',id:g.id})};
+const curG=()=>GL.find(g=>g.id===V.id);
+function dGlas(){
+  const g=curG();if(!g)return;const n=names(),S=g.art==='s',vb={f:'gesehen',k:'gelesen',b:'gelesen'}[g.eh]||'geschafft';
+  if($('v-glas')._i!==g.id){$('v-glas')._i=g.id;$('jw1').style.transition=$('jw2').style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>$('jw1').style.transition=$('jw2').style.transition=''))}
+  $('v-glas').style.setProperty('--gf',S?g.fa:'');$('jw1').firstElementChild.setAttribute('fill',S?g.fa:'var(--pa)');
+  const y=v=>`translateY(${v>0?jY(v):262}px)`;$('jw1').style.transform=y(g.s/g.z);$('jw2').style.transform=y(S?0:g.b/Math.max(g.z,g.a+g.b));
+  const d=g.bis?Math.round((+pd(g.bis)-+sod(Date.now()))/864e5):0,rest=g.z-g.s;$('jt').textContent=g.x;
+  $('ju').textContent=g.voll?'Geschafft!':!g.bis?'Ohne Zeitlimit':g.aus?`Die Zeit ist seit ${dt(+pd(g.bis))} um`:`Bis ${pd(g.bis).toLocaleDateString('de-DE',{day:'numeric',month:'long',...(pd(g.bis).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})}, ${d===0?'letzter Tag':d===1?'noch 1 Tag':`noch ${d} Tage`}`;
+  set($('jr'),`<b class="gz">${ganz(g.s)}</b><span class="soft">von ${S?`${ganz(g.z)} ${g.z>1&&{a:'Ausflügen',b:'Büchern'}[g.eh]||EH[g.eh][g.z===1?0:1]}`:ganz(g.z)+' Punkten'}</span>`+(S?`<p style="margin-top:12px"><strong>${pc(g.s,g.z)} %</strong> geschafft</p>${rest?`<p class="soft">Noch ${eh(g,rest)}</p>`:''}`:`<div class="gleg"><span><i style="background:var(--pa)"></i>${esc(n.a)}<strong>${ganz(g.a)}</strong></span><span><i style="background:var(--pb)"></i>${esc(n.b)}<strong>${ganz(g.b)}</strong></span></div>${g.voll||g.aus||!g.bis?'':`<span class="soft">Etwa ${ganz(Math.ceil(rest/(d+1)))} am Tag, dann wird es voll.</span>`}`));
+  const t=g.voll?S?'':`Gönnt euch: ${g.x}!`:g.aus?S?'Weitermachen geht trotzdem.':g.s*2>=g.z&&g.k?`Mehr als halb voll! Dafür gibt es: ${g.k}.`:'Diesmal hat es nicht gereicht. Unter „Bearbeiten“ könnt ihr die Zeit verlängern.':'';$('jx').textContent=t;$('jx').hidden=!t;
+  $('jn').hidden=!S||!g.nx||ro;$('jn').disabled=!ready;$('jn').textContent=S&&g.nx?`${kyN(g,g.nx)} ${vb}`:'';
+  set($('jk'),S?g.gr.map((c,i)=>{const k=[...Array(c)].map((_,q)=>`${i+1}-${q+1}`);return`<div class="card stf"><div><strong>${g.eh==='f'?`Staffel ${i+1}`:'Alle '+EH[g.eh][1]}</strong><span class="soft">${k.filter(q=>g.d.has(q)).length} von ${c}</span></div><div class="ks${c<9?' vier':''}">${k.map((q,j)=>`<button data-ky="${q}" class="${q===g.nx?'nxt':''}" aria-pressed="${g.d.has(q)}" aria-label="${kyN(g,q)}" ${!ready||ro?'disabled':''}>${j+1}</button>`).join('')}</div></div>`}).join(''):'');
+}
+function tickG(g,q){
+  if(!me)return whoAreYou();if(!ready||ro)return;const l=g.d.get(q),nm=kyN(g,q);
+  if(l){const ops=[[g.id,{d:{[q]:null}}]],bk=l.length?[]:[[g.id,{d:{[q]:1}}]];for(const{i,k2,...v}of l){ops.push([k2,{e:{[i]:null}}]);bk.push([k2,{e:{[i]:v}}])}save(ops);return offer(`${nm} ist wieder offen`,bk)}
+  const i=uid(),k=`log/${day(0).slice(0,7)}_${me}`;save([[k,{e:{[i]:{t:Date.now(),k:g.id,l:g.id+'#'+q,w:'ab',m:0,p:g.p,r:'ich',x:g.x,s:nm,z:1,zf:'i'}}}]]);offer(`${nm} abgehakt${g.p?`, +${g.p} Punkte`:''}`,[[k,{e:{[i]:null}}]]);
+}
+$('jn').onclick=()=>{const g=curG();if(g?.nx)tickG(g,g.nx)};$('jk').onclick=e=>{const q=e.target.closest('[data-ky]')?.dataset.ky,g=curG();if(q&&g)tickG(g,q)};
+// Glas anlegen und bearbeiten
+let jE=null,jA='s',jG=[8];
+const jKs=()=>$('j8').value==='f'?jG.flatMap((n,i)=>[...Array(n)].map((_,q)=>`${i+1}-${q+1}`)):[...Array(Math.min(200,Math.max(0,Math.round(+$('j9').value)||0)))].map((_,q)=>`1-${q+1}`);
+function jSt(){$('jst').innerHTML=`<strong>Folgen je Staffel</strong><div>${jG.map((n,i)=>`<label>Staffel ${i+1}<input data-st="${i}" type="number" min="1" max="99" inputmode="numeric" value="${n}"></label>`).join('')}</div><div class="row"><button type="button" class="alt" data-sp="1">+ Staffel</button>${jG.length>1?'<button type="button" class="alt" data-sp="0">− Letzte</button>':''}</div>`}
+function jO(){ // Felder passend zur Art zeigen
+  const S=jA==='s',f=$('j8').value==='f',e={eh:$('j8').value};document.querySelectorAll('[data-ja]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ja===jA));$('ja').hidden=!!jE;$('js').hidden=!S;$('jp').hidden=$('j5l').hidden=S;$('j2').disabled=S;$('j9').disabled=!S||f;$('jst').hidden=!f;$('j9l').hidden=f;
+  $('jai').hidden=!!jE;$('jai').textContent=S?'Eine Serie, ein Buch oder Ausflüge: Jedes Häkchen füllt das Glas.':'Alle Punkte, die ihr sammelt, füllen das Glas. Ist es voll, gibt es eure Belohnung.';
+  $('j1l').textContent=S?'Was habt ihr vor?':'Belohnung';$('j1').placeholder=S?'Zum Beispiel The Chosen':'Zum Beispiel Sauna-Wochenende';
+  $('j3l').hidden=!$('j12').value;$('j3b').classList.toggle('ein',!$('j12').value);$('j3').disabled=!$('j12').value;
+  $('j10l').hidden=!!jE;const v=$('j10').value,ks=jKs();$('j10').innerHTML='<option value="">Noch am Anfang</option>'+ks.map(q=>`<option value="${q}">Bis ${kyN(e,q)}</option>`).join('');$('j10').value=ks.includes(v)?v:'';
+  const run=glas();$('jer').textContent=!S&&!jE&&run?`Für Punkte läuft schon ein Glas: ${run.x}. Das nächste geht, sobald es voll oder gelöscht ist.`:'';
+}
+function openJ(g){if(!me)return whoAreYou();jE=g;jA=g?.art||'s';jG=g?.eh==='f'?[...g.gr]:[8];$('jdh').textContent=g?'Glas bearbeiten':'Neues Glas';$('j1').value=g?.x||'';$('j2').value=g?.art==='p'?g.z:1000;$('j8').value=g?.eh||'f';$('j8').disabled=!!g;$('j9').value=g?.art==='s'&&g.eh!=='f'?g.z:10;$('j10').value='';$('j11').value=g?.p||0;$('j12').value=g?.bis?'1':'';$('j3').min=g?.bis&&g.bis<day(0)?g.bis:day(0);$('j3').value=g?.bis||day(60);$('j5').value=g?.k||'';$('j7').hidden=!g;
+  const p=Math.round(M.filter(t=>t.f==='o').reduce((s,t)=>s+t.leaf.filter(l=>!l.done).reduce((q,l)=>q+worth(t,l),0),0));$('j4').textContent=p?`Zur Orientierung: Eure offenen Aufgaben der Grundordnung bringen zusammen etwa ${ganz(p)} Punkte.`:'';jSt();jO();$('jd').showModal()}
+$('ja').onclick=e=>{const v=e.target.closest('button')?.dataset.ja;if(v){jA=v;jO()}};$('j8').onchange=$('j12').onchange=$('j9').onchange=jO;
+$('jst').onchange=e=>{const i=e.target.dataset.st;if(i!=null){jG[i]=Math.min(99,Math.max(1,Math.round(+e.target.value)||1));e.target.value=jG[i];jO()}};
+$('jst').onclick=e=>{const v=e.target.closest('[data-sp]')?.dataset.sp;if(!v)return;if(v==='1'){if(jG.length<30)jG.push(jG[jG.length-1])}else jG.pop();jSt();jO()};
+$('j6').onclick=()=>$('jd').close();
+$('jf').onsubmit=e=>{e.preventDefault();const x=$('j1').value.trim(),S=jA==='s',bis=$('j12').value?$('j3').value:null,err=t=>{$('jer').textContent=t};if(!x||!ready||ro)return;
+  if($('j12').value&&!bis)return err('Bitte wähle einen Tag.');if(!S&&!jE&&glas())return jO();
+  document.querySelectorAll('[data-st]').forEach(q=>jG[q.dataset.st]=Math.min(99,Math.max(1,Math.round(+q.value)||1)));
+  const ks=jKs();if(S&&!ks.length)return err('Wie viele sind es insgesamt?');const z=Math.round(+$('j2').value);if(!S&&!(z>=10))return err('Mindestens 10 Punkte.');
+  const v={text:x,bis,...(S?{gr:$('j8').value==='f'?[...jG]:[ks.length],pts:+$('j11').value}:{z,k:$('j5').value.trim()||null})},g=jE;$('jd').close();if(g)return save([[g.id,v]]);
+  const bi=ks.indexOf($('j10').value),d={};for(let i=0;i<=bi;i++)d[ks[i]]=1;
+  save([[uid(),{glas:true,art:jA,...v,...(S?{eh:$('j8').value,d,fa:GL.filter(g=>g.art==='s').length}:{}),c:Date.now()}]])};
+$('j7').onclick=()=>{const g=jE;$('jd').close();if(V.v==='glas')goBack();save([[g.id,{hidden:true}]]);setTimeout(()=>offer('Glas gelöscht',[[g.id,{hidden:false}]]),60)};
 // Signal: Erinnerung an den anderen, über den ganzen Bildschirm, bis sie erledigt ist.
 const sWo=s=>s.r?` (${RN[s.r]})`:'';
 const snooze=new Set();let snT;const told=new Set((()=>{try{return JSON.parse(ls.get('sigok')||'[]')}catch{return[]}})());
@@ -844,12 +894,12 @@ function dTask(){
   $('sa').hidden=ro;opts($('sw'),$('sw').value||'','<option value="">Wie Aufgabe</option>');$('sb').disabled=!ready;
   $('tall').disabled=!ready||ro;const my=t.leaf.filter(can),md=my.length>0&&my.every(l=>l.done),sh=t.leaf.some(l=>l.shared);$('tall').textContent=!my.length||!md?(sh?'Mein Teil ist erledigt':my.some(l=>l.done)?'Rest erledigt':'Erledigt'):t.f==='o'?(sh?'Meinen Teil wieder öffnen':'Wieder öffnen'):'Nochmal gemacht';
   if(goal){
-    $('ti').textContent=`${t.w==='ab'?'Gemeinsames Ziel':'Persönliches Ziel von '+n[t.w]} · ${t.tk?'Ticker':`${t.n}-mal ${gEach(t.zf)}`} · ${t.p} Punkte${t.n>1||t.tk?' je Mal':''}`;
+    $('ti').textContent=`${t.w==='ab'?'Gemeinsames Ziel':'Persönliches Ziel von '+n[t.w]} · ${t.tk?'Ticker':`${t.n}-mal ${gEach(t.zf)}`} · ${t.p?`${t.p} Punkte${t.n>1||t.tk?' je Mal':''}`:'keine Punkte'}`;
     set($('tp'),`${t.d} von ${t.n} ${gNow(t)} geschafft`);$('tl').hidden=$('sa').hidden=true;
-    $('tall').textContent=dn?'Ziel erreicht':`Einmal geschafft, +${t.p}`;$('tall').disabled=dn||!ready||ro;
+    $('tall').textContent=dn?'Ziel erreicht':`Einmal geschafft${t.p?`, +${t.p}`:''}`;$('tall').disabled=dn||!ready||ro;
   }
   $('rg').hidden=I;$('tall').style.marginBottom=I?'16px':'';$('tk').hidden=!I;
-  if(I){$('tl').hidden=$('sa').hidden=true;$('tall').textContent=`Gemacht, +${num(t.p)}`;const c=(f,w)=>ticks(t,f).filter(e=>!w||e.w===w||e.w==='ab').length,w0=week(0)[0];
+  if(I){$('tl').hidden=$('sa').hidden=true;$('tall').textContent=`Gemacht${t.p?`, +${num(t.p)}`:''}`;const c=(f,w)=>ticks(t,f).filter(e=>!w||e.w===w||e.w==='ab').length,w0=week(0)[0];
     set($('tk'),`<b>${c(+sod(Date.now()))}</b><p>heute</p>${goal?`<p class="soft" style="margin-top:8px">Diese Woche ${c(w0,t.w)}, insgesamt ${c(0,t.w)}</p>`:`<div class="two">${['a','b'].map(w=>`<div>${av(w)}<span>${esc(n[w])}<small>heute ${c(+sod(Date.now()),w)}, Woche ${c(w0,w)}, gesamt ${c(0,w)}</small></span></div>`).join('')}</div>`}`)}
   set($('tw'),four(t.w));
   const due=t.date&&t.date<=day(0),c=cost(t);
@@ -867,8 +917,8 @@ function dTask(){
 const span=([a,b])=>`${dt(a)} bis ${dt(b-1)}`;
 function dZiele(){
   const n=names(),w=zwho(),k=week(0);$('zs').hidden=true;
-  set($('zp'),['a','b','ab'].map(x=>`<button data-z="${x}" aria-pressed="${x===w}">${esc(n[x])}<small>${(k2=>k2+(k2===1?' Ziel':' Ziele'))(Z.filter(t=>t.w===x).length)}</small></button>`).join(''));
-  dGlas(w);
+  set($('zp'),['a','b','ab'].map(x=>`<button data-z="${x}" aria-pressed="${x===w}">${esc(n[x])}<small>${(k2=>k2+(k2===1?' Ziel':' Ziele'))(Z.filter(t=>t.w===x).length+(x==='ab'?GL.filter(g=>!g.voll).length:0))}</small></button>`).join(''));
+  dRegal(w);
   const g=Z.filter(t=>t.w===w),gz=g.filter(t=>!t.tk),ok=gz.filter(t=>t.d>=t.n).length;
   set($('zl'),`<div class="cat k1"><h2><span>${w==='ab'?'Gemeinsame Ziele':'Persönliche Ziele'}</span><span>${gz.length?`${ok} von ${gz.length}`:''}</span></h2>${g.length?`<div class="list">${g.map(t=>rowG(t)).join('')}</div>`:`<p class="soft" style="padding:4px">${w==='ab'?'Noch keine gemeinsamen Ziele. Ein neues legst du oben rechts an. Die Punkte bekommt jeder zur Hälfte.':'Noch keine Ziele. Tippe oben rechts auf „Neues Ziel“, zum Beispiel für „Eine Seite lesen“ oder „Spazieren gehen“.'}</p>`}</div>`);
   const d=every().filter(t=>t.date&&t.d<t.n&&(w==='ab'&&t.f!=='g'?t.leaf.some(l=>l.shared&&!l.done):owner(t)===w||owner(t)==='ab')&&+pd(t.date)<k[1]).sort((a,b)=>a.date<b.date?-1:1),by=[...new Set(d.map(t=>t.date))];
@@ -880,18 +930,18 @@ function dZiele(){
   $('za').hidden=ro;$('zb').disabled=!ready;
 }
 $('zp').onclick=e=>{const z=e.target.closest('button')?.dataset.z;if(z){zw=z;draw()}};
-const zO=[1,2,3,4,5,6,7].map(i=>`<option value="${i}">${i===7?'Täglich':i+'× / Woche'}</option>`).join(''),zpO=ZP.map(p=>`<option value="${p}">${p} Punkte</option>`).join('');
+const zO=[1,2,3,4,5,6,7].map(i=>`<option value="${i}">${i===7?'Täglich':i+'× / Woche'}</option>`).join(''),zpO=ZP.map(p=>`<option value="${p}">${p?p+' Punkte':'Keine Punkte'}</option>`).join('');
 $('zn').innerHTML=zO;for(const i of['zq','gq'])$(i).innerHTML=zpO;$('zn').value=3;$('zq').value=20;
 const goalOps=(x,w,z,p,o={})=>[[uid(),{goal:true,text:x,who:w,z:+z,pts:+p,c:Date.now(),...o}]];
 $('za').onsubmit=e=>{e.preventDefault();const x=$('zx').value.trim();if(!x||!ready||ro)return;if(!me)return whoAreYou();$('zx').value='';$('zx').focus();save(goalOps(x,zwho(),$('zn').value,$('zq').value))};
 let eg=null;
-function editG(t){eg=t?.id||null;$('gh').textContent=t?'Ziel bearbeiten':'Neues Ziel';$('gx').value=t?.x||'';$('gw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('gw').value=t?.w||zwho();$('gn').value=t?.n||3;$('gq').value=t?.p||20;$('gl').hidden=!t;
+function editG(t){eg=t?.id||null;$('gh').textContent=t?'Ziel bearbeiten':'Neues Ziel';$('gx').value=t?.x||'';$('gw').innerHTML=W.map(w=>`<option value="${w}">${esc(names()[w])}</option>`).join('');$('gw').value=t?.w||zwho();$('gn').value=t?.n||3;$('gq').value=t?.p??20;$('gl').hidden=!t;
   const f=t?.zf||'w',x=f[0]==='x',n=x?parseInt(f.slice(1)):10,m=x&&f.endsWith('m'),k=x&&!m&&n%7===0;$('gfz').value=x?'x':f;$('gxn').value=k?n/7:n;$('gxu').value=m?'m':k?'w':'d';$('gxs').value=t?.zs||day(0);gO();$('gd').showModal()}
 // Eingaben im Ziel-Fenster: [Zeitraum, Starttag]
 const gVals=()=>{if($('gfz').value!=='x')return[$('gfz').value,''];const u=$('gxu').value,n=Math.min(u==='d'?365:u==='w'?52:36,Math.max(1,Math.round(+$('gxn').value)||1));return[`x${u==='w'?n*7:n}${u==='m'?'m':'d'}`,$('gxs').value||day(0)]};
 const gCnt=()=>Math.min(99,Math.max(1,Math.round(+$('gn').value)||1));
-function gO(){const[f,s]=gVals(),tk=f==='i';$('gnl').hidden=tk;$('gn2').classList.toggle('ein',tk);if(tk){$('gxb').hidden=true;$('gi').textContent='Tippe, sooft du es gemacht hast. Jeder Tipp bringt Punkte, der Ticker bleibt stehen. Gratis-Schieben gibt es dafür nicht.';return}const p=gPer(f,s),fmt=x=>new Date(x).toLocaleDateString('de-DE',{day:'numeric',month:'long'});$('gxb').hidden=$('gfz').value!=='x';$('gi').textContent=`${gCnt()}-mal ${gEach(f)}. ${f==='d'?'Zählt jeden Tag neu.':`Der ${p[0]>Date.now()?'erste':'laufende'} Zeitraum geht vom ${fmt(p[0])} bis ${fmt(p[1]-1)}.`}${gBig(f)?'':' Bringt Punkte, aber kein Gratis-Schieben.'}`}
-$('gf').oninput=gO;$('gfz').onchange=()=>{if(!eg){const i=$('gfz').value==='i',q=$('gq');if(i&&q.value==='20')q.value='5';else if(!i&&+q.value<10)q.value='20'}};
+function gO(){const[f,s]=gVals(),tk=f==='i';$('gnl').hidden=tk;$('gn2').classList.toggle('ein',tk);if(tk){$('gxb').hidden=true;$('gi').textContent='Tippe, sooft du es gemacht hast. Der Ticker bleibt stehen. Gratis-Schieben gibt es dafür nicht.';return}const p=gPer(f,s),fmt=x=>new Date(x).toLocaleDateString('de-DE',{day:'numeric',month:'long'});$('gxb').hidden=$('gfz').value!=='x';$('gi').textContent=`${gCnt()}-mal ${gEach(f)}. ${f==='d'?'Zählt jeden Tag neu.':`Der ${p[0]>Date.now()?'erste':'laufende'} Zeitraum geht vom ${fmt(p[0])} bis ${fmt(p[1]-1)}.`}${gBig(f)?'':' Bringt Punkte, aber kein Gratis-Schieben.'}`}
+$('gf').oninput=gO;$('gfz').onchange=()=>{if(!eg){const i=$('gfz').value==='i',q=$('gq');if(i&&q.value==='20')q.value='5';else if(!i&&q.value==='5')q.value='20'}};
 $('gf').onsubmit=e=>{e.preventDefault();const x=$('gx').value.trim();if(!x)return;$('gd').close();const[zf,zs]=gVals(),z=gCnt();save(eg?[[eg,{text:x,who:$('gw').value,z,zf,zs:zs||null,pts:+$('gq').value}]]:goalOps(x,$('gw').value,z,$('gq').value,{zf,zs:zs||null}))};
 $('gc').onclick=()=>$('gd').close();
 $('gl').onclick=()=>{const id=eg;$('gd').close();if(V.v==='task')goBack();save([[id,{hidden:true}]]);setTimeout(()=>offer('Ziel gelöscht',[[id,{hidden:false}]]),60)};
@@ -912,7 +962,7 @@ function dHeute(){
   const rest=due.filter(t=>!op.includes(t)&&!acc.includes(t));set($('hf'),chipsF());
   const none=M.length?'Heute ist nichts fällig. Aufgaben ohne Datum findest du in den Räumen.':'Hier erscheinen Aufgaben, sobald sie ein Datum haben oder als Routine fällig sind.';
   const tk=D?[...M.filter(t=>t.f==='i'),...Z.filter(z=>z.tk&&(!me||z.w===me||z.w==='ab'))]:[];
-  set($('hi'),!D?'':`<div class="tkh"><h2>Ticker</h2>${ro?'':'<button data-tkn>+ Neuer Ticker</button>'}</div>${tk.length?`<div class="tks">${tk.map(t=>{const h=ticks(t),l=h[0];return`<div class="tkc" data-t="${esc(t.id)}"><button class="tp1" aria-label="${esc(t.x)} einmal eintragen, heute ${h.length}-mal" ${!ready||ro?'disabled':''}><span>${esc(t.x)}</span><b>${h.length}×</b><small>${l?`${esc(n[l.w]||'')}, ${clock(l.t)}`:`+${num(t.p)} ${t.p===1?'Punkt':'Punkte'}`}</small></button><button class="open" aria-label="${esc(t.x)} öffnen">⋯</button></div>`}).join('')}</div>`:`<p class="soft tke">Für alles, was ständig wiederkommt, wie Spülmaschine einräumen: antippen, Punkte kassieren, der Ticker bleibt stehen.</p>`}`);
+  set($('hi'),!D?'':`<div class="tkh"><h2>Ticker</h2>${ro?'':'<button data-tkn>+ Neuer Ticker</button>'}</div>${tk.length?`<div class="tks">${tk.map(t=>{const h=ticks(t),l=h[0];return`<div class="tkc" data-t="${esc(t.id)}"><button class="tp1" aria-label="${esc(t.x)} einmal eintragen, heute ${h.length}-mal" ${!ready||ro?'disabled':''}><span>${esc(t.x)}</span><b>${h.length}×</b><small>${l?`${esc(n[l.w]||'')}, ${clock(l.t)}`:t.p?`+${num(t.p)} ${t.p===1?'Punkt':'Punkte'}`:'noch nicht'}</small></button><button class="open" aria-label="${esc(t.x)} öffnen">⋯</button></div>`}).join('')}</div>`:`<p class="soft tke">Für alles, was ständig wiederkommt, wie Spülmaschine einräumen: antippen, Punkte kassieren, der Ticker bleibt stehen.</p>`}`);
   $('erb').hidden=!D||!EV.length;
   const my=hz==='d'?missedY():[];
   set($('hy'),my.length?`<details class="card" style="margin-top:20px"><summary><strong>Gestern nicht eingetragen (${my.length})</strong></summary><p class="soft" style="margin:6px 0">Doch gemacht? Dann trag es hier nach. Sonst entfällt es einfach, ohne Minuspunkte.</p>${my.map(({t,ls})=>`<div class="h"><div>${esc(t.x)}<small>${esc(RN[t.r])}${t.subs.length?`, ${ls.length} von ${t.n} Unterpunkten offen`:''}</small></div><button class="alt" data-y="${esc(t.id)}" ${!ready||ro?'disabled':''}>Gemacht</button></div>`).join('')}</details>`:'');
@@ -1204,17 +1254,17 @@ function delG(g){const keep=g.map(({i,k2,...v})=>[k2,{e:{[i]:v}}]),lv=pairs(g.ma
 let eN=30,eW=null,eR='';
 const eList=()=>hgroups().filter(g=>!g[0].art&&(!eR||g[0].r===eR)&&(eW===''||g.some(e=>e.w===(eW??me)||e.w==='ab')));
 function dErl(){
-  const n=names(),l=eList(),A=every();sel($('erw'),[['a',n.a],['b',n.b],['','Wir beide']],eW??me??'');sel($('err'),[['','Alle'],...R.map(r=>[r.id,r.n])],eR);
+  const n=names(),l=eList(),A=[...every(),...GL];sel($('erw'),[['a',n.a],['b',n.b],['','Wir beide']],eW??me??'');sel($('err'),[['','Alle'],...R.map(r=>[r.id,r.n])],eR);
   let last='',H='';l.slice(0,eN).forEach((g,i)=>{const e=g[0],d=dayK(e.t),t=A.find(t=>t.id===e.k),f=forW(e),x=t?.x??e.x;
     if(d!==last){H+=`${last?'</div>':''}<p class="kh2">${d===dayK(Date.now())?'Heute':d===dayK(+pd(day(-1)))?'Gestern':new Date(e.t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</p><div class="list">`;last=d}
-    H+=`<div class="task go done" data-g="${i}"><button class="ck" role="checkbox" aria-checked="true" aria-label="${esc(x)} wieder öffnen" ${!t||!ready||ro?'disabled':''}></button><button class="open"><span>${esc(x)}${steps(g)>1?` (${steps(g)} Unterpunkte)`:e.s?' – '+esc(e.s):''}</span><small>${[RN[e.r]||'Ziel',clock(e.t),'+'+num(Math.round(g.reduce((a,e)=>a+(+e.p||0),0)*100)/100),eW===''?wn(e.w):'',f?'für '+n[f]+' miterledigt':'',t?'':'gelöscht'].filter(Boolean).map(esc).join(' · ')}</small></button></div>`});
+    H+=`<div class="task go done" data-g="${i}"><button class="ck" role="checkbox" aria-checked="true" aria-label="${esc(x)} wieder öffnen" ${!t||!ready||ro?'disabled':''}></button><button class="open"><span>${esc(x)}${steps(g)>1?` (${steps(g)} Unterpunkte)`:e.s?' – '+esc(e.s):''}</span><small>${[RN[e.r]||'Ziel',clock(e.t),(p=>p?'+'+num(p):'')(Math.round(g.reduce((a,e)=>a+(+e.p||0),0)*100)/100),eW===''?wn(e.w):'',f?'für '+n[f]+' miterledigt':'',t?'':'gelöscht'].filter(Boolean).map(esc).join(' · ')}</small></button></div>`});
   set($('el2'),l.length?H+'</div>'+(l.length>eN?'<button class="alt wide" id="emo">Mehr anzeigen</button>':''):'<p class="soft" style="padding:20px 4px">Hier ist noch nichts erledigt.</p>');
 }
 $('erw').onchange=e=>{eW=e.target.value;eN=30;draw()};$('err').onchange=e=>{eR=e.target.value;eN=30;draw()};
 $('erb').onclick=()=>{eW=null;eR='';eN=30;nav({v:'erl'})};
 $('el2').onclick=e=>{
   if(e.target.closest('#emo')){eN+=30;return draw()}
-  const i=e.target.closest('[data-g]')?.dataset.g,b=e.target.closest('button');if(i==null||!b)return;const g=eList()[i],t=every().find(t=>t.id===g[0].k);if(!t)return;
+  const i=e.target.closest('[data-g]')?.dataset.g,b=e.target.closest('button');if(i==null||!b)return;const g=eList()[i],gl=GL.find(x=>x.id===g[0].k);if(gl)return b.matches('.ck')?tickG(gl,String(g[0].l).split('#')[1]):nav({v:'glas',id:gl.id});const t=every().find(t=>t.id===g[0].k);if(!t)return;
   if(b.matches('.ck')){if(ready&&!ro)reopen(g,t)}else nav({v:'task',id:t.id,r:t.r,from:'erl'});
 };
 function reopen(g,t){
@@ -1291,7 +1341,7 @@ $('tkc').onclick=()=>$('tkd').close();
 $('tkf').onsubmit=e=>{e.preventDefault();const x=$('tkx').value.trim(),p=+$('tkp').value;if(!x||!ready||ro)return;$('tkd').close();save(newOps({x,date:null,g:2,f:'i',nx:'',wk:0,m:MIN[p],p,r:$('tkr').value,who:'0',subs:[]}));say(`„${x}“ ist jetzt ein Ticker.`)};
 $('hm').onclick=e=>{const h=e.target.closest('button')?.dataset.hz;if(h){hz=h;draw()}};
 const isE=()=>V.v==='room'&&mode==='e'||V.v==='heute'&&hz==='e';
-$('act').onclick=()=>{if(isE())return openB(null);const t=V.v==='task'?curT():null;V.v==='ziele'||t?.f==='g'?editG(t):edit(t)};
+$('act').onclick=()=>{if(V.v==='glas'){const g=curG();return g&&openJ(g)}if(isE())return openB(null);const t=V.v==='task'?curT():null;V.v==='ziele'||t?.f==='g'?editG(t):edit(t)};
 
 // Profile
 function prof(force){
